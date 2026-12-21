@@ -1,0 +1,3281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday Jaya Ma'am — 3D Royal Celebration</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts for Luxury Celebration Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Tone.js for Synthesized Birthday Music & SFX (Zero External Audio URLs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <style>
+    :root {
+      --gold-1: #fde68a;
+      --gold-2: #f59e0b;
+      --gold-3: #b45309;
+      --rose-1: #fbcfe8;
+      --rose-2: #ec4899;
+      --glass-bg: rgba(18, 12, 32, 0.58);
+      --glass-border: rgba(253, 230, 138, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #2b1442 0%, #120822 55%, #070311 100%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #fff8eb;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-serif-royal {
+      font-family: 'Playfair Display', serif;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      touch-action: none;
+    }
+
+    #canvas-container canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    #canvas-container canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Projected 2D Character Name Tags & Speech Bubbles */
+    #labels-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .char-tag {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(253, 230, 138, 0.45);
+      background: rgba(20, 11, 38, 0.68);
+      color: #fef3c7;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), 0 0 12px rgba(245, 158, 11, 0.18);
+      transition: opacity 0.25s ease;
+    }
+
+    .char-tag.maam-tag {
+      background: linear-gradient(135deg, rgba(136, 19, 55, 0.88), rgba(180, 83, 9, 0.82));
+      border: 1px solid rgba(253, 224, 71, 0.85);
+      font-size: 12.5px;
+      padding: 4px 13px;
+      box-shadow: 0 6px 20px rgba(236, 72, 153, 0.42), 0 0 18px rgba(251, 191, 36, 0.45);
+    }
+
+    .speech-bubble {
+      position: absolute;
+      transform: translate(-50%, -110%) scale(0.8);
+      max-width: 210px;
+      padding: 8px 13px;
+      border-radius: 16px;
+      font-size: 12px;
+      line-height: 1.35;
+      font-weight: 500;
+      color: #3b1026;
+      background: linear-gradient(145deg, #fffaf0, #fde8f3);
+      border: 1.5px solid #f59e0b;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 20px rgba(251, 191, 36, 0.35);
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      animation: bubblePop 4.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -7px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 12px;
+      height: 12px;
+      background: #fde8f3;
+      border-right: 1.5px solid #f59e0b;
+      border-bottom: 1.5px solid #f59e0b;
+    }
+
+    @keyframes bubblePop {
+      0% { opacity: 0; transform: translate(-50%, -92%) scale(0.65); }
+      10% { opacity: 1; transform: translate(-50%, -118%) scale(1.04); }
+      18% { opacity: 1; transform: translate(-50%, -115%) scale(1); }
+      82% { opacity: 1; transform: translate(-50%, -120%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -138%) scale(0.85); }
+    }
+
+    /* Glassmorphism Controls */
+    .glass-panel {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .gold-shimmer {
+      background: linear-gradient(90deg, #fde68a 0%, #ffffff 30%, #f59e0b 55%, #f9a8d4 80%, #fde68a 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 4.5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to { background-position: 220% center; }
+    }
+
+    .btn-royal {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    .btn-royal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-royal:active {
+      transform: translateY(0px) scale(0.96);
+    }
+
+    .btn-primary-glow {
+      background: linear-gradient(135deg, #f59e0b 0%, #ec4899 55%, #9333ea 100%);
+      border: 1px solid rgba(254, 240, 138, 0.72);
+      box-shadow: 0 8px 26px rgba(236, 72, 153, 0.42), 0 0 18px rgba(245, 158, 11, 0.32);
+    }
+
+    /* Intro Splash Floating Sparkles */
+    .sparkle-dot {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #fff8dc 0%, #fbbf24 55%, transparent 100%);
+      opacity: 0;
+      animation: floatSparkle var(--dur, 6s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    @keyframes floatSparkle {
+      0%, 100% { transform: translateY(15px) scale(0.3); opacity: 0; }
+      45% { opacity: 0.9; }
+      100% { transform: translateY(-90px) scale(1.1); opacity: 0; }
+    }
+
+    /* Greeting Card Styling */
+    .card-foil {
+      background: radial-gradient(circle at top right, #fff8ed 0%, #fff0f6 48%, #fef3c7 100%);
+      color: #3a1228;
+      border: 2px solid #d97706;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(251, 191, 36, 0.3);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    input, textarea {
+      user-select: text !important;
+      -webkit-user-select: text !important;
+    }
+
+    /* Subtle pulse ring on CTA */
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.55), 0 10px 30px rgba(236, 72, 153, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(251, 191, 36, 0), 0 10px 36px rgba(236, 72, 153, 0.62); }
+    }
+    .pulse-ring {
+      animation: softPulse 2.4s infinite;
+    }
+
+    /* Floating hearts inside wish modal */
+    @keyframes driftUp {
+      0% { transform: translateY(20px) scale(0.7); opacity: 0; }
+      25% { opacity: 0.9; }
+      100% { transform: translateY(-140px) scale(1.2); opacity: 0; }
+    }
+    .heart-float {
+      position: absolute;
+      animation: driftUp 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Three.js Fullscreen Stage -->
+  <div id="canvas-container" aria-label="Interactive 3D Birthday Celebration"></div>
+
+  <!-- Projected 2D Labels & Speech Bubbles Layer -->
+  <div id="labels-layer"></div>
+
+  <!-- Toast Notification Pill (Zero alert() used) -->
+  <div id="toast" class="fixed bottom-[114px] sm:bottom-[134px] left-1/2 -translate-x-1/2 z-40 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-2">
+    <div id="toast-inner" class="glass-panel px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium text-amber-100 flex items-center gap-2 whitespace-nowrap shadow-xl border border-amber-300/50">
+      <span id="toast-icon">✨</span>
+      <span id="toast-text">Welcome to the party!</span>
+    </div>
+  </div>
+
+  <!-- Grand Entrance Intro Splash Screen -->
+  <div id="intro-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-5 text-center transition-all duration-700"
+       style="background: radial-gradient(circle at 50% 35%, rgba(76, 20, 92, 0.86) 0%, rgba(18, 8, 34, 0.94) 65%, rgba(7, 3, 16, 0.98) 100%); backdrop-filter: blur(10px);">
+    <div id="intro-sparkles" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+    <div class="relative z-10 max-w-lg w-full glass-panel rounded-3xl p-7 sm:p-10 border border-amber-300/40 shadow-2xl">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-200 text-xs font-semibold tracking-widest uppercase mb-5">
+        <span>👑</span> A Royal Birthday Surprise
+      </div>
+
+      <h1 class="font-script text-5xl sm:text-7xl gold-shimmer leading-tight mb-2 drop-shadow">
+        Happy Birthday
+      </h1>
+      <h2 id="intro-maam-name" class="font-serif-royal text-2xl sm:text-3xl font-bold text-rose-100 tracking-wide mb-4">
+        Dearest Jaya Ma'am
+      </h2>
+
+      <p class="text-sm sm:text-base text-amber-50/85 leading-relaxed mb-7">
+        Abdur, Deepanshu, Sakshi &amp; the entire squad built a magical 3D birthday evening just for you — complete with a glowing cake, fireworks, music, and all of us gathered together to celebrate how truly special you are!
+      </p>
+
+      <button id="enter-party-btn" class="btn-royal btn-primary-glow pulse-ring w-full sm:w-auto px-9 py-4 rounded-2xl text-white font-bold text-base sm:text-lg tracking-wide cursor-pointer inline-flex items-center justify-center gap-2.5">
+        <span>🎉</span>
+        <span>Enter Celebration</span>
+      </button>
+
+      <p class="text-[11px] text-amber-200/60 mt-4">
+        Best experienced with sound on • Drag to explore in 360° • Tap characters!
+      </p>
+    </div>
+  </div>
+
+  <!-- Main Minimal HUD (Top Bar) -->
+  <div id="hud-ui" class="fixed inset-x-0 top-0 z-20 pointer-events-none p-3 sm:p-4 flex items-start justify-between gap-2 transition-opacity duration-300">
+    <!-- Title Badge -->
+    <div class="pointer-events-auto glass-panel rounded-2xl px-3.5 py-2 sm:px-4 sm:py-2.5 flex items-center gap-2.5 max-w-[65vw] sm:max-w-md">
+      <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-300 via-pink-500 to-purple-600 flex items-center justify-center text-lg shadow-lg shrink-0">
+        🎂
+      </div>
+      <div class="min-w-0">
+        <div id="hud-title" class="font-script text-xl sm:text-2xl gold-shimmer leading-none truncate pr-1">
+          Happy Birthday Jaya Ma'am
+        </div>
+        <div class="text-[10px] sm:text-xs text-amber-100/75 truncate mt-0.5">
+          Tap cake or characters • Drag to rotate
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Right Utility Buttons -->
+    <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
+      <button id="toggle-music-btn" title="Toggle Birthday Music" class="btn-royal glass-panel w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-base sm:text-lg text-amber-200 cursor-pointer">
+        🔊
+      </button>
+      <button id="toggle-labels-btn" title="Toggle Name Badges" class="btn-royal glass-panel w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-base sm:text-lg text-amber-200 cursor-pointer">
+        🏷️
+      </button>
+      <button id="toggle-hud-btn" title="Hide/Show Controls for Clean View" class="btn-royal glass-panel w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-base sm:text-lg text-amber-200 cursor-pointer">
+        👁️
+      </button>
+    </div>
+  </div>
+
+  <!-- Restore HUD Button (shown only when UI hidden) -->
+  <button id="restore-hud-btn" class="hidden fixed top-4 right-4 z-30 btn-royal glass-panel px-4 py-2 rounded-full text-xs font-semibold text-amber-100 items-center gap-2 cursor-pointer">
+    <span>✨</span> Show Controls
+  </button>
+
+  <!-- Camera Angle Preset Pills (Positioned above bottom dock so the 3D banner stays 100% clear) -->
+  <div id="camera-bar" class="fixed bottom-[64px] sm:bottom-[78px] left-1/2 -translate-x-1/2 z-20 max-w-[96vw] overflow-x-auto no-scrollbar pointer-events-auto transition-opacity duration-300">
+    <div class="glass-panel rounded-full p-1 flex items-center gap-1">
+      <button data-cam="stage" class="cam-pill px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap bg-amber-400/25 text-amber-100 border border-amber-300/50">
+        🌟 Stage
+      </button>
+      <button data-cam="cake" class="cam-pill px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap text-amber-100/75 hover:text-white border border-transparent">
+        🎂 Cake
+      </button>
+      <button data-cam="maam" class="cam-pill px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap text-amber-100/75 hover:text-white border border-transparent">
+        👑 Ma'am
+      </button>
+      <button data-cam="friends" class="cam-pill px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap text-amber-100/75 hover:text-white border border-transparent">
+        👯 Squad
+      </button>
+      <button data-cam="orbit" class="cam-pill px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap text-amber-100/75 hover:text-white border border-transparent">
+        🎬 Orbit
+      </button>
+    </div>
+  </div>
+
+  <!-- Bottom Action Dock -->
+  <div id="bottom-dock" class="fixed inset-x-0 bottom-0 z-20 p-2.5 sm:p-4 flex justify-center pointer-events-none transition-opacity duration-300">
+    <div class="pointer-events-auto glass-panel rounded-2xl sm:rounded-3xl p-1.5 sm:p-2 flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar max-w-full">
+      <button id="btn-candles" class="btn-royal btn-primary-glow px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold text-white flex items-center gap-1.5 sm:gap-2 whitespace-nowrap cursor-pointer">
+        <span id="candles-icon">💨</span>
+        <span id="candles-label">Blow Candles</span>
+      </button>
+
+      <button id="btn-cut-cake" class="btn-royal px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold bg-rose-500/25 hover:bg-rose-500/40 border border-rose-300/45 text-rose-50 flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+        <span>🔪</span>
+        <span id="cut-label">Cut Cake</span>
+      </button>
+
+      <button id="btn-fireworks" class="btn-royal px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold bg-amber-500/20 hover:bg-amber-500/35 border border-amber-300/45 text-amber-100 flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+        <span>🎆</span>
+        <span>Fireworks</span>
+      </button>
+
+      <button id="btn-card" class="btn-royal px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold bg-purple-500/25 hover:bg-purple-500/40 border border-purple-300/45 text-purple-50 flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+        <span>💌</span>
+        <span>Wish Card</span>
+      </button>
+
+      <button id="btn-customize" class="btn-royal px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 border border-white/25 text-white flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+        <span>✏️</span>
+        <span>Names</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Heartfelt Greeting Card Modal -->
+  <div id="wish-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-black/65 backdrop-blur-md">
+    <div class="relative w-full max-w-lg card-foil rounded-3xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto no-scrollbar transform transition-all">
+      <!-- Floating Hearts Decor -->
+      <div class="heart-float text-rose-400 text-xl" style="left: 10%; bottom: 10%; animation-delay: 0s;">💖</div>
+      <div class="heart-float text-amber-400 text-lg" style="right: 12%; bottom: 18%; animation-delay: 1.4s;">✨</div>
+      <div class="heart-float text-pink-400 text-xl" style="left: 82%; bottom: 5%; animation-delay: 2.3s;">🌸</div>
+
+      <button id="close-wish-btn" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-rose-900/10 hover:bg-rose-900/20 text-rose-900 font-bold flex items-center justify-center cursor-pointer transition">
+        ✕
+      </button>
+
+      <div class="text-center mb-5">
+        <div class="inline-block px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-600/30 text-amber-900 text-[11px] font-bold tracking-widest uppercase mb-2">
+          Golden Birthday Tribute
+        </div>
+        <h3 id="card-heading" class="font-script text-4xl sm:text-5xl text-rose-800 leading-tight">
+          Happy Birthday Jaya Ma'am!
+        </h3>
+      </div>
+
+      <div class="relative bg-white/75 rounded-2xl p-5 border border-amber-400/40 shadow-inner mb-5">
+        <p id="card-message-body" class="font-serif-royal italic text-[13.5px] sm:text-[15px] text-rose-950 leading-relaxed whitespace-pre-line">Ma’am, aapko tahe-dil se saalgirah ki bahut-bahut mubarakbaad. 🎂🌷
+
+Kuch log sirf apna farz nibhate hain, aur kuch log apni achhi baaton aur apne andaaz se dil mein ek khaas jagah bana lete hain. Aap unhi khaas logon mein se hain. ❤️
+
+“Khushiyon se saja rahe aapka har ek pal,
+Muskurahat se roshan rahe aapka har kal,
+Zindagi mein mile aapko har woh mukaam,
+Jiske aage bhi khoobsurat lage har ek khwaab.” ✨
+
+Aapki rehnumai, aapka pyaar aur students ke liye aapka apnapan hamesha yaad rahega. Bas dil se itni si khwahish hai ki aapki zindagi mein khushiyan kabhi kam na hon aur aapke chehre ki ye pyari si muskurahat hamesha yunhi bani rahe. 🌸
+
+Once again, Happy Birthday Ma’am! 🎉🎂💐
+Aapka aaj ka din bhi utna hi khoobsurat ho, jitni khoobsurat aapki muskurahat hai. ❤️</p>
+        <div id="card-signature" class="mt-4 text-right font-script text-2xl sm:text-3xl text-amber-800">
+          — With lots of love, Abdur, Deepanshu, Sakshi &amp; All Friends
+        </div>
+      </div>
+
+      <!-- Highlight Pills -->
+      <div class="grid grid-cols-3 gap-2 mb-5 text-center">
+        <div class="bg-amber-100/80 border border-amber-400/30 rounded-xl p-2">
+          <div class="text-lg">🌟</div>
+          <div class="text-[10px] font-bold text-amber-950">Pure Inspiration</div>
+        </div>
+        <div class="bg-rose-100/80 border border-rose-400/30 rounded-xl p-2">
+          <div class="text-lg">💖</div>
+          <div class="text-[10px] font-bold text-rose-950">Forever Grateful</div>
+        </div>
+        <div class="bg-purple-100/80 border border-purple-400/30 rounded-xl p-2">
+          <div class="text-lg">👑</div>
+          <div class="text-[10px] font-bold text-purple-950">Simply the Best</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-2.5">
+        <button id="card-celebrate-btn" class="btn-royal btn-primary-glow px-5 py-2.5 rounded-xl text-white font-bold text-xs sm:text-sm cursor-pointer">
+          🎆 Shower Fireworks for Ma'am!
+        </button>
+        <button id="card-copy-btn" class="btn-royal px-4 py-2.5 rounded-xl bg-rose-900/10 hover:bg-rose-900/20 text-rose-950 font-semibold text-xs sm:text-sm border border-rose-900/20 cursor-pointer">
+          📋 Copy Wish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customize Names & Message Modal -->
+  <div id="customize-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-black/70 backdrop-blur-md">
+    <div class="relative w-full max-w-xl glass-panel rounded-3xl p-5 sm:p-7 border border-amber-300/40 max-h-[90vh] overflow-y-auto no-scrollbar">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="font-serif-royal text-xl sm:text-2xl font-bold text-amber-100">
+            Personalize Celebration
+          </h3>
+          <p class="text-xs text-amber-100/70">Update Ma'am's name, your name, friends & wish card!</p>
+        </div>
+        <button id="close-custom-btn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+        <div>
+          <label class="block text-[11px] font-semibold text-amber-200 mb-1">👑 Ma'am's Name (Birthday Star)</label>
+          <input id="inp-maam" type="text" maxlength="26" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-amber-300/30 text-white text-sm focus:outline-none focus:border-amber-300" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-sky-200 mb-1">✨ Your Name</label>
+          <input id="inp-you" type="text" maxlength="18" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm focus:outline-none focus:border-amber-300" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-pink-200 mb-1">🌸 Friend 1 Name</label>
+          <input id="inp-f1" type="text" maxlength="18" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm focus:outline-none focus:border-amber-300" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-emerald-200 mb-1">🎉 Friend 2 Name</label>
+          <input id="inp-f2" type="text" maxlength="18" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm focus:outline-none focus:border-amber-300" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-cyan-200 mb-1">🎇 Friend 3 Name</label>
+          <input id="inp-f3" type="text" maxlength="18" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm focus:outline-none focus:border-amber-300" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-rose-200 mb-1">🎊 Friend 4 Name</label>
+          <input id="inp-f4" type="text" maxlength="18" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm focus:outline-none focus:border-amber-300" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-violet-200 mb-1">🎈 Friend 5 Name</label>
+          <input id="inp-f5" type="text" maxlength="18" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm focus:outline-none focus:border-amber-300" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-teal-200 mb-1">🎁 Friend 6 Name</label>
+          <input id="inp-f6" type="text" maxlength="18" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm focus:outline-none focus:border-amber-300" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[11px] font-semibold text-yellow-200 mb-1">🥳 Friend 7 Name</label>
+          <input id="inp-f7" type="text" maxlength="18" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm focus:outline-none focus:border-amber-300" />
+        </div>
+      </div>
+
+      <div class="mb-5">
+        <label class="block text-[11px] font-semibold text-amber-200 mb-1">💌 Custom Wish Card Message</label>
+        <textarea id="inp-message" rows="6" maxlength="1200" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm leading-relaxed focus:outline-none focus:border-amber-300"></textarea>
+      </div>
+
+      <div class="flex items-center justify-between gap-3">
+        <button id="reset-custom-btn" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-amber-100/80 text-xs font-semibold border border-white/15 cursor-pointer">
+          Reset Defaults
+        </button>
+        <button id="save-custom-btn" class="btn-royal btn-primary-glow px-6 py-2.5 rounded-xl text-white font-bold text-sm cursor-pointer">
+          ✨ Save & Update 3D Scene
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. DEFAULT PERSONALIZATION STATE & SAFE LOCALSTORAGE
+     *************************************************************************/
+    const DEFAULT_CONFIG = {
+      maam: "Jaya Ma'am",
+      you: "Abdur",
+      f1: "Sakshi",
+      f2: "Deepanshu",
+      f3: "Rohan",
+      f4: "Ananya",
+      f5: "Aryan",
+      f6: "Priya",
+      f7: "Kabir",
+      message:
+        "Ma’am, aapko tahe-dil se saalgirah ki bahut-bahut mubarakbaad. 🎂🌷\n\nKuch log sirf apna farz nibhate hain, aur kuch log apni achhi baaton aur apne andaaz se dil mein ek khaas jagah bana lete hain. Aap unhi khaas logon mein se hain. ❤️\n\n“Khushiyon se saja rahe aapka har ek pal,\nMuskurahat se roshan rahe aapka har kal,\nZindagi mein mile aapko har woh mukaam,\nJiske aage bhi khoobsurat lage har ek khwaab.” ✨\n\nAapki rehnumai, aapka pyaar aur students ke liye aapka apnapan hamesha yaad rahega. Bas dil se itni si khwahish hai ki aapki zindagi mein khushiyan kabhi kam na hon aur aapke chehre ki ye pyari si muskurahat hamesha yunhi bani rahe. 🌸\n\nOnce again, Happy Birthday Ma’am! 🎉🎂💐\nAapka aaj ka din bhi utna hi khoobsurat ho, jitni khoobsurat aapki muskurahat hai. ❤️"
+    };
+
+    function loadConfig() {
+      try {
+        const rawV5 = localStorage.getItem('maam_birthday_3d_cfg_v5');
+        if (rawV5) {
+          return Object.assign({}, DEFAULT_CONFIG, JSON.parse(rawV5));
+        }
+        const prevRaw =
+          localStorage.getItem('maam_birthday_3d_cfg_v4') ||
+          localStorage.getItem('maam_birthday_3d_cfg_v3') ||
+          localStorage.getItem('maam_birthday_3d_cfg_v2');
+        if (prevRaw) {
+          const parsed = JSON.parse(prevRaw);
+          if (typeof parsed.maam === 'string') {
+            parsed.maam = parsed.maam.replace(/\s*gupta\b/gi, '').replace(/\s+/g, ' ').trim() || DEFAULT_CONFIG.maam;
+          }
+          return Object.assign({}, DEFAULT_CONFIG, parsed);
+        }
+      } catch (e) {
+        // Storage blocked or unavailable — fail softly
+      }
+      return Object.assign({}, DEFAULT_CONFIG);
+    }
+
+    function saveConfig(cfg) {
+      try {
+        localStorage.setItem('maam_birthday_3d_cfg_v5', JSON.stringify(cfg));
+      } catch (e) {
+        // Fail softly
+      }
+    }
+
+    let config = loadConfig();
+
+    // Global runtime scene state
+    const appState = {
+      candlesLit: true,
+      cakeCut: false,
+      cakeCutProgress: 0,
+      sliceOutProgress: 0,
+      musicEnabled: true,
+      musicStarted: false,
+      labelsVisible: true,
+      hudVisible: true,
+      activeCamPreset: 'stage',
+      celebrationTimer: 0,
+      knifeAnimTime: -1,
+      autoOrbit: false,
+      elapsed: 0
+    };
+
+    /*************************************************************************
+     * 2. TOAST HELPER (NO alert/confirm)
+     *************************************************************************/
+    let toastTimeout = null;
+    function showToast(text, icon = '✨', duration = 3400) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = text;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, duration);
+    }
+
+    /*************************************************************************
+     * 3. SYNTHESIZED AUDIO ENGINE (TONE.JS — ZERO EXTERNAL URLS)
+     *************************************************************************/
+    const BirthdayAudio = {
+      synth: null,
+      loopTimer: null,
+      noteIdx: 0,
+      melody: [
+        // Classic Happy Birthday in warm F-major celesta tuning
+        { n: 'C4', d: '8n', t: 0.35 }, { n: 'C4', d: '8n', t: 0.25 },
+        { n: 'D4', d: '4n', t: 0.55 }, { n: 'C4', d: '4n', t: 0.55 },
+        { n: 'F4', d: '4n', t: 0.55 }, { n: 'E4', d: '2n', t: 1.05 },
+
+        { n: 'C4', d: '8n', t: 0.35 }, { n: 'C4', d: '8n', t: 0.25 },
+        { n: 'D4', d: '4n', t: 0.55 }, { n: 'C4', d: '4n', t: 0.55 },
+        { n: 'G4', d: '4n', t: 0.55 }, { n: 'F4', d: '2n', t: 1.05 },
+
+        { n: 'C4', d: '8n', t: 0.35 }, { n: 'C4', d: '8n', t: 0.25 },
+        { n: 'C5', d: '4n', t: 0.55 }, { n: 'A4', d: '4n', t: 0.55 },
+        { n: 'F4', d: '4n', t: 0.55 }, { n: 'E4', d: '4n', t: 0.55 },
+        { n: 'D4', d: '2n', t: 0.95 },
+
+        { n: 'Bb4', d: '8n', t: 0.35 }, { n: 'Bb4', d: '8n', t: 0.25 },
+        { n: 'A4', d: '4n', t: 0.55 }, { n: 'F4', d: '4n', t: 0.55 },
+        { n: 'G4', d: '4n', t: 0.55 }, { n: 'F4', d: '2n', t: 1.75 }
+      ],
+      sparkleSynth: null,
+      noiseSynth: null,
+      boomSynth: null,
+      async initAndStart() {
+        try {
+          if (typeof Tone === 'undefined') return;
+          await Tone.start();
+          if (!this.synth) {
+            const reverb = new Tone.Reverb({ decay: 3.2, wet: 0.42 }).toDestination();
+            this.synth = new Tone.PolySynth(Tone.Synth, {
+              oscillator: { type: 'triangle' },
+              envelope: { attack: 0.02, decay: 0.35, sustain: 0.18, release: 1.1 }
+            }).connect(reverb);
+            this.synth.volume.value = -11;
+
+            this.sparkleSynth = new Tone.Synth({
+              oscillator: { type: 'sine' },
+              envelope: { attack: 0.01, decay: 0.22, sustain: 0, release: 0.35 }
+            }).connect(reverb);
+            this.sparkleSynth.volume.value = -10;
+
+            this.noiseSynth = new Tone.NoiseSynth({
+              noise: { type: 'pink' },
+              envelope: { attack: 0.04, decay: 0.32, sustain: 0, release: 0.25 }
+            }).toDestination();
+            this.noiseSynth.volume.value = -15;
+
+            this.boomSynth = new Tone.MembraneSynth({
+              pitchDecay: 0.06,
+              octaves: 5,
+              envelope: { attack: 0.004, decay: 0.45, sustain: 0.01, release: 0.55 }
+            }).toDestination();
+            this.boomSynth.volume.value = -13;
+          }
+          appState.musicStarted = true;
+          this.scheduleNext();
+        } catch (err) {
+          // Graceful fallback if audio unavailable
+        }
+      },
+      scheduleNext() {
+        if (this.loopTimer) clearTimeout(this.loopTimer);
+        if (!appState.musicStarted || !appState.musicEnabled) return;
+        try {
+          const item = this.melody[this.noteIdx];
+          this.synth.triggerAttackRelease(item.n, item.d);
+          // Warm music-box harmony on downbeats
+          if (item.n === 'F4' && item.d === '2n') {
+            this.synth.triggerAttackRelease(['A3', 'C4'], '2n');
+          } else if (item.n === 'E4' && item.d === '2n') {
+            this.synth.triggerAttackRelease(['G3', 'C4'], '2n');
+          }
+          this.noteIdx = (this.noteIdx + 1) % this.melody.length;
+          this.loopTimer = setTimeout(() => this.scheduleNext(), item.t * 1000);
+        } catch (e) {}
+      },
+      toggle() {
+        appState.musicEnabled = !appState.musicEnabled;
+        if (appState.musicEnabled) {
+          if (!appState.musicStarted) this.initAndStart();
+          else this.scheduleNext();
+          showToast("Birthday melody turned ON", "🎵");
+        } else {
+          if (this.loopTimer) clearTimeout(this.loopTimer);
+          showToast("Music muted", "🔇");
+        }
+        document.getElementById('toggle-music-btn').textContent = appState.musicEnabled ? '🔊' : '🔇';
+      },
+      playSparkle() {
+        if (!appState.musicEnabled || !this.sparkleSynth) return;
+        try {
+          const notes = ['C5', 'E5', 'G5', 'B5', 'C6'];
+          notes.forEach((n, i) => {
+            this.sparkleSynth.triggerAttackRelease(n, '16n', Tone.now() + i * 0.055);
+          });
+        } catch (e) {}
+      },
+      playWhoosh() {
+        if (!appState.musicEnabled || !this.noiseSynth) return;
+        try {
+          this.noiseSynth.triggerAttackRelease('0.35s');
+        } catch (e) {}
+      },
+      playFireworkPop() {
+        if (!appState.musicEnabled || !this.boomSynth) return;
+        try {
+          this.boomSynth.triggerAttackRelease('G1', '8n');
+          if (this.noiseSynth) this.noiseSynth.triggerAttackRelease('0.18s', Tone.now() + 0.04);
+        } catch (e) {}
+      },
+      playCheers() {
+        if (!appState.musicEnabled || !this.synth) return;
+        try {
+          this.playSparkle();
+          const chords = [['F4', 'A4', 'C5'], ['G4', 'B4', 'D5'], ['C5', 'E5', 'G5', 'C6']];
+          chords.forEach((ch, idx) => {
+            this.synth.triggerAttackRelease(ch, '4n', Tone.now() + idx * 0.22);
+          });
+        } catch (e) {}
+      }
+    };
+
+    /*************************************************************************
+     * 4. PROCEDURAL HIGH-RESOLUTION TEXTURE FACTORY (NO EXTERNAL IMAGES)
+     *************************************************************************/
+    function createMarbleTexture(baseColor = '#1c122e', veinColor = '#c89b3c', secondaryVein = '#5c3c7a') {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = baseColor;
+      ctx.fillRect(0, 0, 512, 512);
+
+      // Subtle cloudy tonal depth
+      for (let i = 0; i < 40; i++) {
+        const x = Math.random() * 512;
+        const y = Math.random() * 512;
+        const r = 40 + Math.random() * 110;
+        const grad = ctx.createRadialGradient(x, y, 4, x, y, r);
+        grad.addColorStop(0, i % 2 === 0 ? 'rgba(90, 52, 128, 0.14)' : 'rgba(255, 224, 178, 0.04)');
+        grad.addColorStop(1, 'transparent');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 512);
+      }
+
+      // Elegant marble veins
+      function drawVein(color, width, alpha) {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.globalAlpha = alpha;
+        ctx.lineWidth = width;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        let x = Math.random() * 512;
+        let y = 0;
+        ctx.moveTo(x, y);
+        while (y < 512) {
+          x += (Math.random() - 0.48) * 34;
+          y += 14 + Math.random() * 20;
+          ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+      for (let v = 0; v < 9; v++) drawVein(secondaryVein, 2 + Math.random() * 3, 0.22);
+      for (let v = 0; v < 6; v++) drawVein(veinColor, 0.8 + Math.random() * 1.4, 0.35);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function createRadialGlowTexture(inner = 'rgba(255,248,210,1)', mid = 'rgba(255,180,60,0.45)') {
+      const c = document.createElement('canvas');
+      c.width = 128;
+      c.height = 128;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(64, 64, 2, 64, 64, 64);
+      g.addColorStop(0, inner);
+      g.addColorStop(0.32, mid);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 128, 128);
+      return new THREE.CanvasTexture(c);
+    }
+
+    function createBannerTexture(name) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1024;
+      canvas.height = 256;
+      const ctx = canvas.getContext('2d');
+
+      // Deep velvet plum backdrop
+      const bg = ctx.createLinearGradient(0, 0, 1024, 256);
+      bg.addColorStop(0, '#2a0b38');
+      bg.addColorStop(0.5, '#4c0f38');
+      bg.addColorStop(1, '#2a0b38');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1024, 256);
+
+      // Ornate gold double frame
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(14, 14, 996, 228);
+      ctx.strokeStyle = '#fde68a';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(26, 26, 972, 204);
+
+      // Tiny glowing corner stars
+      ctx.fillStyle = '#fde68a';
+      [[48, 48], [976, 48], [48, 208], [976, 208]].forEach(([sx, sy]) => {
+        ctx.beginPath();
+        ctx.arc(sx, sy, 6, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Radiant text glow
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      ctx.shadowColor = '#f59e0b';
+      ctx.shadowBlur = 26;
+      ctx.fillStyle = '#fde68a';
+      ctx.font = 'bold 54px Georgia, serif';
+      ctx.fillText('HAPPY BIRTHDAY', 512, 92);
+
+      ctx.shadowColor = '#ec4899';
+      ctx.shadowBlur = 28;
+      ctx.fillStyle = '#fff1f2';
+      const displayName = (name || "Jaya Ma'am").toUpperCase();
+      ctx.font = displayName.length > 13 ? 'italic bold 60px Georgia, serif' : 'italic bold 76px Georgia, serif';
+      ctx.fillText(displayName, 512, 174, 910);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function createFrostingTexture(topColor, botColor) {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 0, 256);
+      g.addColorStop(0, topColor);
+      g.addColorStop(1, botColor);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 256, 256);
+
+      // Soft horizontal buttercream swirl ridges
+      ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+      ctx.lineWidth = 4;
+      for (let y = 16; y < 256; y += 22) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.bezierCurveTo(80, y + 6, 170, y - 6, 256, y);
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function createCakePlaqueTexture(name) {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 160;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#5c1428';
+      ctx.fillRect(0, 0, 512, 160);
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(8, 8, 496, 144);
+      ctx.fillStyle = '#fef3c7';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const plaqueLabel = (name || "Jaya Ma'am");
+      ctx.font = plaqueLabel.length > 12 ? 'italic bold 36px Georgia, serif' : 'italic bold 42px Georgia, serif';
+      ctx.fillText('Best ' + plaqueLabel + '!', 256, 80, 464);
+      const tex = new THREE.CanvasTexture(c);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function createFabricPatternTexture(baseHex, goldHex) {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = baseHex;
+      ctx.fillRect(0, 0, 256, 256);
+
+      // Elegant tiny gold zari diamond motif
+      ctx.strokeStyle = goldHex;
+      ctx.globalAlpha = 0.25;
+      ctx.lineWidth = 2;
+      const step = 32;
+      for (let x = 0; x <= 256; x += step) {
+        for (let y = 0; y <= 256; y += step) {
+          ctx.beginPath();
+          ctx.moveTo(x, y - 10);
+          ctx.lineTo(x + 10, y);
+          ctx.lineTo(x, y + 10);
+          ctx.lineTo(x - 10, y);
+          ctx.closePath();
+          ctx.stroke();
+
+          ctx.fillStyle = goldHex;
+          ctx.beginPath();
+          ctx.arc(x, y, 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(2, 2);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    /*************************************************************************
+     * 5. THREE.JS SCENE, RENDERER & CUSTOM SMOOTH CAMERA CONTROLLER
+     *************************************************************************/
+    let scene, camera, renderer;
+    let glowTexture, whiteGlowTexture;
+    let bannerMat, plaqueMat;
+    let cakeGroup, candleFlames = [], candleLights = [], cakeKnife, cakeSliceGroup, cutRevealGroup;
+    let characters = []; // { id, nameKey, role, group, labelEl, headWorldAnchor, basePos, baseRotY, limbs, jumpOffset, waveBoost, blinkTimer, bubbleCooldown }
+    let balloonGroups = [];
+    let fairyBulbMats = [];
+    let confettiParticles = [];
+    let ambientPetals = [];
+    let smokeParticles = [];
+    let fireworks = [];
+    let skyStars;
+
+    // Camera spherical orbit state (supports drag, wheel zoom, pinch zoom, preset lerps)
+    const camState = {
+      target: new THREE.Vector3(0, 1.55, -0.4),
+      desiredTarget: new THREE.Vector3(0, 1.55, -0.4),
+      radius: 11.8,
+      desiredRadius: 11.8,
+      theta: 0.0,       // horizontal angle
+      desiredTheta: 0.0,
+      phi: 1.24,        // vertical angle from +Y
+      desiredPhi: 1.24,
+      isDragging: false,
+      pointerDownX: 0,
+      pointerDownY: 0,
+      prevX: 0,
+      prevY: 0,
+      pinchDist: 0,
+      hasMoved: false
+    };
+
+    const CAM_PRESETS = {
+      stage:   { target: [0, 1.55, -0.45], radius: 11.8, theta: 0.0, phi: 1.25 },
+      cake:    { target: [0, 1.95, 0.0],   radius: 3.85, theta: 0.34, phi: 1.18 },
+      maam:    { target: [0, 1.85, -1.95], radius: 4.5,  theta: -0.06, phi: 1.32 },
+      friends: { target: [0, 1.45, -0.45], radius: 10.2, theta: 0.56, phi: 1.22 },
+      orbit:   { target: [0, 1.60, -0.45], radius: 11.4, theta: 0.0, phi: 1.22, auto: true }
+    };
+
+    function setCamPreset(presetKey, showMsg = false) {
+      const p = CAM_PRESETS[presetKey];
+      if (!p) return;
+      appState.activeCamPreset = presetKey;
+      appState.autoOrbit = !!p.auto;
+      camState.desiredTarget.set(p.target[0], p.target[1], p.target[2]);
+      camState.desiredRadius = p.radius;
+      camState.desiredPhi = p.phi;
+      if (!p.auto) {
+        camState.desiredTheta = p.theta;
+      }
+
+      document.querySelectorAll('.cam-pill').forEach(btn => {
+        const active = btn.getAttribute('data-cam') === presetKey;
+        btn.classList.toggle('bg-amber-400/25', active);
+        btn.classList.toggle('text-amber-100', active);
+        btn.classList.toggle('border-amber-300/50', active);
+        btn.classList.toggle('text-amber-100/75', !active);
+        btn.classList.toggle('border-transparent', !active);
+      });
+
+      if (showMsg && presetKey === 'orbit') {
+        showToast('Cinematic 360° orbit enabled', '🎬');
+      }
+    }
+
+    function initThree() {
+      const container = document.getElementById('canvas-container');
+      scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x160a28, 0.022);
+
+      camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 140);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.16;
+
+      container.appendChild(renderer.domElement);
+
+      glowTexture = createRadialGlowTexture('rgba(255,244,196,1)', 'rgba(255,168,52,0.5)');
+      whiteGlowTexture = createRadialGlowTexture('rgba(255,255,255,1)', 'rgba(244,114,182,0.4)');
+
+      // Build Lights, Sky, Stage, Arch, Cake, Characters, Decor
+      setupLights();
+      buildTwilightSkyAndStars();
+      buildTerraceStage();
+      buildPergolaBackdrop();
+      buildBalloonsAndGifts();
+      buildLuxuryCakeAndTable();
+      buildCelebrationCharacters();
+      buildAmbientPetalsAndFireflies();
+
+      // Attach camera & raycast interaction listeners
+      bindPointerAndTouchControls(renderer.domElement);
+      window.addEventListener('resize', onWindowResize);
+      onWindowResize();
+    }
+
+    function setupLights() {
+      // Soft twilight ambient hemisphere
+      const hemi = new THREE.HemisphereLight(0xc4b5fd, 0x3b1d2e, 0.72);
+      scene.add(hemi);
+
+      // Warm golden hero spotlight illuminating Ma'am & cake
+      const heroKey = new THREE.SpotLight(0xffe4b5, 1.55, 36, Math.PI / 4.2, 0.55, 1.2);
+      heroKey.position.set(2.5, 11.5, 8.2);
+      heroKey.castShadow = true;
+      heroKey.shadow.mapSize.width = window.innerWidth < 768 ? 1024 : 2048;
+      heroKey.shadow.mapSize.height = window.innerWidth < 768 ? 1024 : 2048;
+      heroKey.shadow.camera.near = 2;
+      heroKey.shadow.camera.far = 26;
+      heroKey.shadow.bias = -0.0005;
+      heroKey.target.position.set(0, 1.2, -0.8);
+      scene.add(heroKey);
+      scene.add(heroKey.target);
+
+      // Magenta-rose rim light from behind-left for cinematic depth
+      const rimLeft = new THREE.PointLight(0xf472b6, 1.15, 22);
+      rimLeft.position.set(-7.5, 5.2, -5.0);
+      scene.add(rimLeft);
+
+      // Cool royal indigo/violet rim light from behind-right
+      const rimRight = new THREE.PointLight(0x818cf8, 1.1, 22);
+      rimRight.position.set(7.5, 5.2, -4.5);
+      scene.add(rimRight);
+
+      // Warm stage floor bounce fill
+      const frontFill = new THREE.DirectionalLight(0xffedd5, 0.45);
+      frontFill.position.set(-4, 4.5, 9);
+      scene.add(frontFill);
+    }
+
+    function buildTwilightSkyAndStars() {
+      // Custom gradient shader sky dome
+      const skyGeo = new THREE.SphereGeometry(68, 32, 24);
+      const skyMat = new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        depthWrite: false,
+        uniforms: {
+          topColor: { value: new THREE.Color(0x0c0620) },
+          midColor: { value: new THREE.Color(0x281048) },
+          bottomColor: { value: new THREE.Color(0x5c1f4a) }
+        },
+        vertexShader: `
+          varying vec3 vWorldPos;
+          void main() {
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            vWorldPos = wp.xyz;
+            gl_Position = projectionMatrix * viewMatrix * wp;
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 topColor;
+          uniform vec3 midColor;
+          uniform vec3 bottomColor;
+          varying vec3 vWorldPos;
+          void main() {
+            float h = normalize(vWorldPos).y;
+            vec3 col = mix(bottomColor, midColor, smoothstep(-0.1, 0.25, h));
+            col = mix(col, topColor, smoothstep(0.25, 0.85, h));
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `
+      });
+      scene.add(new THREE.Mesh(skyGeo, skyMat));
+
+      // Glowing crescent-like full moon high behind the arch
+      const moon = new THREE.Mesh(
+        new THREE.SphereGeometry(2.4, 24, 24),
+        new THREE.MeshBasicMaterial({ color: 0xfff8dc })
+      );
+      moon.position.set(-14, 17, -42);
+      scene.add(moon);
+
+      const moonGlow = new THREE.Sprite(
+        new THREE.SpriteMaterial({ map: glowTexture, color: 0xfde68a, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending })
+      );
+      moonGlow.position.copy(moon.position);
+      moonGlow.scale.set(18, 18, 1);
+      scene.add(moonGlow);
+
+      // 3D Starfield
+      const count = 750;
+      const positions = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        const r = 34 + Math.random() * 26;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.random() * Math.PI * 0.48;
+        positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        positions[i * 3 + 1] = r * Math.cos(phi) + 2;
+        positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+      }
+      const starGeo = new THREE.BufferGeometry();
+      starGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const starMat = new THREE.PointsMaterial({
+        size: 0.35,
+        color: 0xfffbeb,
+        map: glowTexture,
+        transparent: true,
+        opacity: 0.9,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+      skyStars = new THREE.Points(starGeo, starMat);
+      scene.add(skyStars);
+
+      // Volumetric golden light cones softly shining down onto stage
+      const coneGeo = new THREE.ConeGeometry(4.2, 13, 32, 1, true);
+      const coneMat = new THREE.MeshBasicMaterial({
+        color: 0xfde68a,
+        transparent: true,
+        opacity: 0.04,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+      const beam1 = new THREE.Mesh(coneGeo, coneMat);
+      beam1.position.set(-2.5, 6.4, -1.2);
+      beam1.rotation.z = -0.22;
+      scene.add(beam1);
+
+      const beam2 = new THREE.Mesh(coneGeo, coneMat);
+      beam2.position.set(2.5, 6.4, -1.2);
+      beam2.rotation.z = 0.22;
+      scene.add(beam2);
+    }
+
+    function buildTerraceStage() {
+      const marbleTex = createMarbleTexture('#1a102a', '#d9a441', '#6b3fa0');
+      marbleTex.repeat.set(3, 3);
+
+      // Outer courtyard lawn/ground
+      const outerGround = new THREE.Mesh(
+        new THREE.CircleGeometry(38, 48),
+        new THREE.MeshStandardMaterial({ color: 0x0d0818, roughness: 0.95 })
+      );
+      outerGround.rotation.x = -Math.PI / 2;
+      outerGround.position.y = -0.35;
+      scene.add(outerGround);
+
+      // Lower terrace step
+      const step1 = new THREE.Mesh(
+        new THREE.CylinderGeometry(8.2, 8.6, 0.35, 64),
+        new THREE.MeshStandardMaterial({ color: 0x26163a, roughness: 0.55, metalness: 0.2 })
+      );
+      step1.position.y = -0.18;
+      step1.receiveShadow = true;
+      scene.add(step1);
+
+      // Main circular glossy marble celebration stage
+      const mainFloor = new THREE.Mesh(
+        new THREE.CylinderGeometry(6.8, 6.9, 0.16, 64),
+        new THREE.MeshPhysicalMaterial({
+          map: marbleTex,
+          roughness: 0.22,
+          metalness: 0.22,
+          clearcoat: 0.55,
+          clearcoatRoughness: 0.25
+        })
+      );
+      mainFloor.position.y = -0.08;
+      mainFloor.receiveShadow = true;
+      scene.add(mainFloor);
+
+      // Glowing golden brass rings inlaid around stage
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xfbbf24,
+        metalness: 0.85,
+        roughness: 0.22,
+        emissive: 0x78350f,
+        emissiveIntensity: 0.35
+      });
+
+      const outerTrim = new THREE.Mesh(new THREE.TorusGeometry(6.82, 0.06, 12, 96), goldMat);
+      outerTrim.rotation.x = Math.PI / 2;
+      outerTrim.position.y = 0.02;
+      scene.add(outerTrim);
+
+      const innerRing = new THREE.Mesh(new THREE.TorusGeometry(4.65, 0.035, 10, 80), goldMat);
+      innerRing.rotation.x = Math.PI / 2;
+      innerRing.position.y = 0.012;
+      scene.add(innerRing);
+
+      // Royal velvet carpet circle right under table & Ma'am
+      const carpetMat = new THREE.MeshStandardMaterial({
+        color: 0x7f1d38,
+        roughness: 0.88,
+        metalness: 0.08
+      });
+      const carpet = new THREE.Mesh(new THREE.CylinderGeometry(2.85, 2.9, 0.04, 48), carpetMat);
+      carpet.position.set(0, 0.015, -0.55);
+      carpet.receiveShadow = true;
+      scene.add(carpet);
+
+      const carpetGoldEdge = new THREE.Mesh(new THREE.TorusGeometry(2.86, 0.035, 10, 64), goldMat);
+      carpetGoldEdge.rotation.x = Math.PI / 2;
+      carpetGoldEdge.position.set(0, 0.03, -0.55);
+      scene.add(carpetGoldEdge);
+
+      // Ma'am's subtle royal spotlight dais behind cake
+      const dais = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.92, 0.08, 32), goldMat);
+      dais.position.set(0, 0.04, -2.32);
+      dais.receiveShadow = true;
+      scene.add(dais);
+
+      // Ornate glowing lantern bollards framing the terrace back arc
+      const pillarCount = 9;
+      for (let i = 0; i < pillarCount; i++) {
+        const angle = Math.PI * 0.14 + (i / (pillarCount - 1)) * Math.PI * 0.72;
+        const px = Math.cos(angle) * 6.55;
+        const pz = -Math.sin(angle) * 6.55;
+
+        const pillar = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.11, 0.15, 1.35, 12),
+          new THREE.MeshStandardMaterial({ color: 0x3b224f, metalness: 0.45, roughness: 0.4 })
+        );
+        pillar.position.set(px, 0.67, pz);
+        pillar.castShadow = true;
+        scene.add(pillar);
+
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.08, 12), goldMat);
+        cap.position.set(px, 1.38, pz);
+        scene.add(cap);
+
+        const orb = new THREE.Mesh(
+          new THREE.SphereGeometry(0.16, 16, 16),
+          new THREE.MeshBasicMaterial({ color: 0xfff3c4 })
+        );
+        orb.position.set(px, 1.56, pz);
+        scene.add(orb);
+
+        const orbGlow = new THREE.Sprite(
+          new THREE.SpriteMaterial({ map: glowTexture, color: 0xfbbf24, transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending })
+        );
+        orbGlow.position.set(px, 1.56, pz);
+        orbGlow.scale.set(1.3, 1.3, 1);
+        scene.add(orbGlow);
+      }
+
+      // Romantic hedge shrubs softly enclosing the backdrop perimeter
+      const foliageColors = [0x1c3d32, 0x264e3f, 0x163128];
+      for (let i = 0; i < 16; i++) {
+        const ang = Math.PI * 0.05 + (i / 15) * Math.PI * 0.9;
+        const bx = Math.cos(ang) * 7.8;
+        const bz = -Math.sin(ang) * 7.8;
+        const bush = new THREE.Mesh(
+          new THREE.DodecahedronGeometry(0.85 + Math.random() * 0.4, 1),
+          new THREE.MeshStandardMaterial({
+            color: foliageColors[i % foliageColors.length],
+            roughness: 0.9
+          })
+        );
+        bush.position.set(bx, 0.35 + Math.random() * 0.2, bz);
+        bush.scale.set(1.3, 0.85 + Math.random() * 0.3, 1.0);
+        scene.add(bush);
+      }
+
+      // Far glowing cityscape / dreamy lantern bokeh dots on horizon
+      for (let i = 0; i < 22; i++) {
+        const ang = -Math.PI + (i / 22) * Math.PI * 2;
+        if (Math.sin(ang) > 0.25) continue; // Keep camera foreground open
+        const lx = Math.cos(ang) * (20 + Math.random() * 8);
+        const lz = Math.sin(ang) * (16 + Math.random() * 10) - 6;
+        const ly = 1.6 + Math.random() * 5.2;
+        const col = [0xfde68a, 0xf9a8d4, 0xc4b5fd][i % 3];
+        const lSprite = new THREE.Sprite(
+          new THREE.SpriteMaterial({ map: glowTexture, color: col, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending })
+        );
+        lSprite.position.set(lx, ly, lz);
+        const sz = 1.4 + Math.random() * 1.4;
+        lSprite.scale.set(sz, sz, 1);
+        scene.add(lSprite);
+      }
+    }
+
+    function buildPergolaBackdrop() {
+      const group = new THREE.Group();
+      group.position.set(0, 0, -4.35);
+      scene.add(group);
+
+      const goldMetal = new THREE.MeshStandardMaterial({
+        color: 0xf59e0b,
+        metalness: 0.88,
+        roughness: 0.2,
+        emissive: 0x451a03,
+        emissiveIntensity: 0.35
+      });
+
+      // Grand Golden Arch Columns
+      [-3.5, 3.5].forEach(x => {
+        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 4.3, 16), goldMetal);
+        col.position.set(x, 2.15, 0);
+        col.castShadow = true;
+        group.add(col);
+
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 0.32, 16), goldMetal);
+        base.position.set(x, 0.16, 0);
+        group.add(base);
+      });
+
+      // Curved Golden Floral Arch Overhead
+      const archGeo = new THREE.TorusGeometry(3.5, 0.11, 12, 60, Math.PI);
+      const arch = new THREE.Mesh(archGeo, goldMetal);
+      arch.position.set(0, 4.2, 0);
+      group.add(arch);
+
+      const innerArch = new THREE.Mesh(new THREE.TorusGeometry(3.22, 0.045, 10, 60, Math.PI), goldMetal);
+      innerArch.position.set(0, 4.2, 0);
+      group.add(innerArch);
+
+      // Lush Pink, Peach, Rose & Ivory Flowers along the arch
+      const flowerColors = [0xf472b6, 0xfb7185, 0xfef3c7, 0xfbbf24, 0xe879f9];
+      for (let i = 0; i <= 26; i++) {
+        const a = (i / 26) * Math.PI;
+        const r = 3.46 + (Math.random() - 0.5) * 0.25;
+        const fx = Math.cos(a) * r;
+        const fy = 4.2 + Math.sin(a) * r;
+        const fz = (Math.random() - 0.5) * 0.38 + 0.12;
+        const bloom = new THREE.Mesh(
+          new THREE.DodecahedronGeometry(0.18 + Math.random() * 0.11, 1),
+          new THREE.MeshStandardMaterial({
+            color: flowerColors[i % flowerColors.length],
+            roughness: 0.65,
+            emissive: flowerColors[i % flowerColors.length],
+            emissiveIntensity: 0.14
+          })
+        );
+        bloom.position.set(fx, fy, fz);
+        group.add(bloom);
+      }
+
+      // Vertical floral clusters framing arch columns
+      [-3.45, 3.45].forEach(x => {
+        for (let h = 1.0; h <= 4.1; h += 0.42) {
+          const bloom = new THREE.Mesh(
+            new THREE.DodecahedronGeometry(0.17 + Math.random() * 0.09, 1),
+            new THREE.MeshStandardMaterial({
+              color: flowerColors[Math.floor(h * 5) % flowerColors.length],
+              roughness: 0.68
+            })
+          );
+          bloom.position.set(x + (Math.random() - 0.5) * 0.28, h, 0.12);
+          group.add(bloom);
+        }
+      });
+
+      // Glowing Custom Banner Sign ("HAPPY BIRTHDAY MA'AM") suspended gracefully
+      bannerMat = new THREE.MeshStandardMaterial({
+        map: createBannerTexture(config.maam),
+        roughness: 0.25,
+        metalness: 0.12,
+        emissive: 0xffffff,
+        emissiveMap: createBannerTexture(config.maam),
+        emissiveIntensity: 0.72
+      });
+      const bannerMesh = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.4, 0.1), bannerMat);
+      bannerMesh.position.set(0, 4.45, 0.08);
+      group.add(bannerMesh);
+
+      // Gold backing frame for banner
+      const bannerBorder = new THREE.Mesh(new THREE.BoxGeometry(5.78, 1.56, 0.06), goldMetal);
+      bannerBorder.position.set(0, 4.45, 0.03);
+      group.add(bannerBorder);
+
+      // Draped fairy string lights crisscrossing between pillars & arch
+      const bulbColors = [0xfef08a, 0xfbcfe8, 0xfbbf24, 0xfffbeb];
+      const stringPaths = [
+        { p1: new THREE.Vector3(-6.2, 1.55, 1.2), p2: new THREE.Vector3(-3.5, 4.1, 0), sag: 0.9 },
+        { p1: new THREE.Vector3(6.2, 1.55, 1.2), p2: new THREE.Vector3(3.5, 4.1, 0), sag: 0.9 },
+        { p1: new THREE.Vector3(-3.5, 3.6, 0.2), p2: new THREE.Vector3(3.5, 3.6, 0.2), sag: 0.45 }
+      ];
+      stringPaths.forEach(sp => {
+        const pts = [];
+        for (let i = 0; i <= 14; i++) {
+          const t = i / 14;
+          const pt = new THREE.Vector3().lerpVectors(sp.p1, sp.p2, t);
+          pt.y -= Math.sin(t * Math.PI) * sp.sag;
+          pts.push(pt);
+        }
+        const curve = new THREE.CatmullRomCurve3(pts);
+        const tube = new THREE.Mesh(
+          new THREE.TubeGeometry(curve, 24, 0.014, 6, false),
+          new THREE.MeshBasicMaterial({ color: 0x3b2a1a })
+        );
+        group.add(tube);
+
+        for (let i = 1; i < 12; i++) {
+          const pt = curve.getPoint(i / 12);
+          const col = bulbColors[i % bulbColors.length];
+          const mat = new THREE.MeshBasicMaterial({ color: col });
+          fairyBulbMats.push({ mat, phase: Math.random() * Math.PI * 2, baseColor: new THREE.Color(col) });
+          const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 8), mat);
+          bulb.position.copy(pt);
+          group.add(bulb);
+
+          const halo = new THREE.Sprite(
+            new THREE.SpriteMaterial({ map: glowTexture, color: col, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending })
+          );
+          halo.position.copy(pt);
+          halo.scale.set(0.45, 0.45, 1);
+          group.add(halo);
+        }
+      });
+    }
+
+    function buildBalloonsAndGifts() {
+      // Metallic helium balloon clusters
+      const clusters = [
+        { x: -4.9, z: -2.6, colors: [0xf472b6, 0xfbbf24, 0xfff1f2, 0xc084fc] },
+        { x: 4.9, z: -2.6, colors: [0xfbbf24, 0xfb7185, 0xfde68a, 0xa78bfa] },
+        { x: -5.5, z: 0.4, colors: [0xe879f9, 0xfde68a, 0xf9a8d4] },
+        { x: 5.5, z: 0.4, colors: [0x60a5fa, 0xfbbf24, 0xfbcfe8] }
+      ];
+
+      clusters.forEach((cl, cIdx) => {
+        const weight = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.14, 0.17, 0.24, 12),
+          new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.85, roughness: 0.22 })
+        );
+        weight.position.set(cl.x, 0.12, cl.z);
+        scene.add(weight);
+
+        cl.colors.forEach((col, i) => {
+          const bGroup = new THREE.Group();
+          const ox = (Math.random() - 0.5) * 0.72;
+          const oz = (Math.random() - 0.5) * 0.6;
+          const h = 2.6 + i * 0.46 + (Math.random() * 0.35);
+          bGroup.position.set(cl.x + ox, h, cl.z + oz);
+
+          const mat = new THREE.MeshPhysicalMaterial({
+            color: col,
+            metalness: 0.45,
+            roughness: 0.14,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.08
+          });
+
+          const balloon = new THREE.Mesh(new THREE.SphereGeometry(0.36, 22, 20), mat);
+          balloon.scale.set(0.92, 1.12, 0.92);
+          balloon.castShadow = true;
+          bGroup.add(balloon);
+
+          // Tiny balloon knot
+          const knot = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.1, 8), mat);
+          knot.position.y = -0.4;
+          bGroup.add(knot);
+
+          // Thin string connecting down to anchor weight
+          const strLen = Math.hypot(ox, h - 0.4, oz);
+          const strGeo = new THREE.CylinderGeometry(0.008, 0.008, strLen, 6);
+          const str = new THREE.Mesh(strGeo, new THREE.MeshBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0.55 }));
+          str.position.set(-ox * 0.5, -h * 0.5 - 0.18, -oz * 0.5);
+          bGroup.add(str);
+
+          scene.add(bGroup);
+          balloonGroups.push({ group: bGroup, baseY: h, phase: Math.random() * Math.PI * 2 + cIdx });
+        });
+      });
+
+      // Luxury wrapped gift boxes flanking the velvet table base
+      const gifts = [
+        { x: -1.45, z: 0.68, w: 0.58, h: 0.48, d: 0.58, box: 0x9d174d, rib: 0xfbbf24, ry: 0.3 },
+        { x: -1.92, z: 0.32, w: 0.42, h: 0.36, d: 0.42, box: 0x4c1d95, rib: 0xfbcfe8, ry: -0.4 },
+        { x: 1.52, z: 0.62, w: 0.62, h: 0.54, d: 0.52, box: 0x1e3a8a, rib: 0xfde68a, ry: -0.25 },
+        { x: 2.02, z: 0.25, w: 0.44, h: 0.42, d: 0.44, box: 0x065f46, rib: 0xfbbf24, ry: 0.55 },
+        { x: 0.88, z: 1.02, w: 0.36, h: 0.30, d: 0.36, box: 0xdb2777, rib: 0xffffff, ry: 0.2 }
+      ];
+
+      gifts.forEach(g => {
+        const grp = new THREE.Group();
+        grp.position.set(g.x, 0, g.z);
+        grp.rotation.y = g.ry;
+
+        const boxMat = new THREE.MeshStandardMaterial({ color: g.box, roughness: 0.35, metalness: 0.18 });
+        const ribMat = new THREE.MeshStandardMaterial({ color: g.rib, roughness: 0.2, metalness: 0.72 });
+
+        const box = new THREE.Mesh(new THREE.BoxGeometry(g.w, g.h, g.d), boxMat);
+        box.position.y = g.h / 2;
+        box.castShadow = true;
+        box.receiveShadow = true;
+        grp.add(box);
+
+        // Lid slightly wider
+        const lid = new THREE.Mesh(new THREE.BoxGeometry(g.w + 0.05, 0.09, g.d + 0.05), boxMat);
+        lid.position.y = g.h + 0.02;
+        grp.add(lid);
+
+        // Cross ribbons
+        const r1 = new THREE.Mesh(new THREE.BoxGeometry(g.w + 0.06, g.h + 0.09, 0.08), ribMat);
+        r1.position.y = g.h / 2 + 0.02;
+        grp.add(r1);
+        const r2 = new THREE.Mesh(new THREE.BoxGeometry(0.08, g.h + 0.09, g.d + 0.06), ribMat);
+        r2.position.y = g.h / 2 + 0.02;
+        grp.add(r2);
+
+        // Cute ribbon bow loops
+        const bowGeo = new THREE.TorusGeometry(0.085, 0.026, 8, 18);
+        const bowL = new THREE.Mesh(bowGeo, ribMat);
+        bowL.position.set(-0.07, g.h + 0.12, 0);
+        bowL.rotation.set(0.3, 0.2, 0.5);
+        grp.add(bowL);
+        const bowR = new THREE.Mesh(bowGeo, ribMat);
+        bowR.position.set(0.07, g.h + 0.12, 0);
+        bowR.rotation.set(0.3, -0.2, -0.5);
+        grp.add(bowR);
+
+        scene.add(grp);
+      });
+    }
+
+    function buildLuxuryCakeAndTable() {
+      const tableGroup = new THREE.Group();
+      tableGroup.position.set(0, 0, 0);
+      scene.add(tableGroup);
+
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xfbbf24,
+        metalness: 0.9,
+        roughness: 0.18
+      });
+
+      // Draped Royal Burgundy Velvet Tablecloth
+      const clothMat = new THREE.MeshStandardMaterial({
+        color: 0x701a38,
+        roughness: 0.85,
+        metalness: 0.06
+      });
+      const tableCloth = new THREE.Mesh(new THREE.CylinderGeometry(1.32, 1.54, 1.12, 48), clothMat);
+      tableCloth.position.y = 0.58;
+      tableCloth.castShadow = true;
+      tableCloth.receiveShadow = true;
+      tableGroup.add(tableCloth);
+
+      // Gold draped trim around tablecloth bottom & top rim
+      const bottomRim = new THREE.Mesh(new THREE.TorusGeometry(1.53, 0.032, 10, 64), goldMat);
+      bottomRim.rotation.x = Math.PI / 2;
+      bottomRim.position.y = 0.06;
+      tableGroup.add(bottomRim);
+
+      const topCloth = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.34, 1.34, 0.08, 48),
+        new THREE.MeshStandardMaterial({ color: 0xfdf2f8, roughness: 0.65 })
+      );
+      topCloth.position.y = 1.14;
+      topCloth.receiveShadow = true;
+      tableGroup.add(topCloth);
+
+      const topGoldRim = new THREE.Mesh(new THREE.TorusGeometry(1.34, 0.025, 10, 64), goldMat);
+      topGoldRim.rotation.x = Math.PI / 2;
+      topGoldRim.position.y = 1.18;
+      tableGroup.add(topGoldRim);
+
+      // Brass ornate pedestal cake stand
+      const standBase = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.56, 0.08, 32), goldMat);
+      standBase.position.y = 1.22;
+      tableGroup.add(standBase);
+      const standStem = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.16, 0.28, 20), goldMat);
+      standStem.position.y = 1.38;
+      tableGroup.add(standStem);
+      const standPlate = new THREE.Mesh(new THREE.CylinderGeometry(1.06, 0.98, 0.06, 48), goldMat);
+      standPlate.position.y = 1.52;
+      standPlate.receiveShadow = true;
+      tableGroup.add(standPlate);
+
+      // Cake Root Group (for raycast clicking!)
+      cakeGroup = new THREE.Group();
+      cakeGroup.position.set(0, 1.55, 0);
+      cakeGroup.userData.isCake = true;
+      tableGroup.add(cakeGroup);
+
+      // Tier 1: Champagne-Vanilla Cream
+      const tier1Mat = new THREE.MeshStandardMaterial({
+        map: createFrostingTexture('#fffbeb', '#fde68a'),
+        roughness: 0.42
+      });
+      const tier1 = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 0.91, 0.46, 48), tier1Mat);
+      tier1.position.y = 0.23;
+      tier1.castShadow = true;
+      tier1.receiveShadow = true;
+      cakeGroup.add(tier1);
+
+      // Gold pearl border around base of Tier 1
+      for (let i = 0; i < 34; i++) {
+        const a = (i / 34) * Math.PI * 2;
+        const pearl = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 10), goldMat);
+        pearl.position.set(Math.cos(a) * 0.91, 0.04, Math.sin(a) * 0.91);
+        cakeGroup.add(pearl);
+      }
+
+      // Personalized Cake Plaque on front of Tier 1
+      plaqueMat = new THREE.MeshStandardMaterial({
+        map: createCakePlaqueTexture(config.maam),
+        roughness: 0.35
+      });
+      const plaque = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.22, 0.04), plaqueMat);
+      plaque.position.set(0, 0.23, 0.91);
+      cakeGroup.add(plaque);
+
+      // Tier 2: Blush Velvet Rose Frosting + Chocolate/Berry Glaze Drips
+      const tier2Mat = new THREE.MeshStandardMaterial({
+        map: createFrostingTexture('#fce7f3', '#f9a8d4'),
+        roughness: 0.38
+      });
+      const tier2 = new THREE.Mesh(new THREE.CylinderGeometry(0.64, 0.66, 0.42, 48), tier2Mat);
+      tier2.position.y = 0.67;
+      tier2.castShadow = true;
+      cakeGroup.add(tier2);
+
+      // Glossy Rose-Chocolate Ganache Drip Ring on Tier 2
+      const dripMat = new THREE.MeshPhysicalMaterial({
+        color: 0x5c1428,
+        roughness: 0.16,
+        metalness: 0.1,
+        clearcoat: 0.9
+      });
+      const dripTop = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 0.06, 48), dripMat);
+      dripTop.position.y = 0.87;
+      cakeGroup.add(dripTop);
+
+      for (let i = 0; i < 20; i++) {
+        const a = (i / 20) * Math.PI * 2;
+        const dripLen = 0.08 + ((i * 37) % 10) * 0.018;
+        const drip = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.025, dripLen, 10), dripMat);
+        drip.position.set(Math.cos(a) * 0.648, 0.86 - dripLen / 2, Math.sin(a) * 0.648);
+        cakeGroup.add(drip);
+        const dropTip = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), dripMat);
+        dropTip.position.set(Math.cos(a) * 0.648, 0.86 - dripLen, Math.sin(a) * 0.648);
+        cakeGroup.add(dropTip);
+      }
+
+      // Tier 3 (Top): Ivory Silk Frosting
+      const tier3Mat = new THREE.MeshStandardMaterial({
+        map: createFrostingTexture('#ffffff', '#fef3c7'),
+        roughness: 0.35
+      });
+      const tier3 = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.44, 0.38, 40), tier3Mat);
+      tier3.position.y = 1.07;
+      tier3.castShadow = true;
+      cakeGroup.add(tier3);
+
+      // Piped cream rosettes & fresh ruby strawberries around Tier 2/3 rims
+      const creamMat = new THREE.MeshStandardMaterial({ color: 0xfff8f0, roughness: 0.48 });
+      const berryMat = new THREE.MeshPhysicalMaterial({ color: 0xe11d48, roughness: 0.28, clearcoat: 0.6 });
+      const leafMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.6 });
+
+      for (let i = 0; i < 14; i++) {
+        const a = (i / 14) * Math.PI * 2;
+        const ros = new THREE.Mesh(new THREE.SphereGeometry(0.068, 12, 12), creamMat);
+        ros.scale.set(1, 0.72, 1);
+        ros.position.set(Math.cos(a) * 0.41, 1.28, Math.sin(a) * 0.41);
+        cakeGroup.add(ros);
+
+        if (i % 2 === 0) {
+          const berry = new THREE.Mesh(new THREE.ConeGeometry(0.052, 0.1, 10), berryMat);
+          berry.rotation.x = Math.PI;
+          berry.position.set(Math.cos(a) * 0.76, 0.51, Math.sin(a) * 0.76);
+          cakeGroup.add(berry);
+          const capLeaf = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.01, 0.02, 6), leafMat);
+          capLeaf.position.set(Math.cos(a) * 0.76, 0.56, Math.sin(a) * 0.76);
+          cakeGroup.add(capLeaf);
+        }
+      }
+
+      // Sparkling Star-Crown Cake Topper in the exact center
+      const topperStem = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.42, 8), goldMat);
+      topperStem.position.y = 1.46;
+      cakeGroup.add(topperStem);
+
+      const starGeo = new THREE.OctahedronGeometry(0.14, 0);
+      const starTopper = new THREE.Mesh(starGeo, new THREE.MeshStandardMaterial({
+        color: 0xfef08a,
+        metalness: 0.9,
+        roughness: 0.1,
+        emissive: 0xf59e0b,
+        emissiveIntensity: 0.75
+      }));
+      starTopper.position.y = 1.72;
+      starTopper.name = 'cakeTopperStar';
+      cakeGroup.add(starTopper);
+
+      // 7 Golden Birthday Candles + Animated Flames + Dynamic Glow Lights
+      const candleCount = 7;
+      for (let i = 0; i < candleCount; i++) {
+        const a = (i / candleCount) * Math.PI * 2;
+        const cx = Math.cos(a) * 0.25;
+        const cz = Math.sin(a) * 0.25;
+
+        const cColor = i % 2 === 0 ? 0xfbbf24 : 0xf472b6;
+        const candle = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.024, 0.024, 0.28, 12),
+          new THREE.MeshStandardMaterial({ color: cColor, roughness: 0.25, metalness: 0.35 })
+        );
+        candle.position.set(cx, 1.38, cz);
+        cakeGroup.add(candle);
+
+        const wick = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.005, 0.005, 0.05, 6),
+          new THREE.MeshBasicMaterial({ color: 0x221100 })
+        );
+        wick.position.set(cx, 1.54, cz);
+        cakeGroup.add(wick);
+
+        // Layered flame teardrop
+        const flameGroup = new THREE.Group();
+        flameGroup.position.set(cx, 1.59, cz);
+
+        const outerFlame = new THREE.Mesh(
+          new THREE.ConeGeometry(0.036, 0.11, 10),
+          new THREE.MeshBasicMaterial({ color: 0xff9f1c, transparent: true, opacity: 0.92 })
+        );
+        outerFlame.position.y = 0.04;
+        flameGroup.add(outerFlame);
+
+        const innerCore = new THREE.Mesh(
+          new THREE.SphereGeometry(0.022, 8, 8),
+          new THREE.MeshBasicMaterial({ color: 0xfffbe6 })
+        );
+        innerCore.position.y = 0.02;
+        flameGroup.add(innerCore);
+
+        const fHalo = new THREE.Sprite(
+          new THREE.SpriteMaterial({ map: glowTexture, color: 0xffb703, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending })
+        );
+        fHalo.scale.set(0.36, 0.36, 1);
+        fHalo.position.y = 0.04;
+        flameGroup.add(fHalo);
+
+        cakeGroup.add(flameGroup);
+        candleFlames.push({ group: flameGroup, phase: Math.random() * Math.PI * 2, basePos: flameGroup.position.clone() });
+      }
+
+      // Warm central flickering point light emitted by candles
+      const mainCandleLight = new THREE.PointLight(0xffb347, 1.45, 7.5);
+      mainCandleLight.position.set(0, 3.35, 0);
+      scene.add(mainCandleLight);
+      candleLights.push(mainCandleLight);
+
+      // Cut-cake inner reveal sponge patch & slice group (slides onto side plate on Cut Cake!)
+      cutRevealGroup = new THREE.Group();
+      cutRevealGroup.visible = false;
+      const spongeGeo = new THREE.BoxGeometry(0.28, 0.44, 0.38);
+      const spongeMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.8 });
+      const cutSpot = new THREE.Mesh(spongeGeo, spongeMat);
+      cutSpot.position.set(0.45, 0.23, 0.72);
+      cutSpot.rotation.y = 0.55;
+      cutRevealGroup.add(cutSpot);
+      cakeGroup.add(cutRevealGroup);
+
+      // Serving Plate on front-right of table holding the cut slice
+      cakeSliceGroup = new THREE.Group();
+      cakeSliceGroup.position.set(0.92, 1.19, 0.82);
+      cakeSliceGroup.visible = false;
+      const plate = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.28, 0.22, 0.03, 24),
+        new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.15, clearcoat: 0.8 })
+      );
+      cakeSliceGroup.add(plate);
+
+      // Layered cake slice wedge (sponge + pink cream + frosting!)
+      const wedgeGroup = new THREE.Group();
+      wedgeGroup.position.set(0, 0.02, 0);
+      const layerColors = [0xd9a05b, 0xf472b6, 0xd9a05b, 0xfff8f0];
+      layerColors.forEach((col, i) => {
+        const lyr = new THREE.Mesh(
+          new THREE.ConeGeometry(0.18, 0.06, 3),
+          new THREE.MeshStandardMaterial({ color: col, roughness: 0.65 })
+        );
+        // Box-wedge approximation using clean triangular prism via CylinderGeometry(3)
+        lyr.geometry = new THREE.CylinderGeometry(0.18, 0.18, 0.055, 3);
+        lyr.position.y = 0.03 + i * 0.055;
+        lyr.rotation.y = 0.6;
+        wedgeGroup.add(lyr);
+      });
+      const sliceBerry = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 10), berryMat);
+      sliceBerry.position.set(0, 0.26, 0);
+      wedgeGroup.add(sliceBerry);
+      cakeSliceGroup.add(wedgeGroup);
+      tableGroup.add(cakeSliceGroup);
+
+      // Golden Cake Knife (animates down when cutting!)
+      cakeKnife = new THREE.Group();
+      cakeKnife.visible = false;
+      const blade = new THREE.Mesh(
+        new THREE.BoxGeometry(0.02, 0.09, 0.72),
+        new THREE.MeshStandardMaterial({ color: 0xfef08a, metalness: 0.95, roughness: 0.12 })
+      );
+      blade.position.z = -0.35;
+      cakeKnife.add(blade);
+      const handle = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.032, 0.038, 0.34, 12),
+        new THREE.MeshStandardMaterial({ color: 0x701a38, roughness: 0.35 })
+      );
+      handle.rotation.x = Math.PI / 2;
+      handle.position.z = 0.18;
+      cakeKnife.add(handle);
+      cakeKnife.position.set(0.35, 3.65, 1.05);
+      cakeKnife.rotation.set(0.35, 0.35, 0);
+      scene.add(cakeKnife);
+    }
+
+    /*************************************************************************
+     * 6. STYLIZED HIGH-CRAFT 3D CHARACTER BUILDER (MA'AM + YOU + 5 FRIENDS)
+     *************************************************************************/
+    function createStylizedCharacter(opts) {
+      const root = new THREE.Group();
+      const s = opts.scale || 1.0;
+      root.scale.set(s, s, s);
+      root.position.set(opts.x, opts.y || 0, opts.z);
+      const lookY = Math.atan2(0 - opts.x, 2.2 - opts.z);
+      root.rotation.y = lookY;
+      root.userData.charId = opts.id;
+
+      const skinMat = new THREE.MeshStandardMaterial({
+        color: opts.skin || 0xf1c29b,
+        roughness: 0.56,
+        metalness: 0.02
+      });
+      const hairMat = new THREE.MeshStandardMaterial({
+        color: opts.hairColor || 0x1f1612,
+        roughness: 0.45,
+        metalness: 0.12
+      });
+      const outfitMat = opts.outfitPattern
+        ? new THREE.MeshStandardMaterial({
+            map: createFabricPatternTexture(opts.outfitColorHex, '#fbbf24'),
+            roughness: 0.55,
+            metalness: 0.14
+          })
+        : new THREE.MeshStandardMaterial({
+            color: opts.outfitColor,
+            roughness: 0.5,
+            metalness: 0.08
+          });
+      const accentMat = new THREE.MeshStandardMaterial({
+        color: opts.accentColor || 0xfbbf24,
+        roughness: 0.25,
+        metalness: 0.72
+      });
+      const shoeMat = new THREE.MeshStandardMaterial({ color: 0x1f1421, roughness: 0.45 });
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.9, roughness: 0.18 });
+
+      // Ground contact shadow disc for crisp grounded feel
+      const shadowDisc = new THREE.Mesh(
+        new THREE.CircleGeometry(0.46, 24),
+        new THREE.MeshBasicMaterial({ color: 0x090410, transparent: true, opacity: 0.35 })
+      );
+      shadowDisc.rotation.x = -Math.PI / 2;
+      shadowDisc.position.y = 0.015;
+      root.add(shadowDisc);
+
+      // Legs / Footwear
+      const legGeo = new THREE.CylinderGeometry(0.085, 0.072, 0.62, 14);
+      const pantsMat = new THREE.MeshStandardMaterial({ color: opts.pantsColor || 0x1e293b, roughness: 0.7 });
+
+      if (opts.style === 'saree' || opts.style === 'dress') {
+        // Flowing flared skirt/saree bottom using tapered cylinder
+        const skirtBottom = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.40, 0.92, 24), outfitMat);
+        skirtBottom.position.y = 0.50;
+        skirtBottom.castShadow = true;
+        skirtBottom.receiveShadow = true;
+        root.add(skirtBottom);
+
+        // Ornamental gold zari hem border
+        const hem = new THREE.Mesh(new THREE.TorusGeometry(0.39, 0.025, 8, 32), goldMat);
+        hem.rotation.x = Math.PI / 2;
+        hem.position.y = 0.06;
+        root.add(hem);
+
+        if (opts.style === 'saree') {
+          // Draped diagonal golden pallu sash across shoulder
+          const pallu = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.12, 0.72, 10), accentMat);
+          pallu.position.set(0.02, 1.15, 0.12);
+          pallu.rotation.set(0.18, 0.1, -0.58);
+          root.add(pallu);
+        }
+      } else {
+        // Styled pants & cute polished shoes
+        [-0.12, 0.12].forEach(lx => {
+          const leg = new THREE.Mesh(legGeo, pantsMat);
+          leg.position.set(lx, 0.34, 0);
+          leg.castShadow = true;
+          root.add(leg);
+
+          const shoe = new THREE.Mesh(new THREE.SphereGeometry(0.095, 14, 12), shoeMat);
+          shoe.scale.set(0.9, 0.58, 1.4);
+          shoe.position.set(lx, 0.055, 0.05);
+          root.add(shoe);
+        });
+      }
+
+      // Upper Body / Torso
+      const torso = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.21, opts.style === 'saree' || opts.style === 'dress' ? 0.23 : 0.20, 0.62, 20),
+        outfitMat
+      );
+      torso.position.y = 1.06;
+      torso.castShadow = true;
+      root.add(torso);
+
+      // Shoulders smooth rounded cap
+      const shoulders = new THREE.Mesh(new THREE.SphereGeometry(0.225, 18, 12), outfitMat);
+      shoulders.scale.set(1.18, 0.45, 0.86);
+      shoulders.position.y = 1.35;
+      root.add(shoulders);
+
+      // Optional blazer tie / kurta collar / necklace
+      if (opts.isMaam) {
+        const necklace = new THREE.Mesh(new THREE.TorusGeometry(0.125, 0.017, 8, 24), goldMat);
+        necklace.rotation.x = Math.PI / 2.3;
+        necklace.position.set(0, 1.34, 0.08);
+        root.add(necklace);
+        const pendant = new THREE.Mesh(new THREE.OctahedronGeometry(0.036, 0), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xbe123c, emissiveIntensity: 0.4 }));
+        pendant.position.set(0, 1.25, 0.18);
+        root.add(pendant);
+      } else if (opts.style === 'blazer') {
+        const shirtFront = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.36, 0.08), new THREE.MeshStandardMaterial({ color: 0xffffff }));
+        shirtFront.position.set(0, 1.22, 0.16);
+        root.add(shirtFront);
+        const pocketSq = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.04, 0.02), accentMat);
+        pocketSq.position.set(0.11, 1.22, 0.19);
+        root.add(pocketSq);
+      } else if (opts.style === 'kurta') {
+        const placket = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.28, 0.04), accentMat);
+        placket.position.set(0, 1.24, 0.19);
+        root.add(placket);
+      }
+
+      // Neck
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.076, 0.16, 12), skinMat);
+      neck.position.y = 1.44;
+      root.add(neck);
+
+      // Head Group (for nodding, blinking & joyful look)
+      const headGroup = new THREE.Group();
+      headGroup.position.set(0, 1.72, 0);
+      root.add(headGroup);
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.285, 28, 24), skinMat);
+      head.scale.set(1.0, 1.04, 0.96);
+      head.castShadow = true;
+      headGroup.add(head);
+
+      // Ears
+      [-0.275, 0.275].forEach(ex => {
+        const ear = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), skinMat);
+        ear.position.set(ex, -0.02, 0);
+        headGroup.add(ear);
+        if (opts.earrings) {
+          const jhumka = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), goldMat);
+          jhumka.position.set(ex, -0.09, 0.01);
+          headGroup.add(jhumka);
+        }
+      });
+
+      // Rosy warm blush cheeks
+      const blushMat = new THREE.MeshBasicMaterial({ color: 0xf472b6, transparent: true, opacity: 0.42 });
+      [-0.14, 0.14].forEach(bx => {
+        const blush = new THREE.Mesh(new THREE.CircleGeometry(0.045, 14), blushMat);
+        blush.position.set(bx, -0.05, 0.258);
+        headGroup.add(blush);
+      });
+
+      // Glossy Expressive Eyes with tiny white catchlights
+      const eyeMat = new THREE.MeshStandardMaterial({ color: 0x160d1c, roughness: 0.1, metalness: 0.3 });
+      const catchMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      const eyeGroups = [];
+      [-0.095, 0.095].forEach(ex => {
+        const eg = new THREE.Group();
+        eg.position.set(ex, 0.025, 0.255);
+        const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 12), eyeMat);
+        pupil.scale.set(1, 1.15, 0.6);
+        eg.add(pupil);
+        const glint = new THREE.Mesh(new THREE.SphereGeometry(0.012, 8, 8), catchMat);
+        glint.position.set(0.012, 0.015, 0.02);
+        eg.add(glint);
+        headGroup.add(eg);
+        eyeGroups.push(eg);
+      });
+
+      // Optional stylish glasses for a friend
+      if (opts.glasses) {
+        const frameMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.8, roughness: 0.2 });
+        [-0.095, 0.095].forEach(gx => {
+          const rim = new THREE.Mesh(new THREE.TorusGeometry(0.064, 0.01, 8, 20), frameMat);
+          rim.position.set(gx, 0.025, 0.268);
+          headGroup.add(rim);
+        });
+        const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.012, 0.012), frameMat);
+        bridge.position.set(0, 0.03, 0.27);
+        headGroup.add(bridge);
+      }
+
+      // Cute tiny bindi for Ma'am!
+      if (opts.isMaam) {
+        const bindi = new THREE.Mesh(
+          new THREE.CircleGeometry(0.018, 12),
+          new THREE.MeshBasicMaterial({ color: 0xe11d48 })
+        );
+        bindi.position.set(0, 0.095, 0.276);
+        headGroup.add(bindi);
+      }
+
+      // Warm happy smile curve
+      const smile = new THREE.Mesh(
+        new THREE.TorusGeometry(0.062, 0.011, 8, 16, Math.PI),
+        new THREE.MeshBasicMaterial({ color: 0x9f1239 })
+      );
+      smile.position.set(0, -0.075, 0.258);
+      smile.rotation.x = Math.PI;
+      headGroup.add(smile);
+
+      // Stylized Hair Styles
+      const hairCap = new THREE.Mesh(
+        new THREE.SphereGeometry(0.30, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.62),
+        hairMat
+      );
+      hairCap.position.set(0, 0.025, -0.02);
+      hairCap.rotation.x = -0.18;
+      headGroup.add(hairCap);
+
+      if (opts.hairStyle === 'bun') {
+        const bun = new THREE.Mesh(new THREE.SphereGeometry(0.145, 16, 16), hairMat);
+        bun.position.set(0, 0.09, -0.27);
+        headGroup.add(bun);
+        // Tiny floral gajra accent around bun!
+        const gajra = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.022, 8, 18), new THREE.MeshStandardMaterial({ color: 0xfff8dc }));
+        gajra.position.set(0, 0.09, -0.24);
+        headGroup.add(gajra);
+      } else if (opts.hairStyle === 'long') {
+        const backHair = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.48, 16), hairMat);
+        backHair.position.set(0, -0.14, -0.14);
+        headGroup.add(backHair);
+      } else if (opts.hairStyle === 'ponytail') {
+        const pony = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.34, 12), hairMat);
+        pony.position.set(0, -0.05, -0.29);
+        pony.rotation.x = -2.45;
+        headGroup.add(pony);
+      } else {
+        // Stylized modern quiff/spiky front
+        const quiff = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 12), hairMat);
+        quiff.scale.set(1.5, 0.65, 1.0);
+        quiff.position.set(0, 0.26, 0.14);
+        quiff.rotation.x = -0.35;
+        headGroup.add(quiff);
+      }
+
+      // Birthday Queen Crown for Ma'am! OR Festive Party Hat for Friends!
+      if (opts.isMaam) {
+        const crown = new THREE.Group();
+        crown.position.set(0, 0.31, 0.02);
+        const band = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.14, 0.08, 20), goldMat);
+        crown.add(band);
+        for (let c = 0; c < 5; c++) {
+          const a = (c / 5) * Math.PI * 2;
+          const spike = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.13, 6), goldMat);
+          spike.position.set(Math.cos(a) * 0.14, 0.09, Math.sin(a) * 0.14);
+          crown.add(spike);
+          const gem = new THREE.Mesh(
+            new THREE.SphereGeometry(0.02, 8, 8),
+            new THREE.MeshBasicMaterial({ color: c % 2 === 0 ? 0xf43f5e : 0xfef08a })
+          );
+          gem.position.set(Math.cos(a) * 0.145, 0.16, Math.sin(a) * 0.145);
+          crown.add(gem);
+        }
+        headGroup.add(crown);
+      } else if (opts.partyHat) {
+        const hatMat = new THREE.MeshStandardMaterial({ color: opts.hatColor || 0xec4899, roughness: 0.35 });
+        const hat = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.30, 16), hatMat);
+        hat.position.set(0.09, 0.38, 0.02);
+        hat.rotation.z = -0.22;
+        headGroup.add(hat);
+        const pom = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 10), goldMat);
+        pom.position.set(0.125, 0.52, 0.02);
+        headGroup.add(pom);
+      }
+
+      // Articulated Arms (pivoting at shoulder joints!)
+      function makeArm(side) {
+        const pivot = new THREE.Group();
+        pivot.position.set(side * 0.28, 1.32, 0);
+        const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.058, 0.44, 12), outfitMat);
+        upper.position.y = -0.2;
+        upper.castShadow = true;
+        pivot.add(upper);
+
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 12), skinMat);
+        hand.position.y = -0.44;
+        pivot.add(hand);
+        root.add(pivot);
+        return pivot;
+      }
+      const leftArm = makeArm(-1);
+      const rightArm = makeArm(1);
+
+      // Cute Personal Props so every character feels alive!
+      if (opts.prop === 'bouquet') {
+        // Glowing bouquet of red & pink roses held by Ma'am
+        const bq = new THREE.Group();
+        bq.position.set(0, -0.44, 0.15);
+        const wrap = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.26, 10), new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.45 }));
+        wrap.rotation.x = Math.PI + 0.4;
+        bq.add(wrap);
+        [0xe11d48, 0xf472b6, 0xfb7185, 0xfef08a].forEach((c, idx) => {
+          const fl = new THREE.Mesh(new THREE.DodecahedronGeometry(0.068, 1), new THREE.MeshStandardMaterial({ color: c, roughness: 0.55 }));
+          fl.position.set(Math.cos(idx * 1.55) * 0.08, 0.12, 0.06 + Math.sin(idx * 1.55) * 0.06);
+          bq.add(fl);
+        });
+        leftArm.add(bq);
+      } else if (opts.prop === 'gift') {
+        // Cute small birthday gift held by You
+        const mg = new THREE.Group();
+        mg.position.set(0, -0.44, 0.15);
+        const bx = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.22, 0.24), new THREE.MeshStandardMaterial({ color: 0xdb2777, roughness: 0.35 }));
+        mg.add(bx);
+        const rb = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.23, 0.05), goldMat);
+        mg.add(rb);
+        rightArm.add(mg);
+      } else if (opts.prop === 'sparkler') {
+        // Handheld golden sparkler stick glowing brightly!
+        const stk = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.34, 6), goldMat);
+        stk.position.set(0, -0.44, 0.16);
+        stk.rotation.x = Math.PI / 2.2;
+        rightArm.add(stk);
+        const spGlow = new THREE.Sprite(
+          new THREE.SpriteMaterial({ map: glowTexture, color: 0xfef08a, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending })
+        );
+        spGlow.position.set(0, -0.41, 0.33);
+        spGlow.scale.set(0.45, 0.45, 1);
+        rightArm.add(spGlow);
+      } else if (opts.prop === 'phone') {
+        // Friend capturing the moment with glowing flash screen!
+        const ph = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.15, 0.018), new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0x38bdf8, emissiveIntensity: 0.45 }));
+        ph.position.set(0, -0.45, 0.15);
+        ph.rotation.x = -0.3;
+        rightArm.add(ph);
+      } else if (opts.prop === 'popper') {
+        // Festive golden & rose party popper cone with tiny confetti burst dots!
+        const pop = new THREE.Group();
+        pop.position.set(0, -0.44, 0.16);
+        pop.rotation.x = Math.PI / 2.6;
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(0.065, 0.24, 12), new THREE.MeshStandardMaterial({ color: 0xec4899, roughness: 0.3, metalness: 0.35 }));
+        cone.rotation.x = Math.PI;
+        pop.add(cone);
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.062, 0.012, 8, 14), goldMat);
+        rim.rotation.x = Math.PI / 2;
+        rim.position.y = 0.12;
+        pop.add(rim);
+        [0xfbbf24, 0x38bdf8, 0xf472b6].forEach((c, idx) => {
+          const dot = new THREE.Mesh(new THREE.OctahedronGeometry(0.022, 0), new THREE.MeshBasicMaterial({ color: c }));
+          dot.position.set(Math.cos(idx * 2.1) * 0.06, 0.18 + idx * 0.03, Math.sin(idx * 2.1) * 0.06);
+          pop.add(dot);
+        });
+        rightArm.add(pop);
+      } else if (opts.prop === 'balloon') {
+        // Handheld glossy helium celebration balloon on a golden stick
+        const bHolder = new THREE.Group();
+        bHolder.position.set(0, -0.42, 0.12);
+        const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.72, 6), goldMat);
+        stick.position.y = 0.34;
+        bHolder.add(stick);
+        const orb = new THREE.Mesh(
+          new THREE.SphereGeometry(0.18, 16, 14),
+          new THREE.MeshPhysicalMaterial({ color: opts.accentColor || 0xf472b6, metalness: 0.45, roughness: 0.15, clearcoat: 1.0 })
+        );
+        orb.scale.set(0.92, 1.12, 0.92);
+        orb.position.y = 0.82;
+        bHolder.add(orb);
+        rightArm.add(bHolder);
+      }
+
+      scene.add(root);
+
+      // Projected 2D DOM Name Tag
+      const labelEl = document.createElement('div');
+      labelEl.className = 'char-tag' + (opts.isMaam ? ' maam-tag' : '');
+      document.getElementById('labels-layer').appendChild(labelEl);
+
+      const charObj = {
+        id: opts.id,
+        nameKey: opts.nameKey,
+        badgePrefix: opts.badgePrefix || '',
+        isMaam: !!opts.isMaam,
+        quotes: opts.quotes || ["Happy Birthday Ma'am! 🎉"],
+        quoteIdx: 0,
+        group: root,
+        headGroup,
+        leftArm,
+        rightArm,
+        eyeGroups,
+        labelEl,
+        basePos: new THREE.Vector3(opts.x, opts.y || 0, opts.z),
+        baseRotY: lookY,
+        phase: Math.random() * Math.PI * 2,
+        jumpVel: 0,
+        jumpOffset: 0,
+        cheerBoost: 0,
+        blinkTimer: 1.5 + Math.random() * 3.5,
+        prop: opts.prop || ''
+      };
+
+      updateCharacterLabelText(charObj);
+      characters.push(charObj);
+      return charObj;
+    }
+
+    function updateCharacterLabelText(c) {
+      const displayName = config[c.nameKey] || DEFAULT_CONFIG[c.nameKey];
+      c.labelEl.textContent = (c.badgePrefix ? c.badgePrefix + ' ' : '') + displayName;
+    }
+
+    function buildCelebrationCharacters() {
+      // Grand 9-person royal semicircle around the birthday cake:
+      // Jaya Gupta Ma'am (center star) + Abdur, Sakshi, Deepanshu & 5 more friends with clear sightlines!
+      const roster = [
+        {
+          id: 'maam',
+          nameKey: 'maam',
+          badgePrefix: '👑',
+          isMaam: true,
+          x: 0, y: 0.08, z: -2.28, scale: 1.09,
+          skin: 0xf1c29b,
+          hairColor: 0x1a1110,
+          hairStyle: 'bun',
+          style: 'saree',
+          outfitPattern: true,
+          outfitColorHex: '#881337',
+          accentColor: 0xfbbf24,
+          earrings: true,
+          prop: 'bouquet',
+          quotes: [
+            "Aww! Thank you so much everyone! You all made my day! 💖",
+            "Having Abdur, Sakshi, Deepanshu & the whole squad here is the best gift! ✨",
+            "So blessed to have such thoughtful students & friends! 🥰"
+          ]
+        },
+        {
+          id: 'you',
+          nameKey: 'you',
+          badgePrefix: '✨',
+          x: 1.35, y: 0, z: -1.95, scale: 1.0,
+          skin: 0xe6b189,
+          hairColor: 0x181210,
+          hairStyle: 'short',
+          style: 'blazer',
+          outfitColor: 0x1e3a8a,
+          pantsColor: 0x0f172a,
+          accentColor: 0xfbbf24,
+          partyHat: true,
+          hatColor: 0x0ea5e9,
+          prop: 'gift',
+          quotes: [
+            "Happy Birthday Jaya Ma'am! Ye sab aapke liye special banaya hai! 🎁",
+            "You deserve all the happiness in the world today, Ma'am! 👑",
+            "Always grateful for your guidance & endless smiles! ✨"
+          ]
+        },
+        {
+          id: 'f1',
+          nameKey: 'f1',
+          badgePrefix: '🌸',
+          x: -1.35, y: 0, z: -1.95, scale: 0.97,
+          skin: 0xf2c8a4,
+          hairColor: 0x241612,
+          hairStyle: 'long',
+          style: 'dress',
+          outfitPattern: true,
+          outfitColorHex: '#6b21a8',
+          accentColor: 0xf9a8d4,
+          earrings: true,
+          partyHat: true,
+          hatColor: 0xec4899,
+          prop: 'sparkler',
+          quotes: [
+            "Happy Birthday Jaya Ma'am! Aap sabse best ho! 🌸",
+            "Sparklers ready! Wishing you glowing health & happiness! ✨",
+            "Party time!! Cake katne ka wait nahi ho raha! 🎂"
+          ]
+        },
+        {
+          id: 'f2',
+          nameKey: 'f2',
+          badgePrefix: '🎉',
+          x: 2.55, y: 0, z: -1.25, scale: 1.0,
+          skin: 0xdca57c,
+          hairColor: 0x16100e,
+          hairStyle: 'short',
+          style: 'kurta',
+          outfitColor: 0x065f46,
+          pantsColor: 0xfef3c7,
+          accentColor: 0xfbbf24,
+          partyHat: true,
+          hatColor: 0xf59e0b,
+          prop: 'phone',
+          quotes: [
+            "Smile everyone! Best group photo with Jaya Ma'am!! 📸",
+            "Happy Birthday Jaya Ma'am! Wishing you pure magic! 🎆",
+            "Best mentor ever — stay awesome always, Ma'am! 🙌"
+          ]
+        },
+        {
+          id: 'f3',
+          nameKey: 'f3',
+          badgePrefix: '🎇',
+          x: -2.55, y: 0, z: -1.25, scale: 0.99,
+          skin: 0xe3ae86,
+          hairColor: 0x1b1310,
+          hairStyle: 'short',
+          style: 'kurta',
+          outfitColor: 0x0f766e,
+          pantsColor: 0xfef3c7,
+          accentColor: 0xfde68a,
+          glasses: true,
+          partyHat: true,
+          hatColor: 0x38bdf8,
+          prop: 'sparkler',
+          quotes: [
+            "Happy Birthday Ma'am! Aapki har class yaadgaar hoti hai! 🎇",
+            "Wishing you endless smiles & super success this year! ✨",
+            "Cheers to the coolest Ma'am ever!! 🥳"
+          ]
+        },
+        {
+          id: 'f4',
+          nameKey: 'f4',
+          badgePrefix: '🎊',
+          x: -3.55, y: 0, z: -0.25, scale: 0.96,
+          skin: 0xf4ccb0,
+          hairColor: 0x261712,
+          hairStyle: 'ponytail',
+          style: 'dress',
+          outfitPattern: true,
+          outfitColorHex: '#be185d',
+          accentColor: 0xfde68a,
+          earrings: true,
+          partyHat: true,
+          hatColor: 0xfbbf24,
+          prop: 'popper',
+          quotes: [
+            "Pop the confetti!! Happy Birthday Jaya Ma'am!! 🎊",
+            "May your birthday shine as brightly as your smile! 💖",
+            "So happy to celebrate your special day together! 🌟"
+          ]
+        },
+        {
+          id: 'f5',
+          nameKey: 'f5',
+          badgePrefix: '🎈',
+          x: 3.55, y: 0, z: -0.25, scale: 1.0,
+          skin: 0xd9a179,
+          hairColor: 0x141010,
+          hairStyle: 'short',
+          style: 'blazer',
+          outfitColor: 0x4c1d95,
+          pantsColor: 0x111827,
+          accentColor: 0xf472b6,
+          partyHat: true,
+          hatColor: 0xa855f7,
+          prop: 'balloon',
+          quotes: [
+            "Happy Birthday Jaya Ma'am! Party abhi shuru hui hai! 🎈",
+            "Wishing you joy, health & magical moments all year long! ✨",
+            "Hooray!! Best birthday bash ever! 🎆"
+          ]
+        },
+        {
+          id: 'f6',
+          nameKey: 'f6',
+          badgePrefix: '🎁',
+          x: -4.25, y: 0, z: 0.92, scale: 0.96,
+          skin: 0xebb995,
+          hairColor: 0x1c120e,
+          hairStyle: 'long',
+          style: 'saree',
+          outfitPattern: true,
+          outfitColorHex: '#047857',
+          accentColor: 0xfbbf24,
+          earrings: true,
+          prop: 'gift',
+          quotes: [
+            "A special birthday gift for our dearest Ma'am! 🎁",
+            "Happy Birthday! Thank you for always inspiring us! 🌸",
+            "Stay blessed and radiant forever, Jaya Ma'am! 💫"
+          ]
+        },
+        {
+          id: 'f7',
+          nameKey: 'f7',
+          badgePrefix: '🥳',
+          x: 4.25, y: 0, z: 0.92, scale: 0.99,
+          skin: 0xe0ab83,
+          hairColor: 0x1a1310,
+          hairStyle: 'short',
+          style: 'kurta',
+          outfitColor: 0xb45309,
+          pantsColor: 0xfffbeb,
+          accentColor: 0xfef08a,
+          glasses: true,
+          partyHat: true,
+          hatColor: 0xf43f5e,
+          prop: 'popper',
+          quotes: [
+            "Hip hip hurray!! Happy Birthday Jaya Ma'am!! 🥳",
+            "Fireworks, cake & full squad vibes — best evening ever! 🎂",
+            "Wishing you a royal year ahead, Ma'am! 👑"
+          ]
+        }
+      ];
+
+      roster.forEach(r => createStylizedCharacter(r));
+    }
+
+    /*************************************************************************
+     * 7. PARTICLES: AMBIENT PETALS, CONFETTI, CANDLE SMOKE & 3D FIREWORKS
+     *************************************************************************/
+    function buildAmbientPetalsAndFireflies() {
+      const petalGeo = new THREE.PlaneGeometry(0.11, 0.08);
+      const colors = [0xf472b6, 0xfbbf24, 0xfb7185, 0xfef08a];
+      for (let i = 0; i < 65; i++) {
+        const mat = new THREE.MeshBasicMaterial({
+          color: colors[i % colors.length],
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.72
+        });
+        const p = new THREE.Mesh(petalGeo, mat);
+        p.position.set(
+          (Math.random() - 0.5) * 14,
+          Math.random() * 8.5,
+          (Math.random() - 0.5) * 12
+        );
+        scene.add(p);
+        ambientPetals.push({
+          mesh: p,
+          speedY: 0.25 + Math.random() * 0.35,
+          drift: Math.random() * Math.PI * 2,
+          rotSpeed: 1 + Math.random() * 2.2
+        });
+      }
+    }
+
+    function spawnConfettiBurst(origin = new THREE.Vector3(0, 3.1, 0), count = 95) {
+      const geo = new THREE.PlaneGeometry(0.13, 0.07);
+      const palette = [0xfbbf24, 0xec4899, 0x38bdf8, 0xa855f7, 0x4ade80, 0xfef08a, 0xf43f5e];
+      for (let i = 0; i < count; i++) {
+        const mat = new THREE.MeshBasicMaterial({
+          color: palette[i % palette.length],
+          side: THREE.DoubleSide
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.copy(origin);
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.6 + Math.random() * 4.4;
+        const vy = 3.2 + Math.random() * 5.2;
+        scene.add(mesh);
+        confettiParticles.push({
+          mesh,
+          vel: new THREE.Vector3(Math.cos(angle) * speed, vy, Math.sin(angle) * speed),
+          rot: new THREE.Vector3(Math.random() * 8, Math.random() * 8, Math.random() * 8),
+          life: 3.4 + Math.random() * 1.6
+        });
+      }
+    }
+
+    function spawnCandleSmoke() {
+      candleFlames.forEach(cf => {
+        for (let i = 0; i < 6; i++) {
+          const sp = new THREE.Sprite(
+            new THREE.SpriteMaterial({
+              map: whiteGlowTexture,
+              color: 0xe2e8f0,
+              transparent: true,
+              opacity: 0.65,
+              depthWrite: false
+            })
+          );
+          sp.position.set(cf.basePos.x, cf.basePos.y + 1.55, cf.basePos.z);
+          sp.scale.set(0.18, 0.18, 1);
+          scene.add(sp);
+          smokeParticles.push({
+            sprite: sp,
+            vel: new THREE.Vector3((Math.random() - 0.5) * 0.45, 0.8 + Math.random() * 0.7, (Math.random() - 0.5) * 0.45),
+            life: 1.5 + Math.random() * 0.8,
+            maxLife: 2.0
+          });
+        }
+      });
+    }
+
+    function launchFirework(xOffset = null) {
+      const startX = xOffset !== null ? xOffset : (Math.random() - 0.5) * 14;
+      const startZ = -7.5 - Math.random() * 7;
+      const targetY = 6.2 + Math.random() * 4.5;
+      const colorHex = [0xfbbf24, 0xf472b6, 0x38bdf8, 0xc084fc, 0x4ade80, 0xfb7185][Math.floor(Math.random() * 6)];
+
+      const rocket = new THREE.Mesh(
+        new THREE.SphereGeometry(0.11, 8, 8),
+        new THREE.MeshBasicMaterial({ color: 0xfff8dc })
+      );
+      rocket.position.set(startX, 1.5, startZ);
+      scene.add(rocket);
+
+      fireworks.push({
+        phase: 'rise',
+        rocket,
+        targetY,
+        colorHex,
+        velY: 11 + Math.random() * 3,
+        sparks: null,
+        life: 0
+      });
+    }
+
+    function explodeFirework(fw) {
+      fw.phase = 'burst';
+      const pos = fw.rocket.position.clone();
+      scene.remove(fw.rocket);
+      fw.rocket.geometry.dispose();
+      fw.rocket.material.dispose();
+
+      BirthdayAudio.playFireworkPop();
+
+      const count = 88;
+      const positions = new Float32Array(count * 3);
+      const velocities = [];
+      for (let i = 0; i < count; i++) {
+        positions[i * 3] = pos.x;
+        positions[i * 3 + 1] = pos.y;
+        positions[i * 3 + 2] = pos.z;
+
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        const speed = 2.6 + Math.random() * 4.2;
+        velocities.push(new THREE.Vector3(
+          Math.sin(phi) * Math.cos(theta) * speed,
+          Math.cos(phi) * speed,
+          Math.sin(phi) * Math.sin(theta) * speed
+        ));
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const mat = new THREE.PointsMaterial({
+        size: 0.42,
+        color: fw.colorHex,
+        map: glowTexture,
+        transparent: true,
+        opacity: 1,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const points = new THREE.Points(geo, mat);
+      scene.add(points);
+
+      const flash = new THREE.PointLight(fw.colorHex, 2.2, 22);
+      flash.position.copy(pos);
+      scene.add(flash);
+
+      fw.sparks = points;
+      fw.velocities = velocities;
+      fw.flash = flash;
+      fw.life = 1.65;
+    }
+
+    function triggerFireworkShow(bursts = 5) {
+      for (let i = 0; i < bursts; i++) {
+        setTimeout(() => launchFirework((i - (bursts - 1) / 2) * 3.1 + (Math.random() - 0.5) * 1.2), i * 320);
+      }
+    }
+
+    /*************************************************************************
+     * 8. CELEBRATION INTERACTIONS (CANDLES, CAKE CUT, SPEECH BUBBLES)
+     *************************************************************************/
+    function triggerAllCheer(duration = 3.2) {
+      appState.celebrationTimer = Math.max(appState.celebrationTimer, duration);
+      characters.forEach((c, idx) => {
+        c.cheerBoost = duration;
+        setTimeout(() => {
+          c.jumpVel = 2.6 + Math.random() * 1.0;
+        }, idx * 75);
+      });
+    }
+
+    function showSpeechBubble(charObj, customText = null) {
+      const text = customText || charObj.quotes[charObj.quoteIdx % charObj.quotes.length];
+      charObj.quoteIdx++;
+      const el = document.createElement('div');
+      el.className = 'speech-bubble';
+      el.innerHTML = `<span class="font-bold text-rose-800">${config[charObj.nameKey]}:</span> ${text}`;
+      el.dataset.charId = charObj.id;
+      document.getElementById('labels-layer').appendChild(el);
+      setTimeout(() => {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      }, 4300);
+
+      charObj.bubbleEl = el;
+      charObj.jumpVel = 3.2;
+      charObj.cheerBoost = 1.8;
+      BirthdayAudio.playSparkle();
+    }
+
+    function handleCandlesToggle() {
+      if (appState.candlesLit) {
+        appState.candlesLit = false;
+        candleFlames.forEach(cf => (cf.group.visible = false));
+        spawnCandleSmoke();
+        spawnConfettiBurst(new THREE.Vector3(0, 3.0, 0), 120);
+        triggerFireworkShow(6);
+        triggerAllCheer(4.2);
+        BirthdayAudio.playWhoosh();
+        setTimeout(() => BirthdayAudio.playCheers(), 250);
+
+        document.getElementById('candles-icon').textContent = '🕯️';
+        document.getElementById('candles-label').textContent = 'Relight Candles';
+        showToast(`Yay! Happy Birthday ${config.maam}! Make a wish! ✨`, '🎂', 4500);
+
+        const maamChar = characters.find(c => c.id === 'maam');
+        if (maamChar) showSpeechBubble(maamChar, "Thank you everyone! Best wish ever! 💖");
+      } else {
+        appState.candlesLit = true;
+        candleFlames.forEach(cf => (cf.group.visible = true));
+        document.getElementById('candles-icon').textContent = '💨';
+        document.getElementById('candles-label').textContent = 'Blow Candles';
+        BirthdayAudio.playSparkle();
+        showToast('Candles relit — blow them out again!', '🕯️');
+      }
+    }
+
+    function handleCutCake() {
+      if (!appState.cakeCut) {
+        appState.cakeCut = true;
+        appState.knifeAnimTime = 0;
+        cakeKnife.visible = true;
+        setCamPreset('cake');
+        showToast(`Slicing the cake for ${config.maam}!`, '🔪', 3500);
+
+        setTimeout(() => {
+          cutRevealGroup.visible = true;
+          cakeSliceGroup.visible = true;
+          spawnConfettiBurst(new THREE.Vector3(0.4, 2.3, 0.7), 85);
+          triggerAllCheer(3.5);
+          BirthdayAudio.playCheers();
+          document.getElementById('cut-label').textContent = 'Reset Cake';
+
+          const youChar = characters.find(c => c.id === 'you');
+          if (youChar) showSpeechBubble(youChar, `Pehla piece humari ${config.maam} ke naam! 🍰`);
+        }, 950);
+      } else {
+        appState.cakeCut = false;
+        cutRevealGroup.visible = false;
+        cakeSliceGroup.visible = false;
+        cakeKnife.visible = false;
+        document.getElementById('cut-label').textContent = 'Cut Cake';
+        showToast('Cake refreshed and ready to slice!', '🎂');
+      }
+    }
+
+    /*************************************************************************
+     * 9. MOUSE, TOUCH, PINCH-ZOOM & RAYCAST INTERACTION CONTROLLER
+     *************************************************************************/
+    const raycaster = new THREE.Raycaster();
+    const pointerNDC = new THREE.Vector2();
+
+    function handleTapRaycast(clientX, clientY) {
+      pointerNDC.x = (clientX / window.innerWidth) * 2 - 1;
+      pointerNDC.y = -(clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointerNDC, camera);
+
+      const hits = raycaster.intersectObjects(scene.children, true);
+      for (const hit of hits) {
+        let obj = hit.object;
+        while (obj) {
+          if (obj.userData && obj.userData.isCake) {
+            handleCandlesToggle();
+            return;
+          }
+          if (obj.userData && obj.userData.charId) {
+            const c = characters.find(ch => ch.id === obj.userData.charId);
+            if (c) {
+              showSpeechBubble(c);
+              return;
+            }
+          }
+          obj = obj.parent;
+        }
+      }
+    }
+
+    function bindPointerAndTouchControls(dom) {
+      dom.addEventListener('mousedown', e => {
+        camState.isDragging = true;
+        camState.hasMoved = false;
+        camState.pointerDownX = camState.prevX = e.clientX;
+        camState.pointerDownY = camState.prevY = e.clientY;
+        appState.autoOrbit = false;
+      });
+
+      window.addEventListener('mousemove', e => {
+        if (!camState.isDragging) return;
+        const dx = e.clientX - camState.prevX;
+        const dy = e.clientY - camState.prevY;
+        if (Math.hypot(e.clientX - camState.pointerDownX, e.clientY - camState.pointerDownY) > 6) {
+          camState.hasMoved = true;
+        }
+        camState.desiredTheta -= dx * 0.0068;
+        camState.desiredPhi = THREE.MathUtils.clamp(camState.desiredPhi - dy * 0.0055, 0.35, 1.48);
+        camState.prevX = e.clientX;
+        camState.prevY = e.clientY;
+      });
+
+      window.addEventListener('mouseup', e => {
+        if (camState.isDragging && !camState.hasMoved) {
+          handleTapRaycast(e.clientX, e.clientY);
+        }
+        camState.isDragging = false;
+      });
+
+      dom.addEventListener('wheel', e => {
+        e.preventDefault();
+        camState.desiredRadius = THREE.MathUtils.clamp(camState.desiredRadius + e.deltaY * 0.0085, 3.2, 19.5);
+      }, { passive: false });
+
+      // Responsive Touch & Pinch-to-Zoom
+      dom.addEventListener('touchstart', e => {
+        appState.autoOrbit = false;
+        if (e.touches.length === 1) {
+          camState.isDragging = true;
+          camState.hasMoved = false;
+          camState.pointerDownX = camState.prevX = e.touches[0].clientX;
+          camState.pointerDownY = camState.prevY = e.touches[0].clientY;
+        } else if (e.touches.length === 2) {
+          camState.isDragging = false;
+          camState.pinchDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+        }
+      }, { passive: true });
+
+      dom.addEventListener('touchmove', e => {
+        if (e.touches.length === 1 && camState.isDragging) {
+          const dx = e.touches[0].clientX - camState.prevX;
+          const dy = e.touches[0].clientY - camState.prevY;
+          if (Math.hypot(e.touches[0].clientX - camState.pointerDownX, e.touches[0].clientY - camState.pointerDownY) > 8) {
+            camState.hasMoved = true;
+          }
+          camState.desiredTheta -= dx * 0.0075;
+          camState.desiredPhi = THREE.MathUtils.clamp(camState.desiredPhi - dy * 0.006, 0.35, 1.48);
+          camState.prevX = e.touches[0].clientX;
+          camState.prevY = e.touches[0].clientY;
+        } else if (e.touches.length === 2) {
+          const dist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          const diff = camState.pinchDist - dist;
+          camState.desiredRadius = THREE.MathUtils.clamp(camState.desiredRadius + diff * 0.025, 3.2, 19.5);
+          camState.pinchDist = dist;
+        }
+      }, { passive: true });
+
+      dom.addEventListener('touchend', e => {
+        if (camState.isDragging && !camState.hasMoved && e.changedTouches.length === 1) {
+          handleTapRaycast(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+        }
+        camState.isDragging = false;
+      });
+    }
+
+    function onWindowResize() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      camera.aspect = w / h;
+      // Gently widen framing on portrait phones so everyone stays visible!
+      camera.fov = w < h ? 58 : 44;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+
+    /*************************************************************************
+     * 10. UI SYNCHRONIZATION & MODAL LOGIC
+     *************************************************************************/
+    function applyConfigToDOMAndScene() {
+      document.title = `Happy Birthday ${config.maam} — 3D Royal Celebration`;
+      document.getElementById('intro-maam-name').textContent = `Dearest ${config.maam}`;
+      document.getElementById('hud-title').textContent = `Happy Birthday ${config.maam}`;
+      document.getElementById('card-heading').textContent = `Happy Birthday ${config.maam}!`;
+      document.getElementById('card-message-body').textContent = config.message;
+      document.getElementById('card-signature').textContent =
+        `— With lots of love, ${config.you}, ${config.f2}, ${config.f1} & All Friends`;
+
+      // Update live 3D textures
+      if (bannerMat) {
+        if (bannerMat.map) bannerMat.map.dispose();
+        const newTex = createBannerTexture(config.maam);
+        bannerMat.map = newTex;
+        bannerMat.emissiveMap = newTex;
+        bannerMat.needsUpdate = true;
+      }
+      if (plaqueMat) {
+        if (plaqueMat.map) plaqueMat.map.dispose();
+        plaqueMat.map = createCakePlaqueTexture(config.maam);
+        plaqueMat.needsUpdate = true;
+      }
+      characters.forEach(updateCharacterLabelText);
+    }
+
+    function setupUIEvents() {
+      // Decorative sparkles on splash screen
+      const spContainer = document.getElementById('intro-sparkles');
+      for (let i = 0; i < 24; i++) {
+        const d = document.createElement('div');
+        d.className = 'sparkle-dot';
+        const sz = 4 + Math.random() * 8;
+        d.style.width = d.style.height = `${sz}px`;
+        d.style.left = `${Math.random() * 100}%`;
+        d.style.top = `${20 + Math.random() * 75}%`;
+        d.style.setProperty('--dur', `${4 + Math.random() * 5}s`);
+        d.style.setProperty('--delay', `${Math.random() * 4}s`);
+        spContainer.appendChild(d);
+      }
+
+      // Grand entrance button
+      document.getElementById('enter-party-btn').addEventListener('click', () => {
+        const intro = document.getElementById('intro-overlay');
+        intro.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => intro.remove(), 750);
+
+        BirthdayAudio.initAndStart();
+        triggerFireworkShow(5);
+        spawnConfettiBurst(new THREE.Vector3(0, 3.6, 0), 90);
+        triggerAllCheer(3.4);
+      });
+
+      // Top bar controls
+      document.getElementById('toggle-music-btn').addEventListener('click', () => BirthdayAudio.toggle());
+
+      document.getElementById('toggle-labels-btn').addEventListener('click', () => {
+        appState.labelsVisible = !appState.labelsVisible;
+        showToast(appState.labelsVisible ? 'Name badges shown' : 'Name badges hidden', '🏷️');
+      });
+
+      document.getElementById('toggle-hud-btn').addEventListener('click', () => {
+        appState.hudVisible = false;
+        ['hud-ui', 'camera-bar', 'bottom-dock'].forEach(id => {
+          document.getElementById(id).classList.add('opacity-0', 'pointer-events-none');
+        });
+        const rb = document.getElementById('restore-hud-btn');
+        rb.classList.remove('hidden');
+        rb.classList.add('flex');
+      });
+
+      document.getElementById('restore-hud-btn').addEventListener('click', () => {
+        appState.hudVisible = true;
+        ['hud-ui', 'camera-bar', 'bottom-dock'].forEach(id => {
+          document.getElementById(id).classList.remove('opacity-0', 'pointer-events-none');
+        });
+        const rb = document.getElementById('restore-hud-btn');
+        rb.classList.add('hidden');
+        rb.classList.remove('flex');
+      });
+
+      // Camera pills
+      document.querySelectorAll('.cam-pill').forEach(btn => {
+        btn.addEventListener('click', () => setCamPreset(btn.getAttribute('data-cam'), true));
+      });
+
+      // Bottom Dock actions
+      document.getElementById('btn-candles').addEventListener('click', handleCandlesToggle);
+      document.getElementById('btn-cut-cake').addEventListener('click', handleCutCake);
+      document.getElementById('btn-fireworks').addEventListener('click', () => {
+        triggerFireworkShow(6);
+        spawnConfettiBurst(new THREE.Vector3(0, 3.2, 0), 80);
+        triggerAllCheer(2.6);
+        showToast('Sky full of wishes for Ma\'am! 🎆', '✨');
+      });
+
+      // Wish Card Modal
+      const wishModal = document.getElementById('wish-modal');
+      document.getElementById('btn-card').addEventListener('click', () => {
+        wishModal.classList.remove('hidden');
+        wishModal.classList.add('flex');
+        BirthdayAudio.playSparkle();
+      });
+      document.getElementById('close-wish-btn').addEventListener('click', () => {
+        wishModal.classList.add('hidden');
+        wishModal.classList.remove('flex');
+      });
+      wishModal.addEventListener('click', e => {
+        if (e.target === wishModal) {
+          wishModal.classList.add('hidden');
+          wishModal.classList.remove('flex');
+        }
+      });
+      document.getElementById('card-celebrate-btn').addEventListener('click', () => {
+        wishModal.classList.add('hidden');
+        wishModal.classList.remove('flex');
+        triggerFireworkShow(7);
+        spawnConfettiBurst(new THREE.Vector3(0, 3.6, 0), 115);
+        triggerAllCheer(4.0);
+        BirthdayAudio.playCheers();
+      });
+      document.getElementById('card-copy-btn').addEventListener('click', () => {
+        const allNames = [config.you, config.f2, config.f1, config.f3, config.f4, config.f5, config.f6, config.f7].join(', ');
+        const textToCopy = `Happy Birthday ${config.maam}!\n\n${config.message}\n\n— With lots of love, ${allNames}`;
+        const ta = document.createElement('textarea');
+        ta.value = textToCopy;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Wish card message copied!', '📋');
+        } catch (err) {
+          showToast('Could not copy automatically', 'ℹ️');
+        }
+        document.body.removeChild(ta);
+      });
+
+      // Customize Modal
+      const customModal = document.getElementById('customize-modal');
+      document.getElementById('btn-customize').addEventListener('click', () => {
+        document.getElementById('inp-maam').value = config.maam;
+        document.getElementById('inp-you').value = config.you;
+        document.getElementById('inp-f1').value = config.f1;
+        document.getElementById('inp-f2').value = config.f2;
+        document.getElementById('inp-f3').value = config.f3;
+        document.getElementById('inp-f4').value = config.f4;
+        document.getElementById('inp-f5').value = config.f5;
+        document.getElementById('inp-f6').value = config.f6;
+        document.getElementById('inp-f7').value = config.f7;
+        document.getElementById('inp-message').value = config.message;
+        customModal.classList.remove('hidden');
+        customModal.classList.add('flex');
+      });
+      document.getElementById('close-custom-btn').addEventListener('click', () => {
+        customModal.classList.add('hidden');
+        customModal.classList.remove('flex');
+      });
+      customModal.addEventListener('click', e => {
+        if (e.target === customModal) {
+          customModal.classList.add('hidden');
+          customModal.classList.remove('flex');
+        }
+      });
+      document.getElementById('save-custom-btn').addEventListener('click', () => {
+        config = {
+          maam: document.getElementById('inp-maam').value.trim() || DEFAULT_CONFIG.maam,
+          you: document.getElementById('inp-you').value.trim() || DEFAULT_CONFIG.you,
+          f1: document.getElementById('inp-f1').value.trim() || DEFAULT_CONFIG.f1,
+          f2: document.getElementById('inp-f2').value.trim() || DEFAULT_CONFIG.f2,
+          f3: document.getElementById('inp-f3').value.trim() || DEFAULT_CONFIG.f3,
+          f4: document.getElementById('inp-f4').value.trim() || DEFAULT_CONFIG.f4,
+          f5: document.getElementById('inp-f5').value.trim() || DEFAULT_CONFIG.f5,
+          f6: document.getElementById('inp-f6').value.trim() || DEFAULT_CONFIG.f6,
+          f7: document.getElementById('inp-f7').value.trim() || DEFAULT_CONFIG.f7,
+          message: document.getElementById('inp-message').value.trim() || DEFAULT_CONFIG.message
+        };
+        saveConfig(config);
+        applyConfigToDOMAndScene();
+        customModal.classList.add('hidden');
+        customModal.classList.remove('flex');
+        BirthdayAudio.playSparkle();
+        showToast('Names, banner & cake updated live! ✨', '🎨');
+      });
+      document.getElementById('reset-custom-btn').addEventListener('click', () => {
+        config = Object.assign({}, DEFAULT_CONFIG);
+        saveConfig(config);
+        document.getElementById('inp-maam').value = config.maam;
+        document.getElementById('inp-you').value = config.you;
+        document.getElementById('inp-f1').value = config.f1;
+        document.getElementById('inp-f2').value = config.f2;
+        document.getElementById('inp-f3').value = config.f3;
+        document.getElementById('inp-f4').value = config.f4;
+        document.getElementById('inp-f5').value = config.f5;
+        document.getElementById('inp-f6').value = config.f6;
+        document.getElementById('inp-f7').value = config.f7;
+        document.getElementById('inp-message').value = config.message;
+        applyConfigToDOMAndScene();
+        showToast('Reset back to default names', '↺');
+      });
+    }
+
+    /*************************************************************************
+     * 11. MAIN HIGH-FPS ANIMATION LOOP
+     *************************************************************************/
+    const clock = new THREE.Clock();
+    const projVec = new THREE.Vector3();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      appState.elapsed += dt;
+      const t = appState.elapsed;
+
+      // 1. Camera Smooth Spherical Orbit Update
+      if (appState.autoOrbit) {
+        camState.desiredTheta += dt * 0.22;
+      }
+      const lerpF = 1 - Math.exp(-5.5 * dt);
+      camState.target.lerp(camState.desiredTarget, lerpF);
+      camState.radius += (camState.desiredRadius - camState.radius) * lerpF;
+      camState.theta += (camState.desiredTheta - camState.theta) * lerpF;
+      camState.phi += (camState.desiredPhi - camState.phi) * lerpF;
+
+      camera.position.set(
+        camState.target.x + camState.radius * Math.sin(camState.phi) * Math.sin(camState.theta),
+        camState.target.y + camState.radius * Math.cos(camState.phi),
+        camState.target.z + camState.radius * Math.sin(camState.phi) * Math.cos(camState.theta)
+      );
+      camera.lookAt(camState.target);
+
+      // 2. Rotating Cake Topper Star & Flickering Candle Flames
+      if (cakeGroup) {
+        const star = cakeGroup.getObjectByName('cakeTopperStar');
+        if (star) {
+          star.rotation.y += dt * 1.4;
+          star.position.y = 1.72 + Math.sin(t * 2.5) * 0.03;
+        }
+      }
+
+      candleFlames.forEach(cf => {
+        if (appState.candlesLit) {
+          const sway = Math.sin(t * 9.5 + cf.phase) * 0.08;
+          const sc = 0.92 + Math.sin(t * 14 + cf.phase * 2) * 0.14;
+          cf.group.scale.set(sc, 0.95 + Math.cos(t * 11 + cf.phase) * 0.16, sc);
+          cf.group.rotation.z = sway;
+        }
+      });
+
+      if (candleLights.length) {
+        candleLights[0].intensity = appState.candlesLit
+          ? 1.38 + Math.sin(t * 12) * 0.16 + Math.cos(t * 19) * 0.08
+          : 0.0;
+      }
+
+      // 3. Knife Slicing Animation
+      if (cakeKnife && cakeKnife.visible && appState.knifeAnimTime >= 0) {
+        appState.knifeAnimTime += dt;
+        const kt = appState.knifeAnimTime;
+        if (kt < 0.9) {
+          cakeKnife.position.y = THREE.MathUtils.lerp(3.65, 2.02, kt / 0.9);
+        } else if (kt < 1.65) {
+          cakeKnife.position.y = THREE.MathUtils.lerp(2.02, 3.25, (kt - 0.9) / 0.75);
+        } else {
+          cakeKnife.visible = false;
+          appState.knifeAnimTime = -1;
+        }
+      }
+
+      // 4. Twinkling Fairy String Bulbs & Ambient Stars
+      fairyBulbMats.forEach(b => {
+        const pulse = 0.72 + 0.28 * Math.sin(t * 3.2 + b.phase);
+        b.mat.color.copy(b.baseColor).multiplyScalar(pulse);
+      });
+      if (skyStars) {
+        skyStars.rotation.y += dt * 0.008;
+      }
+
+      // 5. Gently Bobbing Helium Balloons
+      balloonGroups.forEach(b => {
+        b.group.position.y = b.baseY + Math.sin(t * 1.45 + b.phase) * 0.12;
+        b.group.rotation.z = Math.sin(t * 1.1 + b.phase) * 0.05;
+      });
+
+      // 6. Character Idle Breathing, Waving, Cheering, Jumping & Eye Blinking + Label Projection
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      characters.forEach(c => {
+        // Gravity jump physics
+        if (c.jumpOffset > 0 || c.jumpVel !== 0) {
+          c.jumpOffset += c.jumpVel * dt;
+          c.jumpVel -= 10.5 * dt;
+          if (c.jumpOffset <= 0) {
+            c.jumpOffset = 0;
+            c.jumpVel = 0;
+          }
+        }
+        if (c.cheerBoost > 0) c.cheerBoost -= dt;
+
+        const breath = Math.sin(t * 2.2 + c.phase) * 0.02;
+        c.group.position.y = c.basePos.y + c.jumpOffset + breath * 0.5;
+
+        // Subtle head nod & cheerful sway
+        c.headGroup.rotation.z = Math.sin(t * 1.8 + c.phase) * 0.05;
+        c.headGroup.rotation.x = Math.sin(t * 1.2 + c.phase) * 0.04;
+
+        // Arms animation (gentle sway or enthusiastic waving when celebrating!)
+        if (c.cheerBoost > 0) {
+          c.leftArm.rotation.z = THREE.MathUtils.lerp(c.leftArm.rotation.z, 2.35 + Math.sin(t * 13 + c.phase) * 0.3, dt * 8);
+          c.rightArm.rotation.z = THREE.MathUtils.lerp(c.rightArm.rotation.z, -2.35 - Math.sin(t * 13 + c.phase) * 0.3, dt * 8);
+        } else {
+          const targetL = c.prop === 'bouquet' ? 0.45 : Math.sin(t * 2.0 + c.phase) * 0.14 + 0.18;
+          const targetR = c.prop === 'gift' || c.prop === 'phone' || c.prop === 'sparkler' || c.prop === 'popper' || c.prop === 'balloon'
+            ? -0.62 + Math.sin(t * 2.4 + c.phase) * 0.1
+            : -Math.sin(t * 2.0 + c.phase) * 0.14 - 0.18;
+          c.leftArm.rotation.z = THREE.MathUtils.lerp(c.leftArm.rotation.z, targetL, dt * 4);
+          c.rightArm.rotation.z = THREE.MathUtils.lerp(c.rightArm.rotation.z, targetR, dt * 4);
+        }
+
+        // Cute periodic eye blink
+        c.blinkTimer -= dt;
+        const isBlinking = c.blinkTimer < 0.12 && c.blinkTimer > 0;
+        if (c.blinkTimer <= 0) c.blinkTimer = 2.6 + Math.random() * 3.8;
+        c.eyeGroups.forEach(eg => {
+          eg.scale.y = isBlinking ? 0.12 : 1.0;
+        });
+
+        // Project 3D Head Anchor to 2D Screen Space for Name Tags & Speech Bubbles
+        projVec.set(c.basePos.x, c.basePos.y + c.jumpOffset + (c.isMaam ? 2.62 : 2.38), c.basePos.z);
+        projVec.project(camera);
+        const visibleInFront = projVec.z < 1.0 && projVec.x > -1.08 && projVec.x < 1.08 && projVec.y > -1.08 && projVec.y < 1.08;
+        const sx = (projVec.x * 0.5 + 0.5) * w;
+        const sy = (-projVec.y * 0.5 + 0.5) * h;
+
+        if (appState.labelsVisible && visibleInFront) {
+          c.labelEl.style.opacity = '1';
+          c.labelEl.style.left = `${sx}px`;
+          c.labelEl.style.top = `${sy}px`;
+        } else {
+          c.labelEl.style.opacity = '0';
+        }
+
+        if (c.bubbleEl && c.bubbleEl.parentNode) {
+          c.bubbleEl.style.left = `${Math.max(115, Math.min(w - 115, sx))}px`;
+          c.bubbleEl.style.top = `${Math.max(92, sy - 26)}px`;
+        }
+      });
+
+      // 7. Ambient Drifting Petals
+      ambientPetals.forEach(p => {
+        p.mesh.position.y -= p.speedY * dt;
+        p.mesh.position.x += Math.sin(t + p.drift) * 0.35 * dt;
+        p.mesh.rotation.x += p.rotSpeed * dt;
+        p.mesh.rotation.y += p.rotSpeed * 0.7 * dt;
+        if (p.mesh.position.y < 0.05) {
+          p.mesh.position.y = 8.4;
+          p.mesh.position.x = (Math.random() - 0.5) * 14;
+        }
+      });
+
+      // 8. Confetti Physics Burst
+      for (let i = confettiParticles.length - 1; i >= 0; i--) {
+        const cf = confettiParticles[i];
+        cf.vel.y -= 7.8 * dt;
+        cf.vel.multiplyScalar(0.985);
+        cf.mesh.position.addScaledVector(cf.vel, dt);
+        cf.mesh.rotation.x += cf.rot.x * dt;
+        cf.mesh.rotation.y += cf.rot.y * dt;
+        cf.mesh.rotation.z += cf.rot.z * dt;
+        cf.life -= dt;
+        if (cf.mesh.position.y < 0.04) {
+          cf.mesh.position.y = 0.04;
+          cf.vel.multiplyScalar(0.3);
+        }
+        if (cf.life <= 0) {
+          scene.remove(cf.mesh);
+          cf.mesh.material.dispose();
+          confettiParticles.splice(i, 1);
+        }
+      }
+
+      // 9. Candle Smoke Emitter
+      for (let i = smokeParticles.length - 1; i >= 0; i--) {
+        const sm = smokeParticles[i];
+        sm.sprite.position.addScaledVector(sm.vel, dt);
+        sm.sprite.scale.addScalar(dt * 0.45);
+        sm.life -= dt;
+        sm.sprite.material.opacity = Math.max(0, sm.life / sm.maxLife) * 0.6;
+        if (sm.life <= 0) {
+          scene.remove(sm.sprite);
+          sm.sprite.material.dispose();
+          smokeParticles.splice(i, 1);
+        }
+      }
+
+      // 10. Fireworks Rockets & Blooms
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        const fw = fireworks[i];
+        if (fw.phase === 'rise') {
+          fw.rocket.position.y += fw.velY * dt;
+          if (fw.rocket.position.y >= fw.targetY) {
+            explodeFirework(fw);
+          }
+        } else {
+          const posAttr = fw.sparks.geometry.attributes.position;
+          for (let j = 0; j < fw.velocities.length; j++) {
+            const v = fw.velocities[j];
+            v.y -= 3.2 * dt;
+            v.multiplyScalar(0.975);
+            posAttr.setXYZ(
+              j,
+              posAttr.getX(j) + v.x * dt,
+              posAttr.getY(j) + v.y * dt,
+              posAttr.getZ(j) + v.z * dt
+            );
+          }
+          posAttr.needsUpdate = true;
+          fw.life -= dt;
+          fw.sparks.material.opacity = Math.max(0, fw.life / 1.65);
+          if (fw.flash) fw.flash.intensity = Math.max(0, fw.life * 1.4);
+          if (fw.life <= 0) {
+            scene.remove(fw.sparks);
+            fw.sparks.geometry.dispose();
+            fw.sparks.material.dispose();
+            if (fw.flash) scene.remove(fw.flash);
+            fireworks.splice(i, 1);
+          }
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    /*************************************************************************
+     * 12. SAFE BOOTSTRAP ON WINDOW.ONLOAD
+     *************************************************************************/
+    window.onload = function () {
+      try {
+        initThree();
+        setupUIEvents();
+        applyConfigToDOMAndScene();
+        animate();
+      } catch (err) {
+        console.error('Initialization error:', err);
+        showToast('WebGL encountered an issue. Please reload.', '⚠️', 6000);
+      }
+    };
+  </script>
+</body>
+</html>
