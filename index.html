@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -790,4 +789,3288 @@
         <span>👑</span> A Royal Birthday Surprise
       </div>
 
-      <h1 class="font-script gold-shimmer intro-
+      <h1 class="font-script gold-shimmer intro-title">
+        Happy Birthday
+      </h1>
+      <h2 id="intro-maam-name" class="font-serif-royal">
+        Birthday King Ayush
+      </h2>
+
+      <p class="intro-desc">
+        Abdur, Gitanjali, Raunak &amp; the entire squad built a magical 3D birthday bash just for you — complete with a glowing cake, fireworks, music, and all of us gathered together to celebrate how truly awesome you are!
+      </p>
+
+      <button id="enter-party-btn" type="button" onclick="window.__enterParty && window.__enterParty(event)" class="btn-royal btn-primary-glow pulse-ring">
+        <span style="pointer-events:none;">🎉</span>
+        <span style="pointer-events:none;">Enter Celebration</span>
+      </button>
+
+      <p id="loader-status">Preparing 3D Birthday Stage...</p>
+      <p class="intro-hint">
+        Best experienced with sound on • Drag to explore in 360° • Tap characters!
+      </p>
+    </div>
+  </div>
+
+  <!-- Main Minimal HUD (Top Bar) -->
+  <div id="hud-ui">
+    <div class="hud-title-card glass-panel">
+      <div class="hud-icon-box">🎂</div>
+      <div class="hud-title-text">
+        <div id="hud-title" class="font-script gold-shimmer">
+          Happy Birthday Ayush
+        </div>
+        <div class="hud-subtitle">
+          Tap cake or characters • Drag to rotate
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-utils">
+      <button id="toggle-music-btn" title="Toggle Birthday Music" class="btn-royal glass-panel util-btn">🔊</button>
+      <button id="toggle-labels-btn" title="Toggle Name Badges" class="btn-royal glass-panel util-btn">🏷️</button>
+      <button id="toggle-fullscreen-btn" title="Enter Fullscreen" aria-label="Toggle Fullscreen" class="btn-royal glass-panel util-btn">
+        <svg id="fs-enter-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5" />
+        </svg>
+        <svg id="fs-exit-icon" class="is-hidden" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 4v5m0 0H4m5 0L3 3m12 1v5m0 0h5m-5 0l6-6M9 20v-5m0 0H4m5 0l-6 6m12-1v-5m0 0h5m-5 0l6 6" />
+        </svg>
+      </button>
+      <button id="toggle-hud-btn" title="Hide/Show Controls for Clean View" class="btn-royal glass-panel util-btn">👁️</button>
+    </div>
+  </div>
+
+  <!-- Restore HUD Button -->
+  <button id="restore-hud-btn" class="is-hidden btn-royal glass-panel">
+    <span>✨</span> Show Controls
+  </button>
+
+  <!-- Camera Angle Preset Pills -->
+  <div id="camera-bar" class="no-scrollbar">
+    <div class="glass-panel camera-bar-inner">
+      <button data-cam="stage" class="cam-pill cam-active">🌟 Stage</button>
+      <button data-cam="cake" class="cam-pill">🎂 Cake</button>
+      <button id="cam-pill-star" data-cam="maam" class="cam-pill">👑 Ayush</button>
+      <button data-cam="friends" class="cam-pill">👯 Squad</button>
+      <button data-cam="orbit" class="cam-pill">🎬 Orbit</button>
+    </div>
+  </div>
+
+  <!-- Bottom Action Dock -->
+  <div id="bottom-dock">
+    <div class="glass-panel dock-inner no-scrollbar">
+      <button id="btn-candles" class="btn-royal btn-primary-glow dock-btn" style="color:#fff;font-weight:700;">
+        <span id="candles-icon">💨</span>
+        <span id="candles-label">Blow Candles</span>
+      </button>
+
+      <button id="btn-cut-cake" class="btn-royal dock-btn rose">
+        <span>🔪</span>
+        <span id="cut-label">Cut Cake</span>
+      </button>
+
+      <button id="btn-feed-all" class="btn-royal dock-btn pink">
+        <span>🍰</span>
+        <span>Feed All</span>
+      </button>
+
+      <button id="btn-fireworks" class="btn-royal dock-btn amber">
+        <span>🎆</span>
+        <span>Fireworks</span>
+      </button>
+
+      <button id="btn-card" class="btn-royal dock-btn purple">
+        <span>💌</span>
+        <span>Wish Card</span>
+      </button>
+
+      <button id="btn-customize" class="btn-royal dock-btn ghost">
+        <span>✏️</span>
+        <span>Names</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Heartfelt Greeting Card Modal -->
+  <div id="wish-modal" class="modal-backdrop is-hidden">
+    <div class="card-foil no-scrollbar">
+      <div class="heart-float" style="left: 10%; bottom: 10%; font-size: 20px; animation-delay: 0s;">💖</div>
+      <div class="heart-float" style="right: 12%; bottom: 18%; font-size: 18px; animation-delay: 1.4s;">✨</div>
+      <div class="heart-float" style="left: 82%; bottom: 5%; font-size: 20px; animation-delay: 2.3s;">🌸</div>
+
+      <button id="close-wish-btn" class="modal-close-light" aria-label="Close Wish Card">✕</button>
+
+      <div style="text-align:center;">
+        <div class="wish-pill-top">Best Friend Birthday Tribute</div>
+        <h3 id="card-heading" class="font-script">Happy Birthday Ayush!</h3>
+      </div>
+
+      <div class="wish-body-box">
+        <p id="card-message-body" class="font-serif-royal">Happy Birthday Ayush! 🎂🎉👑
+
+Kuch dost sirf naam ke hote hain, aur kuch dost zindagi ki sabse khoobsurat yaadein ban jaate hain. Tu unhi khaas yaaron mein se hai, bhai! ❤️🔥
+
+“Dosti ki roshni se chamakta rahe tera har ek pal,
+Khushiyon aur kamyabi se bhara rahe tera har kal,
+Har khwaab poora ho aur muskurahat kabhi kam na ho,
+Zindagi mein mile tujhe woh har mukaam jo sabse behtareen ho.” ✨
+
+Teri masti, tera saath aur har mushkil mein khade rehne ka andaaz hamesha yaad rahega. Bas dil se yahi dua hai ki tu hamesha khush rahe, aage badhta rahe aur humari dosti yunhi hamesha saath rahe! 🙌🌟
+
+Once again, Happy Birthday Ayush! 🎉🎂🥳
+Party hard today — aaj ka din sirf tere naam! 🎆❤️</p>
+        <div id="card-signature" class="font-script">
+          — With lots of love, Abdur, Gitanjali, Raunak &amp; All Friends
+        </div>
+      </div>
+
+      <div class="wish-badges-grid">
+        <div class="wish-badge-item" style="background:rgba(254,243,199,0.85);border:1px solid rgba(245,158,11,0.35);color:#78350f;">
+          <div style="font-size:18px;">🔥</div>
+          <div>True Dost</div>
+        </div>
+        <div class="wish-badge-item" style="background:rgba(255,228,230,0.85);border:1px solid rgba(244,63,94,0.35);color:#881337;">
+          <div style="font-size:18px;">💖</div>
+          <div>Forever Squad</div>
+        </div>
+        <div class="wish-badge-item" style="background:rgba(243,232,255,0.85);border:1px solid rgba(168,85,247,0.35);color:#581c87;">
+          <div style="font-size:18px;">👑</div>
+          <div>Birthday King</div>
+        </div>
+      </div>
+
+      <div class="wish-actions">
+        <button id="card-celebrate-btn" class="btn-royal btn-primary-glow" style="padding:10px 20px;border-radius:12px;color:#fff;font-weight:700;font-size:13px;">
+          🎆 Shower Fireworks for Ayush!
+        </button>
+        <button id="card-copy-btn" class="btn-royal wish-copy-btn">
+          📋 Copy Wish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customize Names & Message Modal -->
+  <div id="customize-modal" class="modal-backdrop is-hidden">
+    <div class="custom-card glass-panel no-scrollbar">
+      <div class="custom-header">
+        <div>
+          <h3 class="font-serif-royal" style="margin:0;font-size:22px;color:#fef3c7;">
+            Personalize Celebration
+          </h3>
+          <p style="margin:4px 0 0;font-size:12px;color:rgba(254,243,199,0.72);">
+            Update Ayush's name, your name, friends &amp; wish card!
+          </p>
+        </div>
+        <button id="close-custom-btn" class="custom-close-dark" aria-label="Close Editor">✕</button>
+      </div>
+
+      <div class="custom-grid">
+        <div>
+          <label class="field-label">👑 Birthday Star Name</label>
+          <input id="inp-maam" type="text" maxlength="26" class="field-input" />
+        </div>
+        <div>
+          <label class="field-label">✨ Your Name</label>
+          <input id="inp-you" type="text" maxlength="18" class="field-input" />
+        </div>
+        <div>
+          <label class="field-label">🌸 Friend 1 Name</label>
+          <input id="inp-f1" type="text" maxlength="18" class="field-input" />
+        </div>
+        <div>
+          <label class="field-label">🎉 Friend 2 Name</label>
+          <input id="inp-f2" type="text" maxlength="18" class="field-input" />
+        </div>
+        <div>
+          <label class="field-label">🎇 Friend 3 Name</label>
+          <input id="inp-f3" type="text" maxlength="18" class="field-input" />
+        </div>
+        <div>
+          <label class="field-label">🎊 Friend 4 Name</label>
+          <input id="inp-f4" type="text" maxlength="18" class="field-input" />
+        </div>
+        <div>
+          <label class="field-label">🎈 Friend 5 Name</label>
+          <input id="inp-f5" type="text" maxlength="18" class="field-input" />
+        </div>
+        <div>
+          <label class="field-label">🎁 Friend 6 Name</label>
+          <input id="inp-f6" type="text" maxlength="18" class="field-input" />
+        </div>
+        <div class="custom-full">
+          <label class="field-label">🥳 Friend 7 Name</label>
+          <input id="inp-f7" type="text" maxlength="18" class="field-input" />
+        </div>
+      </div>
+
+      <div>
+        <label class="field-label">💌 Custom Wish Card Message</label>
+        <textarea id="inp-message" rows="6" maxlength="1200" class="field-textarea"></textarea>
+      </div>
+
+      <div class="custom-footer">
+        <button id="reset-custom-btn" class="reset-btn">Reset Defaults</button>
+        <button id="save-custom-btn" class="btn-royal btn-primary-glow" style="padding:10px 22px;border-radius:12px;color:#fff;font-weight:700;font-size:13px;">
+          ✨ Save &amp; Update 3D Scene
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. DEFAULT PERSONALIZATION STATE & SAFE LOCALSTORAGE
+     *************************************************************************/
+    const DEFAULT_CONFIG = {
+      maam: "Ayush",
+      you: "Abdur",
+      f1: "Gitanjali",
+      f2: "Raunak",
+      f3: "Rohan",
+      f4: "Ananya",
+      f5: "Aryan",
+      f6: "Priya",
+      f7: "Kabir",
+      message:
+        "Happy Birthday Ayush! 🎂🎉👑\n\nKuch dost sirf naam ke hote hain, aur kuch dost zindagi ki sabse khoobsurat yaadein ban jaate hain. Tu unhi khaas yaaron mein se hai, bhai! ❤️🔥\n\n“Dosti ki roshni se chamakta rahe tera har ek pal,\nKhushiyon aur kamyabi se bhara rahe tera har kal,\nHar khwaab poora ho aur muskurahat kabhi kam na ho,\nZindagi mein mile tujhe woh har mukaam jo sabse behtareen ho.” ✨\n\nTeri masti, tera saath aur har mushkil mein khade rehne ka andaaz hamesha yaad rahega. Bas dil se yahi dua hai ki tu hamesha khush rahe, aage badhta rahe aur humari dosti yunhi hamesha saath rahe! 🙌🌟\n\nOnce again, Happy Birthday Ayush! 🎉🎂🥳\nParty hard today — aaj ka din sirf tere naam! 🎆❤️"
+    };
+
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem('ayush_birthday_3d_cfg_v1');
+        if (raw) {
+          return Object.assign({}, DEFAULT_CONFIG, JSON.parse(raw));
+        }
+      } catch (e) {}
+      return Object.assign({}, DEFAULT_CONFIG);
+    }
+
+    function saveConfig(cfg) {
+      try {
+        localStorage.setItem('ayush_birthday_3d_cfg_v1', JSON.stringify(cfg));
+      } catch (e) {}
+    }
+
+    let config = loadConfig();
+
+    const appState = {
+      candlesLit: true,
+      cakeCut: false,
+      musicEnabled: true,
+      musicStarted: false,
+      labelsVisible: true,
+      hudVisible: true,
+      activeCamPreset: 'stage',
+      celebrationTimer: 0,
+      knifeAnimTime: -1,
+      autoOrbit: false,
+      elapsed: 0
+    };
+
+    /*************************************************************************
+     * 2. TOAST HELPER
+     *************************************************************************/
+    let toastTimeout = null;
+    function showToast(text, icon = '✨', duration = 3400) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      document.getElementById('toast-text').textContent = text;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.add('toast-show');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('toast-show');
+      }, duration);
+    }
+
+    /*************************************************************************
+     * 3. ZERO-DEPENDENCY NATIVE WEB AUDIO SYNTHESIZER (NO EXTERNAL CDN)
+     *************************************************************************/
+    const NOTE_FREQ = {
+      G1: 49.0, A3: 220.0, G3: 196.0, C4: 261.63, D4: 293.66, E4: 329.63,
+      F4: 349.23, G4: 392.00, A4: 440.00, Bb4: 466.16, B4: 493.88,
+      C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99, B5: 987.77, C6: 1046.50
+    };
+
+    const BirthdayAudio = {
+      ctx: null,
+      loopTimer: null,
+      noteIdx: 0,
+      melody: [
+        { n: 'C4', d: 0.30, t: 0.35 }, { n: 'C4', d: 0.22, t: 0.25 },
+        { n: 'D4', d: 0.48, t: 0.55 }, { n: 'C4', d: 0.48, t: 0.55 },
+        { n: 'F4', d: 0.48, t: 0.55 }, { n: 'E4', d: 0.90, t: 1.05, chord: ['G3', 'C4'] },
+
+        { n: 'C4', d: 0.30, t: 0.35 }, { n: 'C4', d: 0.22, t: 0.25 },
+        { n: 'D4', d: 0.48, t: 0.55 }, { n: 'C4', d: 0.48, t: 0.55 },
+        { n: 'G4', d: 0.48, t: 0.55 }, { n: 'F4', d: 0.90, t: 1.05, chord: ['A3', 'C4'] },
+
+        { n: 'C4', d: 0.30, t: 0.35 }, { n: 'C4', d: 0.22, t: 0.25 },
+        { n: 'C5', d: 0.48, t: 0.55 }, { n: 'A4', d: 0.48, t: 0.55 },
+        { n: 'F4', d: 0.48, t: 0.55 }, { n: 'E4', d: 0.48, t: 0.55 },
+        { n: 'D4', d: 0.85, t: 0.95 },
+
+        { n: 'Bb4', d: 0.30, t: 0.35 }, { n: 'Bb4', d: 0.22, t: 0.25 },
+        { n: 'A4', d: 0.48, t: 0.55 }, { n: 'F4', d: 0.48, t: 0.55 },
+        { n: 'G4', d: 0.48, t: 0.55 }, { n: 'F4', d: 1.10, t: 1.75, chord: ['A3', 'C4'] }
+      ],
+      ensureContext() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          if (!this.ctx) this.ctx = new AudioCtx();
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          return this.ctx;
+        } catch (e) {
+          return null;
+        }
+      },
+      playTone(freq, dur = 0.4, type = 'triangle', vol = 0.09, delay = 0) {
+        const ctx = this.ensureContext();
+        if (!ctx || !freq) return;
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.4);
+      },
+      playNoise(dur = 0.28, vol = 0.07, delay = 0) {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const now = ctx.currentTime + delay;
+        const bufSize = Math.floor(ctx.sampleRate * dur);
+        const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufSize);
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 1400;
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        src.start(now);
+      },
+      initAndStart() {
+        this.ensureContext();
+        appState.musicStarted = true;
+        this.scheduleNext();
+      },
+      scheduleNext() {
+        if (this.loopTimer) clearTimeout(this.loopTimer);
+        if (!appState.musicStarted || !appState.musicEnabled) return;
+        try {
+          const item = this.melody[this.noteIdx];
+          this.playTone(NOTE_FREQ[item.n], item.d, 'triangle', 0.085, 0);
+          if (item.chord) {
+            item.chord.forEach(cn => this.playTone(NOTE_FREQ[cn], item.d, 'sine', 0.045, 0));
+          }
+          this.noteIdx = (this.noteIdx + 1) % this.melody.length;
+          this.loopTimer = setTimeout(() => this.scheduleNext(), item.t * 1000);
+        } catch (e) {}
+      },
+      toggle() {
+        appState.musicEnabled = !appState.musicEnabled;
+        if (appState.musicEnabled) {
+          if (!appState.musicStarted) this.initAndStart();
+          else this.scheduleNext();
+          showToast('Birthday melody turned ON', '🎵');
+        } else {
+          if (this.loopTimer) clearTimeout(this.loopTimer);
+          showToast('Music muted', '🔇');
+        }
+        document.getElementById('toggle-music-btn').textContent = appState.musicEnabled ? '🔊' : '🔇';
+      },
+      playSparkle() {
+        if (!appState.musicEnabled) return;
+        ['C5', 'E5', 'G5', 'B5', 'C6'].forEach((n, i) => {
+          this.playTone(NOTE_FREQ[n], 0.18, 'sine', 0.06, i * 0.055);
+        });
+      },
+      playWhoosh() {
+        if (!appState.musicEnabled) return;
+        this.playNoise(0.35, 0.09, 0);
+      },
+      playFireworkPop() {
+        if (!appState.musicEnabled) return;
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(140, now);
+        osc.frequency.exponentialRampToValueAtTime(38, now + 0.25);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.38);
+        this.playNoise(0.22, 0.07, 0.04);
+      },
+      playCheers() {
+        if (!appState.musicEnabled) return;
+        this.playSparkle();
+        [['F4', 'A4', 'C5'], ['G4', 'B4', 'D5'], ['C5', 'E5', 'G5', 'C6']].forEach((ch, idx) => {
+          ch.forEach(n => this.playTone(NOTE_FREQ[n], 0.45, 'triangle', 0.055, idx * 0.22));
+        });
+      }
+    };
+
+    /*************************************************************************
+     * 4. PROCEDURAL HIGH-RESOLUTION TEXTURE FACTORY
+     *************************************************************************/
+    function createMarbleTexture(baseColor = '#1c122e', veinColor = '#c89b3c', secondaryVein = '#5c3c7a') {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = baseColor;
+      ctx.fillRect(0, 0, 512, 512);
+
+      for (let i = 0; i < 40; i++) {
+        const x = Math.random() * 512;
+        const y = Math.random() * 512;
+        const r = 40 + Math.random() * 110;
+        const grad = ctx.createRadialGradient(x, y, 4, x, y, r);
+        grad.addColorStop(0, i % 2 === 0 ? 'rgba(90, 52, 128, 0.14)' : 'rgba(255, 224, 178, 0.04)');
+        grad.addColorStop(1, 'transparent');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 512);
+      }
+
+      function drawVein(color, width, alpha) {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.globalAlpha = alpha;
+        ctx.lineWidth = width;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        let x = Math.random() * 512;
+        let y = 0;
+        ctx.moveTo(x, y);
+        while (y < 512) {
+          x += (Math.random() - 0.48) * 34;
+          y += 14 + Math.random() * 20;
+          ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+      for (let v = 0; v < 9; v++) drawVein(secondaryVein, 2 + Math.random() * 3, 0.22);
+      for (let v = 0; v < 6; v++) drawVein(veinColor, 0.8 + Math.random() * 1.4, 0.35);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function createRadialGlowTexture(inner = 'rgba(255,248,210,1)', mid = 'rgba(255,180,60,0.45)') {
+      const c = document.createElement('canvas');
+      c.width = 128;
+      c.height = 128;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(64, 64, 2, 64, 64, 64);
+      g.addColorStop(0, inner);
+      g.addColorStop(0.32, mid);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 128, 128);
+      return new THREE.CanvasTexture(c);
+    }
+
+    function createBannerTexture(name) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1024;
+      canvas.height = 256;
+      const ctx = canvas.getContext('2d');
+
+      const bg = ctx.createLinearGradient(0, 0, 1024, 256);
+      bg.addColorStop(0, '#2a0b38');
+      bg.addColorStop(0.5, '#4c0f38');
+      bg.addColorStop(1, '#2a0b38');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1024, 256);
+
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(14, 14, 996, 228);
+      ctx.strokeStyle = '#fde68a';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(26, 26, 972, 204);
+
+      ctx.fillStyle = '#fde68a';
+      [[48, 48], [976, 48], [48, 208], [976, 208]].forEach(([sx, sy]) => {
+        ctx.beginPath();
+        ctx.arc(sx, sy, 6, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      ctx.shadowColor = '#f59e0b';
+      ctx.shadowBlur = 26;
+      ctx.fillStyle = '#fde68a';
+      ctx.font = 'bold 54px Georgia, serif';
+      ctx.fillText('HAPPY BIRTHDAY', 512, 92);
+
+      ctx.shadowColor = '#ec4899';
+      ctx.shadowBlur = 28;
+      ctx.fillStyle = '#fff1f2';
+      const displayName = (name || "Ayush").toUpperCase();
+      ctx.font = displayName.length > 13 ? 'italic bold 60px Georgia, serif' : 'italic bold 76px Georgia, serif';
+      ctx.fillText(displayName, 512, 174, 910);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function createFrostingTexture(topColor, botColor) {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 0, 256);
+      g.addColorStop(0, topColor);
+      g.addColorStop(1, botColor);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 256, 256);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+      ctx.lineWidth = 4;
+      for (let y = 16; y < 256; y += 22) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.bezierCurveTo(80, y + 6, 170, y - 6, 256, y);
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function createCakePlaqueTexture(name) {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 160;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#5c1428';
+      ctx.fillRect(0, 0, 512, 160);
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(8, 8, 496, 144);
+      ctx.fillStyle = '#fef3c7';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const plaqueLabel = (name || "Ayush");
+      ctx.font = plaqueLabel.length > 12 ? 'italic bold 36px Georgia, serif' : 'italic bold 42px Georgia, serif';
+      ctx.fillText("Happy B'day " + plaqueLabel + '!', 256, 80, 464);
+      const tex = new THREE.CanvasTexture(c);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function createFabricPatternTexture(baseHex, goldHex) {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = baseHex;
+      ctx.fillRect(0, 0, 256, 256);
+
+      ctx.strokeStyle = goldHex;
+      ctx.globalAlpha = 0.25;
+      ctx.lineWidth = 2;
+      const step = 32;
+      for (let x = 0; x <= 256; x += step) {
+        for (let y = 0; y <= 256; y += step) {
+          ctx.beginPath();
+          ctx.moveTo(x, y - 10);
+          ctx.lineTo(x + 10, y);
+          ctx.lineTo(x, y + 10);
+          ctx.lineTo(x - 10, y);
+          ctx.closePath();
+          ctx.stroke();
+
+          ctx.fillStyle = goldHex;
+          ctx.beginPath();
+          ctx.arc(x, y, 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(2, 2);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    /*************************************************************************
+     * 5. THREE.JS SCENE, RENDERER & CUSTOM SMOOTH CAMERA CONTROLLER
+     *************************************************************************/
+    let scene, camera, renderer;
+    let glowTexture, whiteGlowTexture;
+    let bannerMat, plaqueMat;
+    let cakeGroup, candleFlames = [], candleLights = [], cakeKnife, cakeSliceGroup, cutRevealGroup;
+    let characters = [];
+    let balloonGroups = [];
+    let fairyBulbMats = [];
+    let confettiParticles = [];
+    let ambientPetals = [];
+    let smokeParticles = [];
+    let fireworks = [];
+    let skyStars;
+
+    function makeSafeVec3(x = 0, y = 0, z = 0) {
+      if (typeof THREE !== 'undefined') return new THREE.Vector3(x, y, z);
+      return {
+        x, y, z,
+        set(nx, ny, nz) { this.x = nx; this.y = ny; this.z = nz; return this; },
+        copy(v) { this.x = v.x; this.y = v.y; this.z = v.z; return this; },
+        lerp() { return this; }
+      };
+    }
+
+    const camState = {
+      target: makeSafeVec3(0, 1.55, -0.4),
+      desiredTarget: makeSafeVec3(0, 1.55, -0.4),
+      radius: 11.8,
+      desiredRadius: 11.8,
+      theta: 0.0,
+      desiredTheta: 0.0,
+      phi: 1.24,
+      desiredPhi: 1.24,
+      isDragging: false,
+      pointerDownX: 0,
+      pointerDownY: 0,
+      prevX: 0,
+      prevY: 0,
+      pinchDist: 0,
+      hasMoved: false
+    };
+
+    const CAM_PRESETS = {
+      stage:   { target: [0, 1.55, -0.45], radius: 11.8, theta: 0.0,  phi: 1.25 },
+      cake:    { target: [0, 1.52, 0.68],  radius: 3.35, theta: 0.34, phi: 1.18 },
+      maam:    { target: [0, 1.48, -2.28], radius: 3.05, theta: 0.44, phi: 1.38 },
+      friends: { target: [0, 1.45, -0.45], radius: 10.2, theta: 0.56, phi: 1.22 },
+      orbit:   { target: [0, 1.60, -0.45], radius: 11.4, theta: 0.0,  phi: 1.22, auto: true }
+    };
+
+    function setCamPreset(presetKey, showMsg = false) {
+      const p = CAM_PRESETS[presetKey];
+      if (!p) return;
+      appState.activeCamPreset = presetKey;
+      appState.autoOrbit = !!p.auto;
+      camState.desiredTarget.set(p.target[0], p.target[1], p.target[2]);
+      camState.desiredRadius = p.radius;
+      camState.desiredPhi = p.phi;
+      if (!p.auto) {
+        camState.desiredTheta = p.theta;
+      }
+
+      document.querySelectorAll('.cam-pill').forEach(btn => {
+        const active = btn.getAttribute('data-cam') === presetKey;
+        btn.classList.toggle('cam-active', active);
+      });
+
+      if (presetKey === 'maam') {
+        const maamChar = characters.find(c => c.id === 'maam');
+        if (maamChar) maamChar.cheerBoost = 1.6;
+      }
+
+      if (showMsg && presetKey === 'orbit') {
+        showToast('Cinematic 360° orbit enabled', '🎬');
+      }
+    }
+
+    function initThree() {
+      camState.target = new THREE.Vector3(camState.target.x, camState.target.y, camState.target.z);
+      camState.desiredTarget = new THREE.Vector3(camState.desiredTarget.x, camState.desiredTarget.y, camState.desiredTarget.z);
+      feedingState.startPos = new THREE.Vector3();
+      feedingState.targetPos = new THREE.Vector3();
+      raycaster = new THREE.Raycaster();
+      pointerNDC = new THREE.Vector2();
+      _projVec = new THREE.Vector3();
+      clock = new THREE.Clock();
+
+      const container = document.getElementById('canvas-container');
+      scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x160a28, 0.022);
+
+      camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 140);
+
+      // Safe WebGL initialization with fallback for low-end mobile WebViews
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'default' });
+      } catch (e1) {
+        renderer = new THREE.WebGLRenderer({ antialias: false });
+      }
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.16;
+
+      container.innerHTML = '';
+      container.appendChild(renderer.domElement);
+
+      glowTexture = createRadialGlowTexture('rgba(255,244,196,1)', 'rgba(255,168,52,0.5)');
+      whiteGlowTexture = createRadialGlowTexture('rgba(255,255,255,1)', 'rgba(244,114,182,0.4)');
+
+      setupLights();
+      buildTwilightSkyAndStars();
+      buildTerraceStage();
+      buildPergolaBackdrop();
+      buildBalloonsAndGifts();
+      buildLuxuryCakeAndTable();
+      buildCelebrationCharacters();
+      buildAmbientPetalsAndFireflies();
+
+      bindPointerAndTouchControls(renderer.domElement);
+      window.addEventListener('resize', onWindowResize);
+      onWindowResize();
+    }
+
+    function setupLights() {
+      const hemi = new THREE.HemisphereLight(0xc4b5fd, 0x3b1d2e, 0.72);
+      scene.add(hemi);
+
+      const heroKey = new THREE.SpotLight(0xffe4b5, 1.55, 36, Math.PI / 4.2, 0.55, 1.2);
+      heroKey.position.set(2.5, 11.5, 8.2);
+      heroKey.castShadow = true;
+      const shSize = window.innerWidth < 900 ? 1024 : 2048;
+      heroKey.shadow.mapSize.width = shSize;
+      heroKey.shadow.mapSize.height = shSize;
+      heroKey.shadow.camera.near = 2;
+      heroKey.shadow.camera.far = 26;
+      heroKey.shadow.bias = -0.0005;
+      heroKey.target.position.set(0, 1.2, -0.8);
+      scene.add(heroKey);
+      scene.add(heroKey.target);
+
+      const rimLeft = new THREE.PointLight(0xf472b6, 1.15, 22);
+      rimLeft.position.set(-7.5, 5.2, -5.0);
+      scene.add(rimLeft);
+
+      const rimRight = new THREE.PointLight(0x818cf8, 1.1, 22);
+      rimRight.position.set(7.5, 5.2, -4.5);
+      scene.add(rimRight);
+
+      const frontFill = new THREE.DirectionalLight(0xffedd5, 0.45);
+      frontFill.position.set(-4, 4.5, 9);
+      scene.add(frontFill);
+    }
+
+    function buildTwilightSkyAndStars() {
+      const skyGeo = new THREE.SphereGeometry(68, 32, 24);
+      const skyMat = new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        depthWrite: false,
+        uniforms: {
+          topColor: { value: new THREE.Color(0x0c0620) },
+          midColor: { value: new THREE.Color(0x281048) },
+          bottomColor: { value: new THREE.Color(0x5c1f4a) }
+        },
+        vertexShader: `
+          varying vec3 vWorldPos;
+          void main() {
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            vWorldPos = wp.xyz;
+            gl_Position = projectionMatrix * viewMatrix * wp;
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 topColor;
+          uniform vec3 midColor;
+          uniform vec3 bottomColor;
+          varying vec3 vWorldPos;
+          void main() {
+            float h = normalize(vWorldPos).y;
+            vec3 col = mix(bottomColor, midColor, smoothstep(-0.1, 0.25, h));
+            col = mix(col, topColor, smoothstep(0.25, 0.85, h));
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `
+      });
+      scene.add(new THREE.Mesh(skyGeo, skyMat));
+
+      const moon = new THREE.Mesh(
+        new THREE.SphereGeometry(2.4, 24, 24),
+        new THREE.MeshBasicMaterial({ color: 0xfff8dc })
+      );
+      moon.position.set(-14, 17, -42);
+      scene.add(moon);
+
+      const moonGlow = new THREE.Sprite(
+        new THREE.SpriteMaterial({ map: glowTexture, color: 0xfde68a, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending })
+      );
+      moonGlow.position.copy(moon.position);
+      moonGlow.scale.set(18, 18, 1);
+      scene.add(moonGlow);
+
+      const count = 750;
+      const positions = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        const r = 34 + Math.random() * 26;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.random() * Math.PI * 0.48;
+        positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        positions[i * 3 + 1] = r * Math.cos(phi) + 2;
+        positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+      }
+      const starGeo = new THREE.BufferGeometry();
+      starGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const starMat = new THREE.PointsMaterial({
+        size: 0.35,
+        color: 0xfffbeb,
+        map: glowTexture,
+        transparent: true,
+        opacity: 0.9,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+      skyStars = new THREE.Points(starGeo, starMat);
+      scene.add(skyStars);
+
+      const coneGeo = new THREE.ConeGeometry(4.2, 13, 32, 1, true);
+      const coneMat = new THREE.MeshBasicMaterial({
+        color: 0xfde68a,
+        transparent: true,
+        opacity: 0.04,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+      const beam1 = new THREE.Mesh(coneGeo, coneMat);
+      beam1.position.set(-2.5, 6.4, -1.2);
+      beam1.rotation.z = -0.22;
+      scene.add(beam1);
+
+      const beam2 = new THREE.Mesh(coneGeo, coneMat);
+      beam2.position.set(2.5, 6.4, -1.2);
+      beam2.rotation.z = 0.22;
+      scene.add(beam2);
+    }
+
+    function buildTerraceStage() {
+      const marbleTex = createMarbleTexture('#1a102a', '#d9a441', '#6b3fa0');
+      marbleTex.repeat.set(3, 3);
+
+      const outerGround = new THREE.Mesh(
+        new THREE.CircleGeometry(38, 48),
+        new THREE.MeshStandardMaterial({ color: 0x0d0818, roughness: 0.95 })
+      );
+      outerGround.rotation.x = -Math.PI / 2;
+      outerGround.position.y = -0.35;
+      scene.add(outerGround);
+
+      const step1 = new THREE.Mesh(
+        new THREE.CylinderGeometry(8.2, 8.6, 0.35, 64),
+        new THREE.MeshStandardMaterial({ color: 0x26163a, roughness: 0.55, metalness: 0.2 })
+      );
+      step1.position.y = -0.18;
+      step1.receiveShadow = true;
+      scene.add(step1);
+
+      const mainFloor = new THREE.Mesh(
+        new THREE.CylinderGeometry(6.8, 6.9, 0.16, 64),
+        new THREE.MeshPhysicalMaterial({
+          map: marbleTex,
+          roughness: 0.22,
+          metalness: 0.22,
+          clearcoat: 0.55,
+          clearcoatRoughness: 0.25
+        })
+      );
+      mainFloor.position.y = -0.08;
+      mainFloor.receiveShadow = true;
+      scene.add(mainFloor);
+
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xfbbf24,
+        metalness: 0.85,
+        roughness: 0.22,
+        emissive: 0x78350f,
+        emissiveIntensity: 0.35
+      });
+
+      const outerTrim = new THREE.Mesh(new THREE.TorusGeometry(6.82, 0.06, 12, 96), goldMat);
+      outerTrim.rotation.x = Math.PI / 2;
+      outerTrim.position.y = 0.02;
+      scene.add(outerTrim);
+
+      const innerRing = new THREE.Mesh(new THREE.TorusGeometry(4.65, 0.035, 10, 80), goldMat);
+      innerRing.rotation.x = Math.PI / 2;
+      innerRing.position.y = 0.012;
+      scene.add(innerRing);
+
+      const carpetMat = new THREE.MeshStandardMaterial({
+        color: 0x7f1d38,
+        roughness: 0.88,
+        metalness: 0.08
+      });
+      const carpet = new THREE.Mesh(new THREE.CylinderGeometry(2.85, 2.9, 0.04, 48), carpetMat);
+      carpet.position.set(0, 0.015, -0.55);
+      carpet.receiveShadow = true;
+      scene.add(carpet);
+
+      const carpetGoldEdge = new THREE.Mesh(new THREE.TorusGeometry(2.86, 0.035, 10, 64), goldMat);
+      carpetGoldEdge.rotation.x = Math.PI / 2;
+      carpetGoldEdge.position.set(0, 0.03, -0.55);
+      scene.add(carpetGoldEdge);
+
+      const daisBase = new THREE.Mesh(new THREE.CylinderGeometry(1.02, 1.12, 0.16, 36), goldMat);
+      daisBase.position.set(0, 0.08, -2.28);
+      daisBase.receiveShadow = true;
+      scene.add(daisBase);
+
+      const daisTop = new THREE.Mesh(new THREE.CylinderGeometry(0.84, 0.90, 0.18, 36), carpetMat);
+      daisTop.position.set(0, 0.25, -2.28);
+      daisTop.receiveShadow = true;
+      scene.add(daisTop);
+
+      const daisRim = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.025, 10, 40), goldMat);
+      daisRim.rotation.x = Math.PI / 2;
+      daisRim.position.set(0, 0.34, -2.28);
+      scene.add(daisRim);
+
+      const pillarCount = 9;
+      for (let i = 0; i < pillarCount; i++) {
+        const angle = Math.PI * 0.14 + (i / (pillarCount - 1)) * Math.PI * 0.72;
+        const px = Math.cos(angle) * 6.55;
+        const pz = -Math.sin(angle) * 6.55;
+
+        const pillar = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.11, 0.15, 1.35, 12),
+          new THREE.MeshStandardMaterial({ color: 0x3b224f, metalness: 0.45, roughness: 0.4 })
+        );
+        pillar.position.set(px, 0.67, pz);
+        pillar.castShadow = true;
+        scene.add(pillar);
+
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.08, 12), goldMat);
+        cap.position.set(px, 1.38, pz);
+        scene.add(cap);
+
+        const orb = new THREE.Mesh(
+          new THREE.SphereGeometry(0.16, 16, 16),
+          new THREE.MeshBasicMaterial({ color: 0xfff3c4 })
+        );
+        orb.position.set(px, 1.56, pz);
+        scene.add(orb);
+
+        const orbGlow = new THREE.Sprite(
+          new THREE.SpriteMaterial({ map: glowTexture, color: 0xfbbf24, transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending })
+        );
+        orbGlow.position.set(px, 1.56, pz);
+        orbGlow.scale.set(1.3, 1.3, 1);
+        scene.add(orbGlow);
+      }
+
+      const foliageColors = [0x1c3d32, 0x264e3f, 0x163128];
+      for (let i = 0; i < 16; i++) {
+        const ang = Math.PI * 0.05 + (i / 15) * Math.PI * 0.9;
+        const bx = Math.cos(ang) * 7.8;
+        const bz = -Math.sin(ang) * 7.8;
+        const bush = new THREE.Mesh(
+          new THREE.DodecahedronGeometry(0.85 + Math.random() * 0.4, 1),
+          new THREE.MeshStandardMaterial({
+            color: foliageColors[i % foliageColors.length],
+            roughness: 0.9
+          })
+        );
+        bush.position.set(bx, 0.35 + Math.random() * 0.2, bz);
+        bush.scale.set(1.3, 0.85 + Math.random() * 0.3, 1.0);
+        scene.add(bush);
+      }
+
+      for (let i = 0; i < 22; i++) {
+        const ang = -Math.PI + (i / 22) * Math.PI * 2;
+        if (Math.sin(ang) > 0.25) continue;
+        const lx = Math.cos(ang) * (20 + Math.random() * 8);
+        const lz = Math.sin(ang) * (16 + Math.random() * 10) - 6;
+        const ly = 1.6 + Math.random() * 5.2;
+        const col = [0xfde68a, 0xf9a8d4, 0xc4b5fd][i % 3];
+        const lSprite = new THREE.Sprite(
+          new THREE.SpriteMaterial({ map: glowTexture, color: col, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending })
+        );
+        lSprite.position.set(lx, ly, lz);
+        const sz = 1.4 + Math.random() * 1.4;
+        lSprite.scale.set(sz, sz, 1);
+        scene.add(lSprite);
+      }
+    }
+
+    function buildPergolaBackdrop() {
+      const group = new THREE.Group();
+      group.position.set(0, 0, -4.35);
+      scene.add(group);
+
+      const goldMetal = new THREE.MeshStandardMaterial({
+        color: 0xf59e0b,
+        metalness: 0.88,
+        roughness: 0.2,
+        emissive: 0x451a03,
+        emissiveIntensity: 0.35
+      });
+
+      [-3.5, 3.5].forEach(x => {
+        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 4.3, 16), goldMetal);
+        col.position.set(x, 2.15, 0);
+        col.castShadow = true;
+        group.add(col);
+
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 0.32, 16), goldMetal);
+        base.position.set(x, 0.16, 0);
+        group.add(base);
+      });
+
+      const arch = new THREE.Mesh(new THREE.TorusGeometry(3.5, 0.11, 12, 60, Math.PI), goldMetal);
+      arch.position.set(0, 4.2, 0);
+      group.add(arch);
+
+      const innerArch = new THREE.Mesh(new THREE.TorusGeometry(3.22, 0.045, 10, 60, Math.PI), goldMetal);
+      innerArch.position.set(0, 4.2, 0);
+      group.add(innerArch);
+
+      const flowerColors = [0xf472b6, 0xfb7185, 0xfef3c7, 0xfbbf24, 0xe879f9];
+      for (let i = 0; i <= 26; i++) {
+        const a = (i / 26) * Math.PI;
+        const r = 3.46 + (Math.random() - 0.5) * 0.25;
+        const fx = Math.cos(a) * r;
+        const fy = 4.2 + Math.sin(a) * r;
+        const fz = (Math.random() - 0.5) * 0.38 + 0.12;
+        const bloom = new THREE.Mesh(
+          new THREE.DodecahedronGeometry(0.18 + Math.random() * 0.11, 1),
+          new THREE.MeshStandardMaterial({
+            color: flowerColors[i % flowerColors.length],
+            roughness: 0.65,
+            emissive: flowerColors[i % flowerColors.length],
+            emissiveIntensity: 0.14
+          })
+        );
+        bloom.position.set(fx, fy, fz);
+        group.add(bloom);
+      }
+
+      [-3.45, 3.45].forEach(x => {
+        for (let h = 1.0; h <= 4.1; h += 0.42) {
+          const bloom = new THREE.Mesh(
+            new THREE.DodecahedronGeometry(0.17 + Math.random() * 0.09, 1),
+            new THREE.MeshStandardMaterial({
+              color: flowerColors[Math.floor(h * 5) % flowerColors.length],
+              roughness: 0.68
+            })
+          );
+          bloom.position.set(x + (Math.random() - 0.5) * 0.28, h, 0.12);
+          group.add(bloom);
+        }
+      });
+
+      const bTex = createBannerTexture(config.maam);
+      bannerMat = new THREE.MeshStandardMaterial({
+        map: bTex,
+        roughness: 0.25,
+        metalness: 0.12,
+        emissive: 0xffffff,
+        emissiveMap: bTex,
+        emissiveIntensity: 0.72
+      });
+      const bannerMesh = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.4, 0.1), bannerMat);
+      bannerMesh.position.set(0, 4.45, 0.08);
+      group.add(bannerMesh);
+
+      const bannerBorder = new THREE.Mesh(new THREE.BoxGeometry(5.78, 1.56, 0.06), goldMetal);
+      bannerBorder.position.set(0, 4.45, 0.03);
+      group.add(bannerBorder);
+
+      const bulbColors = [0xfef08a, 0xfbcfe8, 0xfbbf24, 0xfffbeb];
+      const stringPaths = [
+        { p1: new THREE.Vector3(-6.2, 1.55, 1.2), p2: new THREE.Vector3(-3.5, 4.1, 0), sag: 0.9 },
+        { p1: new THREE.Vector3(6.2, 1.55, 1.2), p2: new THREE.Vector3(3.5, 4.1, 0), sag: 0.9 },
+        { p1: new THREE.Vector3(-3.5, 3.6, 0.2), p2: new THREE.Vector3(3.5, 3.6, 0.2), sag: 0.45 }
+      ];
+      stringPaths.forEach(sp => {
+        const pts = [];
+        for (let i = 0; i <= 14; i++) {
+          const t = i / 14;
+          const pt = new THREE.Vector3().lerpVectors(sp.p1, sp.p2, t);
+          pt.y -= Math.sin(t * Math.PI) * sp.sag;
+          pts.push(pt);
+        }
+        const curve = new THREE.CatmullRomCurve3(pts);
+        const tube = new THREE.Mesh(
+          new THREE.TubeGeometry(curve, 24, 0.014, 6, false),
+          new THREE.MeshBasicMaterial({ color: 0x3b2a1a })
+        );
+        group.add(tube);
+
+        for (let i = 1; i < 12; i++) {
+          const pt = curve.getPoint(i / 12);
+          const col = bulbColors[i % bulbColors.length];
+          const mat = new THREE.MeshBasicMaterial({ color: col });
+          fairyBulbMats.push({ mat, phase: Math.random() * Math.PI * 2, baseColor: new THREE.Color(col) });
+          const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 8), mat);
+          bulb.position.copy(pt);
+          group.add(bulb);
+
+          const halo = new THREE.Sprite(
+            new THREE.SpriteMaterial({ map: glowTexture, color: col, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending })
+          );
+          halo.position.copy(pt);
+          halo.scale.set(0.45, 0.45, 1);
+          group.add(halo);
+        }
+      });
+    }
+
+    function buildBalloonsAndGifts() {
+      const clusters = [
+        { x: -4.9, z: -2.6, colors: [0xf472b6, 0xfbbf24, 0xfff1f2, 0xc084fc] },
+        { x: 4.9, z: -2.6, colors: [0xfbbf24, 0xfb7185, 0xfde68a, 0xa78bfa] },
+        { x: -5.5, z: 0.4, colors: [0xe879f9, 0xfde68a, 0xf9a8d4] },
+        { x: 5.5, z: 0.4, colors: [0x60a5fa, 0xfbbf24, 0xfbcfe8] }
+      ];
+
+      clusters.forEach((cl, cIdx) => {
+        const weight = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.14, 0.17, 0.24, 12),
+          new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.85, roughness: 0.22 })
+        );
+        weight.position.set(cl.x, 0.12, cl.z);
+        scene.add(weight);
+
+        cl.colors.forEach((col, i) => {
+          const bGroup = new THREE.Group();
+          const ox = (Math.random() - 0.5) * 0.72;
+          const oz = (Math.random() - 0.5) * 0.6;
+          const h = 2.6 + i * 0.46 + (Math.random() * 0.35);
+          bGroup.position.set(cl.x + ox, h, cl.z + oz);
+
+          const mat = new THREE.MeshPhysicalMaterial({
+            color: col,
+            metalness: 0.45,
+            roughness: 0.14,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.08
+          });
+
+          const balloon = new THREE.Mesh(new THREE.SphereGeometry(0.36, 22, 20), mat);
+          balloon.scale.set(0.92, 1.12, 0.92);
+          balloon.castShadow = true;
+          bGroup.add(balloon);
+
+          const knot = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.1, 8), mat);
+          knot.position.y = -0.4;
+          bGroup.add(knot);
+
+          const strLen = Math.hypot(ox, h - 0.4, oz);
+          const strGeo = new THREE.CylinderGeometry(0.008, 0.008, strLen, 6);
+          const str = new THREE.Mesh(strGeo, new THREE.MeshBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0.55 }));
+          str.position.set(-ox * 0.5, -h * 0.5 - 0.18, -oz * 0.5);
+          bGroup.add(str);
+
+          scene.add(bGroup);
+          balloonGroups.push({ group: bGroup, baseY: h, phase: Math.random() * Math.PI * 2 + cIdx });
+        });
+      });
+
+      const gifts = [
+        { x: -1.58, z: 1.28, w: 0.54, h: 0.44, d: 0.54, box: 0x9d174d, rib: 0xfbbf24, ry: 0.3 },
+        { x: -1.96, z: 0.72, w: 0.40, h: 0.34, d: 0.40, box: 0x4c1d95, rib: 0xfbcfe8, ry: -0.4 },
+        { x: 1.60, z: 1.24, w: 0.58, h: 0.48, d: 0.48, box: 0x1e3a8a, rib: 0xfde68a, ry: -0.25 },
+        { x: 1.98, z: 0.70, w: 0.42, h: 0.38, d: 0.42, box: 0x065f46, rib: 0xfbbf24, ry: 0.55 },
+        { x: 0.82, z: 1.82, w: 0.34, h: 0.28, d: 0.34, box: 0xdb2777, rib: 0xffffff, ry: 0.2 }
+      ];
+
+      gifts.forEach(g => {
+        const grp = new THREE.Group();
+        grp.position.set(g.x, 0, g.z);
+        grp.rotation.y = g.ry;
+
+        const boxMat = new THREE.MeshStandardMaterial({ color: g.box, roughness: 0.35, metalness: 0.18 });
+        const ribMat = new THREE.MeshStandardMaterial({ color: g.rib, roughness: 0.2, metalness: 0.72 });
+
+        const box = new THREE.Mesh(new THREE.BoxGeometry(g.w, g.h, g.d), boxMat);
+        box.position.y = g.h / 2;
+        box.castShadow = true;
+        box.receiveShadow = true;
+        grp.add(box);
+
+        const lid = new THREE.Mesh(new THREE.BoxGeometry(g.w + 0.05, 0.09, g.d + 0.05), boxMat);
+        lid.position.y = g.h + 0.02;
+        grp.add(lid);
+
+        const r1 = new THREE.Mesh(new THREE.BoxGeometry(g.w + 0.06, g.h + 0.09, 0.08), ribMat);
+        r1.position.y = g.h / 2 + 0.02;
+        grp.add(r1);
+        const r2 = new THREE.Mesh(new THREE.BoxGeometry(0.08, g.h + 0.09, g.d + 0.06), ribMat);
+        r2.position.y = g.h / 2 + 0.02;
+        grp.add(r2);
+
+        const bowGeo = new THREE.TorusGeometry(0.085, 0.026, 8, 18);
+        const bowL = new THREE.Mesh(bowGeo, ribMat);
+        bowL.position.set(-0.07, g.h + 0.12, 0);
+        bowL.rotation.set(0.3, 0.2, 0.5);
+        grp.add(bowL);
+        const bowR = new THREE.Mesh(bowGeo, ribMat);
+        bowR.position.set(0.07, g.h + 0.12, 0);
+        bowR.rotation.set(0.3, -0.2, -0.5);
+        grp.add(bowR);
+
+        scene.add(grp);
+      });
+    }
+
+    function buildLuxuryCakeAndTable() {
+      const tableGroup = new THREE.Group();
+      tableGroup.position.set(0, 0, 0.68);
+      scene.add(tableGroup);
+
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xfbbf24,
+        metalness: 0.9,
+        roughness: 0.18
+      });
+
+      const clothMat = new THREE.MeshStandardMaterial({
+        color: 0x701a38,
+        roughness: 0.85,
+        metalness: 0.06
+      });
+      const tableCloth = new THREE.Mesh(new THREE.CylinderGeometry(1.08, 1.26, 0.82, 48), clothMat);
+      tableCloth.position.y = 0.42;
+      tableCloth.castShadow = true;
+      tableCloth.receiveShadow = true;
+      tableGroup.add(tableCloth);
+
+      const bottomRim = new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.028, 10, 64), goldMat);
+      bottomRim.rotation.x = Math.PI / 2;
+      bottomRim.position.y = 0.05;
+      tableGroup.add(bottomRim);
+
+      const topCloth = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.10, 1.10, 0.06, 48),
+        new THREE.MeshStandardMaterial({ color: 0xfdf2f8, roughness: 0.65 })
+      );
+      topCloth.position.y = 0.84;
+      topCloth.receiveShadow = true;
+      tableGroup.add(topCloth);
+
+      const topGoldRim = new THREE.Mesh(new THREE.TorusGeometry(1.10, 0.022, 10, 64), goldMat);
+      topGoldRim.rotation.x = Math.PI / 2;
+      topGoldRim.position.y = 0.87;
+      tableGroup.add(topGoldRim);
+
+      const standBase = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.48, 0.06, 32), goldMat);
+      standBase.position.y = 0.90;
+      tableGroup.add(standBase);
+      const standStem = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.13, 0.16, 20), goldMat);
+      standStem.position.y = 0.98;
+      tableGroup.add(standStem);
+      const standPlate = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.80, 0.05, 48), goldMat);
+      standPlate.position.y = 1.06;
+      standPlate.receiveShadow = true;
+      tableGroup.add(standPlate);
+
+      cakeGroup = new THREE.Group();
+      cakeGroup.position.set(0, 1.08, 0);
+      cakeGroup.scale.set(0.76, 0.76, 0.76);
+      cakeGroup.userData.isCake = true;
+      tableGroup.add(cakeGroup);
+
+      const tier1Mat = new THREE.MeshStandardMaterial({
+        map: createFrostingTexture('#fffbeb', '#fde68a'),
+        roughness: 0.42
+      });
+      const tier1 = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 0.91, 0.46, 48), tier1Mat);
+      tier1.position.y = 0.23;
+      tier1.castShadow = true;
+      tier1.receiveShadow = true;
+      cakeGroup.add(tier1);
+
+      for (let i = 0; i < 34; i++) {
+        const a = (i / 34) * Math.PI * 2;
+        const pearl = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 10), goldMat);
+        pearl.position.set(Math.cos(a) * 0.91, 0.04, Math.sin(a) * 0.91);
+        cakeGroup.add(pearl);
+      }
+
+      plaqueMat = new THREE.MeshStandardMaterial({
+        map: createCakePlaqueTexture(config.maam),
+        roughness: 0.35
+      });
+      const plaque = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.22, 0.04), plaqueMat);
+      plaque.position.set(0, 0.23, 0.91);
+      cakeGroup.add(plaque);
+
+      const tier2Mat = new THREE.MeshStandardMaterial({
+        map: createFrostingTexture('#fce7f3', '#f9a8d4'),
+        roughness: 0.38
+      });
+      const tier2 = new THREE.Mesh(new THREE.CylinderGeometry(0.64, 0.66, 0.42, 48), tier2Mat);
+      tier2.position.y = 0.67;
+      tier2.castShadow = true;
+      cakeGroup.add(tier2);
+
+      const dripMat = new THREE.MeshPhysicalMaterial({
+        color: 0x5c1428,
+        roughness: 0.16,
+        metalness: 0.1,
+        clearcoat: 0.9
+      });
+      const dripTop = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 0.06, 48), dripMat);
+      dripTop.position.y = 0.87;
+      cakeGroup.add(dripTop);
+
+      for (let i = 0; i < 20; i++) {
+        const a = (i / 20) * Math.PI * 2;
+        const dripLen = 0.08 + ((i * 37) % 10) * 0.018;
+        const drip = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.025, dripLen, 10), dripMat);
+        drip.position.set(Math.cos(a) * 0.648, 0.86 - dripLen / 2, Math.sin(a) * 0.648);
+        cakeGroup.add(drip);
+        const dropTip = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), dripMat);
+        dropTip.position.set(Math.cos(a) * 0.648, 0.86 - dripLen, Math.sin(a) * 0.648);
+        cakeGroup.add(dropTip);
+      }
+
+      const tier3Mat = new THREE.MeshStandardMaterial({
+        map: createFrostingTexture('#ffffff', '#fef3c7'),
+        roughness: 0.35
+      });
+      const tier3 = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.44, 0.38, 40), tier3Mat);
+      tier3.position.y = 1.07;
+      tier3.castShadow = true;
+      cakeGroup.add(tier3);
+
+      const creamMat = new THREE.MeshStandardMaterial({ color: 0xfff8f0, roughness: 0.48 });
+      const berryMat = new THREE.MeshPhysicalMaterial({ color: 0xe11d48, roughness: 0.28, clearcoat: 0.6 });
+      const leafMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.6 });
+
+      for (let i = 0; i < 14; i++) {
+        const a = (i / 14) * Math.PI * 2;
+        const ros = new THREE.Mesh(new THREE.SphereGeometry(0.068, 12, 12), creamMat);
+        ros.scale.set(1, 0.72, 1);
+        ros.position.set(Math.cos(a) * 0.41, 1.28, Math.sin(a) * 0.41);
+        cakeGroup.add(ros);
+
+        if (i % 2 === 0) {
+          const berry = new THREE.Mesh(new THREE.ConeGeometry(0.052, 0.1, 10), berryMat);
+          berry.rotation.x = Math.PI;
+          berry.position.set(Math.cos(a) * 0.76, 0.51, Math.sin(a) * 0.76);
+          cakeGroup.add(berry);
+          const capLeaf = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.01, 0.02, 6), leafMat);
+          capLeaf.position.set(Math.cos(a) * 0.76, 0.56, Math.sin(a) * 0.76);
+          cakeGroup.add(capLeaf);
+        }
+      }
+
+      const topperStem = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.42, 8), goldMat);
+      topperStem.position.y = 1.46;
+      cakeGroup.add(topperStem);
+
+      const starTopper = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.14, 0),
+        new THREE.MeshStandardMaterial({
+          color: 0xfef08a,
+          metalness: 0.9,
+          roughness: 0.1,
+          emissive: 0xf59e0b,
+          emissiveIntensity: 0.75
+        })
+      );
+      starTopper.position.y = 1.72;
+      starTopper.name = 'cakeTopperStar';
+      cakeGroup.add(starTopper);
+
+      const candleCount = 7;
+      for (let i = 0; i < candleCount; i++) {
+        const a = (i / candleCount) * Math.PI * 2;
+        const cx = Math.cos(a) * 0.25;
+        const cz = Math.sin(a) * 0.25;
+
+        const cColor = i % 2 === 0 ? 0xfbbf24 : 0xf472b6;
+        const candle = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.024, 0.024, 0.28, 12),
+          new THREE.MeshStandardMaterial({ color: cColor, roughness: 0.25, metalness: 0.35 })
+        );
+        candle.position.set(cx, 1.38, cz);
+        cakeGroup.add(candle);
+
+        const wick = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.005, 0.005, 0.05, 6),
+          new THREE.MeshBasicMaterial({ color: 0x221100 })
+        );
+        wick.position.set(cx, 1.54, cz);
+        cakeGroup.add(wick);
+
+        const flameGroup = new THREE.Group();
+        flameGroup.position.set(cx, 1.59, cz);
+
+        const outerFlame = new THREE.Mesh(
+          new THREE.ConeGeometry(0.036, 0.11, 10),
+          new THREE.MeshBasicMaterial({ color: 0xff9f1c, transparent: true, opacity: 0.92 })
+        );
+        outerFlame.position.y = 0.04;
+        flameGroup.add(outerFlame);
+
+        const innerCore = new THREE.Mesh(
+          new THREE.SphereGeometry(0.022, 8, 8),
+          new THREE.MeshBasicMaterial({ color: 0xfffbe6 })
+        );
+        innerCore.position.y = 0.02;
+        flameGroup.add(innerCore);
+
+        const fHalo = new THREE.Sprite(
+          new THREE.SpriteMaterial({ map: glowTexture, color: 0xffb703, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending })
+        );
+        fHalo.scale.set(0.36, 0.36, 1);
+        fHalo.position.y = 0.04;
+        flameGroup.add(fHalo);
+
+        cakeGroup.add(flameGroup);
+        candleFlames.push({ group: flameGroup, phase: Math.random() * Math.PI * 2, basePos: flameGroup.position.clone() });
+      }
+
+      const mainCandleLight = new THREE.PointLight(0xffb347, 1.45, 7.5);
+      mainCandleLight.position.set(0, 2.55, 0.68);
+      scene.add(mainCandleLight);
+      candleLights.push(mainCandleLight);
+
+      cutRevealGroup = new THREE.Group();
+      cutRevealGroup.visible = false;
+      const cutSpot = new THREE.Mesh(
+        new THREE.BoxGeometry(0.28, 0.44, 0.38),
+        new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.8 })
+      );
+      cutSpot.position.set(0.45, 0.23, 0.72);
+      cutSpot.rotation.y = 0.55;
+      cutRevealGroup.add(cutSpot);
+      cakeGroup.add(cutRevealGroup);
+
+      cakeSliceGroup = new THREE.Group();
+      cakeSliceGroup.position.set(0.72, 0.88, 0.62);
+      cakeSliceGroup.scale.set(0.85, 0.85, 0.85);
+      cakeSliceGroup.visible = false;
+      const plate = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.28, 0.22, 0.03, 24),
+        new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.15, clearcoat: 0.8 })
+      );
+      cakeSliceGroup.add(plate);
+
+      const wedgeGroup = new THREE.Group();
+      wedgeGroup.position.set(0, 0.02, 0);
+      [0xd9a05b, 0xf472b6, 0xd9a05b, 0xfff8f0].forEach((col, i) => {
+        const lyr = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.18, 0.18, 0.055, 3),
+          new THREE.MeshStandardMaterial({ color: col, roughness: 0.65 })
+        );
+        lyr.position.y = 0.03 + i * 0.055;
+        lyr.rotation.y = 0.6;
+        wedgeGroup.add(lyr);
+      });
+      const sliceBerry = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 10), berryMat);
+      sliceBerry.position.set(0, 0.26, 0);
+      wedgeGroup.add(sliceBerry);
+      cakeSliceGroup.add(wedgeGroup);
+      tableGroup.add(cakeSliceGroup);
+
+      cakeKnife = new THREE.Group();
+      cakeKnife.visible = false;
+      const blade = new THREE.Mesh(
+        new THREE.BoxGeometry(0.02, 0.09, 0.72),
+        new THREE.MeshStandardMaterial({ color: 0xfef08a, metalness: 0.95, roughness: 0.12 })
+      );
+      blade.position.z = -0.35;
+      cakeKnife.add(blade);
+      const handle = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.032, 0.038, 0.34, 12),
+        new THREE.MeshStandardMaterial({ color: 0x701a38, roughness: 0.35 })
+      );
+      handle.rotation.x = Math.PI / 2;
+      handle.position.z = 0.18;
+      cakeKnife.add(handle);
+      cakeKnife.position.set(0.28, 2.85, 1.52);
+      cakeKnife.rotation.set(0.35, 0.35, 0);
+      scene.add(cakeKnife);
+    }
+
+    /*************************************************************************
+     * 6. STYLIZED 3D CHARACTER BUILDER (AYUSH + ABDUR + GITANJALI + RAUNAK + 5 FRIENDS)
+     *************************************************************************/
+    function createStylizedCharacter(opts) {
+      const root = new THREE.Group();
+      const s = opts.scale || 1.0;
+      root.scale.set(s, s, s);
+      root.position.set(opts.x, opts.y || 0, opts.z);
+      const lookY = Math.atan2(0 - opts.x, 2.2 - opts.z);
+      root.rotation.y = lookY;
+      root.userData.charId = opts.id;
+
+      const skinMat = new THREE.MeshStandardMaterial({ color: opts.skin || 0xf1c29b, roughness: 0.56, metalness: 0.02 });
+      const hairMat = new THREE.MeshStandardMaterial({ color: opts.hairColor || 0x1f1612, roughness: 0.45, metalness: 0.12 });
+      const outfitMat = opts.outfitPattern
+        ? new THREE.MeshStandardMaterial({
+            map: createFabricPatternTexture(opts.outfitColorHex, '#fbbf24'),
+            roughness: 0.55,
+            metalness: 0.14
+          })
+        : new THREE.MeshStandardMaterial({ color: opts.outfitColor, roughness: 0.5, metalness: 0.08 });
+      const accentMat = new THREE.MeshStandardMaterial({ color: opts.accentColor || 0xfbbf24, roughness: 0.25, metalness: 0.72 });
+      const shoeMat = new THREE.MeshStandardMaterial({ color: 0x1f1421, roughness: 0.45 });
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.9, roughness: 0.18 });
+
+      const shadowDisc = new THREE.Mesh(
+        new THREE.CircleGeometry(0.46, 24),
+        new THREE.MeshBasicMaterial({ color: 0x090410, transparent: true, opacity: 0.35 })
+      );
+      shadowDisc.rotation.x = -Math.PI / 2;
+      shadowDisc.position.y = 0.015;
+      root.add(shadowDisc);
+
+      const legGeo = new THREE.CylinderGeometry(0.085, 0.072, 0.62, 14);
+      const pantsMat = new THREE.MeshStandardMaterial({ color: opts.pantsColor || 0x1e293b, roughness: 0.7 });
+
+      if (opts.style === 'saree' || opts.style === 'dress') {
+        const skirtBottom = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.40, 0.92, 24), outfitMat);
+        skirtBottom.position.y = 0.50;
+        skirtBottom.castShadow = true;
+        skirtBottom.receiveShadow = true;
+        root.add(skirtBottom);
+
+        const hem = new THREE.Mesh(new THREE.TorusGeometry(0.39, 0.025, 8, 32), goldMat);
+        hem.rotation.x = Math.PI / 2;
+        hem.position.y = 0.06;
+        root.add(hem);
+
+        if (opts.style === 'saree') {
+          const pallu = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.12, 0.72, 10), accentMat);
+          pallu.position.set(0.02, 1.15, 0.12);
+          pallu.rotation.set(0.18, 0.1, -0.58);
+          root.add(pallu);
+        }
+      } else {
+        [-0.12, 0.12].forEach(lx => {
+          const leg = new THREE.Mesh(legGeo, pantsMat);
+          leg.position.set(lx, 0.34, 0);
+          leg.castShadow = true;
+          root.add(leg);
+
+          const shoe = new THREE.Mesh(new THREE.SphereGeometry(0.095, 14, 12), shoeMat);
+          shoe.scale.set(0.9, 0.58, 1.4);
+          shoe.position.set(lx, 0.055, 0.05);
+          root.add(shoe);
+        });
+      }
+
+      const torso = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.21, opts.style === 'saree' || opts.style === 'dress' ? 0.23 : 0.20, 0.62, 20),
+        outfitMat
+      );
+      torso.position.y = 1.06;
+      torso.castShadow = true;
+      root.add(torso);
+
+      const shoulders = new THREE.Mesh(new THREE.SphereGeometry(0.225, 18, 12), outfitMat);
+      shoulders.scale.set(1.18, 0.45, 0.86);
+      shoulders.position.y = 1.35;
+      root.add(shoulders);
+
+      if (opts.style === 'blazer') {
+        const shirtFront = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.36, 0.08), new THREE.MeshStandardMaterial({ color: 0xffffff }));
+        shirtFront.position.set(0, 1.22, 0.16);
+        root.add(shirtFront);
+        const pocketSq = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.04, 0.02), accentMat);
+        pocketSq.position.set(0.11, 1.22, 0.19);
+        root.add(pocketSq);
+      } else if (opts.style === 'kurta') {
+        const placket = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.30, 0.04), accentMat);
+        placket.position.set(0, 1.23, 0.19);
+        root.add(placket);
+        if (opts.isMaam) {
+          const brooch = new THREE.Mesh(new THREE.OctahedronGeometry(0.04, 0), goldMat);
+          brooch.position.set(0.11, 1.24, 0.19);
+          root.add(brooch);
+        }
+      }
+
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.076, 0.16, 12), skinMat);
+      neck.position.y = 1.44;
+      root.add(neck);
+
+      const headGroup = new THREE.Group();
+      headGroup.position.set(0, 1.72, 0);
+      root.add(headGroup);
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.285, 28, 24), skinMat);
+      head.scale.set(1.0, 1.04, 0.96);
+      head.castShadow = true;
+      headGroup.add(head);
+
+      [-0.275, 0.275].forEach(ex => {
+        const ear = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), skinMat);
+        ear.position.set(ex, -0.02, 0);
+        headGroup.add(ear);
+        if (opts.earrings) {
+          const jhumka = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), goldMat);
+          jhumka.position.set(ex, -0.09, 0.01);
+          headGroup.add(jhumka);
+        }
+      });
+
+      const blushMat = new THREE.MeshBasicMaterial({ color: 0xf472b6, transparent: true, opacity: 0.42 });
+      [-0.14, 0.14].forEach(bx => {
+        const blush = new THREE.Mesh(new THREE.CircleGeometry(0.045, 14), blushMat);
+        blush.position.set(bx, -0.05, 0.258);
+        headGroup.add(blush);
+      });
+
+      const eyeMat = new THREE.MeshStandardMaterial({ color: 0x160d1c, roughness: 0.1, metalness: 0.3 });
+      const catchMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      const eyeGroups = [];
+      [-0.095, 0.095].forEach(ex => {
+        const eg = new THREE.Group();
+        eg.position.set(ex, 0.025, 0.255);
+        const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 12), eyeMat);
+        pupil.scale.set(1, 1.15, 0.6);
+        eg.add(pupil);
+        const glint = new THREE.Mesh(new THREE.SphereGeometry(0.012, 8, 8), catchMat);
+        glint.position.set(0.012, 0.015, 0.02);
+        eg.add(glint);
+        headGroup.add(eg);
+        eyeGroups.push(eg);
+      });
+
+      if (opts.glasses) {
+        const frameMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.8, roughness: 0.2 });
+        [-0.095, 0.095].forEach(gx => {
+          const rim = new THREE.Mesh(new THREE.TorusGeometry(0.064, 0.01, 8, 20), frameMat);
+          rim.position.set(gx, 0.025, 0.268);
+          headGroup.add(rim);
+        });
+        const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.012, 0.012), frameMat);
+        bridge.position.set(0, 0.03, 0.27);
+        headGroup.add(bridge);
+      }
+
+      const smile = new THREE.Mesh(
+        new THREE.TorusGeometry(0.062, 0.011, 8, 16, Math.PI),
+        new THREE.MeshBasicMaterial({ color: 0x9f1239 })
+      );
+      smile.position.set(0, -0.075, 0.258);
+      smile.rotation.x = Math.PI;
+      headGroup.add(smile);
+
+      const hairCap = new THREE.Mesh(
+        new THREE.SphereGeometry(0.30, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.62),
+        hairMat
+      );
+      hairCap.position.set(0, 0.025, -0.02);
+      hairCap.rotation.x = -0.18;
+      headGroup.add(hairCap);
+
+      if (opts.hairStyle === 'long') {
+        const backHair = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.48, 16), hairMat);
+        backHair.position.set(0, -0.14, -0.14);
+        headGroup.add(backHair);
+      } else if (opts.hairStyle === 'ponytail') {
+        const pony = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.34, 12), hairMat);
+        pony.position.set(0, -0.05, -0.29);
+        pony.rotation.x = -2.45;
+        headGroup.add(pony);
+      } else {
+        const quiff = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 12), hairMat);
+        quiff.scale.set(1.5, 0.65, 1.0);
+        quiff.position.set(0, 0.26, 0.14);
+        quiff.rotation.x = -0.35;
+        headGroup.add(quiff);
+      }
+
+      if (opts.isMaam) {
+        const crown = new THREE.Group();
+        crown.position.set(0, 0.31, 0.02);
+        crown.add(new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.14, 0.08, 20), goldMat));
+        for (let c = 0; c < 5; c++) {
+          const a = (c / 5) * Math.PI * 2;
+          const spike = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.13, 6), goldMat);
+          spike.position.set(Math.cos(a) * 0.14, 0.09, Math.sin(a) * 0.14);
+          crown.add(spike);
+          const gem = new THREE.Mesh(
+            new THREE.SphereGeometry(0.02, 8, 8),
+            new THREE.MeshBasicMaterial({ color: c % 2 === 0 ? 0xf43f5e : 0xfef08a })
+          );
+          gem.position.set(Math.cos(a) * 0.145, 0.16, Math.sin(a) * 0.145);
+          crown.add(gem);
+        }
+        headGroup.add(crown);
+      } else if (opts.partyHat) {
+        const hatMat = new THREE.MeshStandardMaterial({ color: opts.hatColor || 0xec4899, roughness: 0.35 });
+        const hat = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.30, 16), hatMat);
+        hat.position.set(0.09, 0.38, 0.02);
+        hat.rotation.z = -0.22;
+        headGroup.add(hat);
+        const pom = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 10), goldMat);
+        pom.position.set(0.125, 0.52, 0.02);
+        headGroup.add(pom);
+      }
+
+      function makeArm(side) {
+        const pivot = new THREE.Group();
+        pivot.position.set(side * 0.28, 1.32, 0);
+        const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.058, 0.44, 12), outfitMat);
+        upper.position.y = -0.2;
+        upper.castShadow = true;
+        pivot.add(upper);
+
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 12), skinMat);
+        hand.position.y = -0.44;
+        pivot.add(hand);
+        root.add(pivot);
+        return pivot;
+      }
+      const leftArm = makeArm(-1);
+      const rightArm = makeArm(1);
+
+      if (opts.prop === 'gift') {
+        const mg = new THREE.Group();
+        mg.position.set(0, -0.44, 0.15);
+        mg.add(new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.22, 0.24), new THREE.MeshStandardMaterial({ color: 0xdb2777, roughness: 0.35 })));
+        mg.add(new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.23, 0.05), goldMat));
+        rightArm.add(mg);
+      } else if (opts.prop === 'sparkler') {
+        const stk = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.34, 6), goldMat);
+        stk.position.set(0, -0.44, 0.16);
+        stk.rotation.x = Math.PI / 2.2;
+        rightArm.add(stk);
+        const spGlow = new THREE.Sprite(
+          new THREE.SpriteMaterial({ map: glowTexture, color: 0xfef08a, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending })
+        );
+        spGlow.position.set(0, -0.41, 0.33);
+        spGlow.scale.set(0.45, 0.45, 1);
+        rightArm.add(spGlow);
+      } else if (opts.prop === 'phone') {
+        const ph = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.15, 0.018), new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0x38bdf8, emissiveIntensity: 0.45 }));
+        ph.position.set(0, -0.45, 0.15);
+        ph.rotation.x = -0.3;
+        rightArm.add(ph);
+      } else if (opts.prop === 'popper') {
+        const pop = new THREE.Group();
+        pop.position.set(0, -0.44, 0.16);
+        pop.rotation.x = Math.PI / 2.6;
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(0.065, 0.24, 12), new THREE.MeshStandardMaterial({ color: 0xec4899, roughness: 0.3, metalness: 0.35 }));
+        cone.rotation.x = Math.PI;
+        pop.add(cone);
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.062, 0.012, 8, 14), goldMat);
+        rim.rotation.x = Math.PI / 2;
+        rim.position.y = 0.12;
+        pop.add(rim);
+        [0xfbbf24, 0x38bdf8, 0xf472b6].forEach((c, idx) => {
+          const dot = new THREE.Mesh(new THREE.OctahedronGeometry(0.022, 0), new THREE.MeshBasicMaterial({ color: c }));
+          dot.position.set(Math.cos(idx * 2.1) * 0.06, 0.18 + idx * 0.03, Math.sin(idx * 2.1) * 0.06);
+          pop.add(dot);
+        });
+        rightArm.add(pop);
+      } else if (opts.prop === 'balloon') {
+        const bHolder = new THREE.Group();
+        bHolder.position.set(0, -0.42, 0.12);
+        const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.72, 6), goldMat);
+        stick.position.y = 0.34;
+        bHolder.add(stick);
+        const orb = new THREE.Mesh(
+          new THREE.SphereGeometry(0.18, 16, 14),
+          new THREE.MeshPhysicalMaterial({ color: opts.accentColor || 0xf472b6, metalness: 0.45, roughness: 0.15, clearcoat: 1.0 })
+        );
+        orb.scale.set(0.92, 1.12, 0.92);
+        orb.position.y = 0.82;
+        bHolder.add(orb);
+        rightArm.add(bHolder);
+      }
+
+      scene.add(root);
+
+      const labelEl = document.createElement('div');
+      labelEl.className = 'char-tag' + (opts.isMaam ? ' maam-tag' : '');
+      document.getElementById('labels-layer').appendChild(labelEl);
+
+      const charObj = {
+        id: opts.id,
+        nameKey: opts.nameKey,
+        badgePrefix: opts.badgePrefix || '',
+        isMaam: !!opts.isMaam,
+        quotes: opts.quotes || ["Happy Birthday Ayush! 🎉"],
+        quoteIdx: 0,
+        group: root,
+        headGroup,
+        leftArm,
+        rightArm,
+        eyeGroups,
+        labelEl,
+        basePos: new THREE.Vector3(opts.x, opts.y || 0, opts.z),
+        baseRotY: lookY,
+        phase: Math.random() * Math.PI * 2,
+        jumpVel: 0,
+        jumpOffset: 0,
+        cheerBoost: 0,
+        blinkTimer: 1.5 + Math.random() * 3.5,
+        prop: opts.prop || ''
+      };
+
+      updateCharacterLabelText(charObj);
+      characters.push(charObj);
+      return charObj;
+    }
+
+    function updateCharacterLabelText(c) {
+      const displayName = config[c.nameKey] || DEFAULT_CONFIG[c.nameKey];
+      c.labelEl.textContent = (c.badgePrefix ? c.badgePrefix + ' ' : '') + displayName;
+    }
+
+    function buildCelebrationCharacters() {
+      const roster = [
+        {
+          id: 'maam',
+          nameKey: 'maam',
+          badgePrefix: '👑',
+          isMaam: true,
+          x: 0, y: 0.34, z: -2.28, scale: 1.15,
+          skin: 0xe8b68e,
+          hairColor: 0x161110,
+          hairStyle: 'short',
+          style: 'kurta',
+          outfitPattern: true,
+          outfitColorHex: '#312e81',
+          pantsColor: 0xfef3c7,
+          accentColor: 0xfbbf24,
+          prop: 'sparkler',
+          quotes: [
+            "Arre yaar!! Thank you so much sabko! Best birthday surprise ever! 🔥🎂",
+            "Abdur, Gitanjali, Raunak & poori gang saath ho toh party solid hoti hai! 🎉",
+            "Dil khush kar diya doston!! Chalo ab cake kaat te hain! 👑✨"
+          ]
+        },
+        {
+          id: 'you',
+          nameKey: 'you',
+          badgePrefix: '✨',
+          x: 1.35, y: 0, z: -1.95, scale: 1.0,
+          skin: 0xe6b189,
+          hairColor: 0x181210,
+          hairStyle: 'short',
+          style: 'blazer',
+          outfitColor: 0x1e3a8a,
+          pantsColor: 0x0f172a,
+          accentColor: 0xfbbf24,
+          partyHat: true,
+          hatColor: 0x0ea5e9,
+          prop: 'gift',
+          quotes: [
+            "Happy Birthday Ayush bhai! Ye poori 3D party tere liye special banayi hai! 🎁",
+            "Hamesha aise hi chamakta reh mere dost! Aaj treat teri taraf se! 👑",
+            "Cheers to endless memories & crazy masti together, Ayush! ✨"
+          ]
+        },
+        {
+          id: 'f1',
+          nameKey: 'f1',
+          badgePrefix: '🌸',
+          x: -1.35, y: 0, z: -1.95, scale: 0.97,
+          skin: 0xf2c8a4,
+          hairColor: 0x241612,
+          hairStyle: 'long',
+          style: 'dress',
+          outfitPattern: true,
+          outfitColorHex: '#6b21a8',
+          accentColor: 0xf9a8d4,
+          earrings: true,
+          partyHat: true,
+          hatColor: 0xec4899,
+          prop: 'sparkler',
+          quotes: [
+            "Happy Birthday Ayush!! Wishing you the happiest year ahead! 🌸✨",
+            "Sparklers ready! Aaj full celebration aur dher saari photos! 🎇",
+            "Party time!! Ayush jaldi cake cut karo yaar! 🎂💖"
+          ]
+        },
+        {
+          id: 'f2',
+          nameKey: 'f2',
+          badgePrefix: '🎉',
+          x: 2.55, y: 0, z: -1.25, scale: 1.0,
+          skin: 0xdca57c,
+          hairColor: 0x16100e,
+          hairStyle: 'short',
+          style: 'kurta',
+          outfitColor: 0x065f46,
+          pantsColor: 0xfef3c7,
+          accentColor: 0xfbbf24,
+          partyHat: true,
+          hatColor: 0xf59e0b,
+          prop: 'phone',
+          quotes: [
+            "Smile everyone! Best group selfie with Birthday King Ayush!! 📸🔥",
+            "Happy Birthday Ayush bro! Wishing you pure success & non-stop fun! 🎆",
+            "Aaj ki party yaadgaar hone wali hai — stay legendary always! 🙌"
+          ]
+        },
+        {
+          id: 'f3',
+          nameKey: 'f3',
+          badgePrefix: '🎇',
+          x: -2.55, y: 0, z: -1.25, scale: 0.99,
+          skin: 0xe3ae86,
+          hairColor: 0x1b1310,
+          hairStyle: 'short',
+          style: 'kurta',
+          outfitColor: 0x0f766e,
+          pantsColor: 0xfef3c7,
+          accentColor: 0xfde68a,
+          glasses: true,
+          partyHat: true,
+          hatColor: 0x38bdf8,
+          prop: 'sparkler',
+          quotes: [
+            "Happy Birthday Ayush! Hamesha aise hi cool aur awesome reh! 🎇",
+            "Wishing you endless smiles & super success this year, bro! ✨",
+            "Cheers to the coolest birthday boy ever!! 🥳"
+          ]
+        },
+        {
+          id: 'f4',
+          nameKey: 'f4',
+          badgePrefix: '🎊',
+          x: -3.55, y: 0, z: -0.25, scale: 0.96,
+          skin: 0xf4ccb0,
+          hairColor: 0x261712,
+          hairStyle: 'ponytail',
+          style: 'dress',
+          outfitPattern: true,
+          outfitColorHex: '#be185d',
+          accentColor: 0xfde68a,
+          earrings: true,
+          partyHat: true,
+          hatColor: 0xfbbf24,
+          prop: 'popper',
+          quotes: [
+            "Pop the confetti!! Happy Birthday Ayush!! 🎊",
+            "May your birthday shine with joy, luck & great vibes! 💖",
+            "So happy to celebrate your special day with the whole squad! 🌟"
+          ]
+        },
+        {
+          id: 'f5',
+          nameKey: 'f5',
+          badgePrefix: '🎈',
+          x: 3.55, y: 0, z: -0.25, scale: 1.0,
+          skin: 0xd9a179,
+          hairColor: 0x141010,
+          hairStyle: 'short',
+          style: 'blazer',
+          outfitColor: 0x4c1d95,
+          pantsColor: 0x111827,
+          accentColor: 0xf472b6,
+          partyHat: true,
+          hatColor: 0xa855f7,
+          prop: 'balloon',
+          quotes: [
+            "Happy Birthday Ayush! Party abhi shuru hui hai bhai! 🎈🔥",
+            "Wishing you joy, health & magical moments all year long! ✨",
+            "Hooray!! Best birthday bash with the gang! 🎆"
+          ]
+        },
+        {
+          id: 'f6',
+          nameKey: 'f6',
+          badgePrefix: '🎁',
+          x: -4.05, y: 0, z: 1.05, scale: 0.96,
+          skin: 0xefbe96,
+          hairColor: 0x1e1310,
+          hairStyle: 'long',
+          style: 'saree',
+          outfitPattern: true,
+          outfitColorHex: '#047857',
+          accentColor: 0xfbbf24,
+          earrings: true,
+          partyHat: true,
+          hatColor: 0x10b981,
+          prop: 'gift',
+          quotes: [
+            "Happy Birthday Ayush! Ye chhota sa birthday gift tumhare liye! 🎁",
+            "Keep smiling & spreading awesome vibes always! 💚",
+            "Wishing you a super bright & happy year ahead! ✨"
+          ]
+        },
+        {
+          id: 'f7',
+          nameKey: 'f7',
+          badgePrefix: '🥳',
+          x: 4.05, y: 0, z: 1.05, scale: 1.0,
+          skin: 0xe2ad84,
+          hairColor: 0x16110f,
+          hairStyle: 'short',
+          style: 'kurta',
+          outfitColor: 0xb45309,
+          pantsColor: 0xfef3c7,
+          accentColor: 0xfde68a,
+          partyHat: true,
+          hatColor: 0xf43f5e,
+          prop: 'popper',
+          quotes: [
+            "Happy Birthday Ayush!! Full celebration mode ON! 🥳",
+            "Best wishes to our superstar friend! 🎉",
+            "Cake cutting aur party dono dhamakedaar honge! 🎆"
+          ]
+        }
+      ];
+
+      roster.forEach(createStylizedCharacter);
+    }
+
+    /*************************************************************************
+     * 7. AMBIENT ROSE PETALS, CONFETTI, SMOKE & 3D FIREWORKS VFX
+     *************************************************************************/
+    function buildAmbientPetalsAndFireflies() {
+      const petalColors = [0xf472b6, 0xfb7185, 0xfde68a, 0xfbcfe8, 0xe879f9];
+      const petalGeo = new THREE.PlaneGeometry(0.11, 0.08);
+      for (let i = 0; i < 55; i++) {
+        const mat = new THREE.MeshBasicMaterial({
+          color: petalColors[i % petalColors.length],
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.78
+        });
+        const mesh = new THREE.Mesh(petalGeo, mat);
+        mesh.position.set((Math.random() - 0.5) * 14, Math.random() * 8.4, (Math.random() - 0.5) * 12);
+        mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+        scene.add(mesh);
+        ambientPetals.push({
+          mesh,
+          speedY: 0.28 + Math.random() * 0.35,
+          drift: Math.random() * Math.PI * 2,
+          rotSpeed: 0.8 + Math.random() * 1.4
+        });
+      }
+    }
+
+    function spawnConfettiBurst(origin, count = 60) {
+      if (!scene || typeof THREE === 'undefined') return;
+      const colors = [0xfbbf24, 0xec4899, 0x38bdf8, 0xa855f7, 0x34d399, 0xfef08a, 0xfb7185];
+      for (let i = 0; i < count; i++) {
+        const geo = new THREE.PlaneGeometry(0.08 + Math.random() * 0.06, 0.05 + Math.random() * 0.05);
+        const mat = new THREE.MeshBasicMaterial({ color: colors[i % colors.length], side: THREE.DoubleSide });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.copy(origin);
+        scene.add(mesh);
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.8 + Math.random() * 4.2;
+        confettiParticles.push({
+          mesh,
+          vel: new THREE.Vector3(Math.cos(angle) * speed, 2.6 + Math.random() * 4.4, Math.sin(angle) * speed),
+          rot: new THREE.Vector3((Math.random() - 0.5) * 10, (Math.random() - 0.5) * 10, (Math.random() - 0.5) * 10),
+          life: 2.2 + Math.random() * 1.6
+        });
+      }
+    }
+
+    function spawnSmokePuff(worldPos) {
+      if (!scene || typeof THREE === 'undefined') return;
+      const mat = new THREE.SpriteMaterial({
+        map: whiteGlowTexture,
+        color: 0xe2e8f0,
+        transparent: true,
+        opacity: 0.65,
+        depthWrite: false
+      });
+      const sprite = new THREE.Sprite(mat);
+      sprite.position.copy(worldPos);
+      sprite.scale.set(0.22, 0.22, 1);
+      scene.add(sprite);
+
+      const maxLife = 1.4 + Math.random() * 0.6;
+      smokeParticles.push({
+        sprite,
+        vel: new THREE.Vector3((Math.random() - 0.5) * 0.25, 0.65 + Math.random() * 0.45, (Math.random() - 0.5) * 0.25),
+        life: maxLife,
+        maxLife
+      });
+    }
+
+    function launchFirework() {
+      if (!scene || typeof THREE === 'undefined') return;
+      const palette = [0xfbbf24, 0xf472b6, 0x38bdf8, 0xc084fc, 0x34d399, 0xfb7185, 0xfef08a];
+      const color = palette[Math.floor(Math.random() * palette.length)];
+
+      const rx = (Math.random() - 0.5) * 15;
+      const rz = -5.5 - Math.random() * 8.5;
+      const rocket = new THREE.Mesh(
+        new THREE.SphereGeometry(0.11, 8, 8),
+        new THREE.MeshBasicMaterial({ color })
+      );
+      rocket.position.set(rx, 0.4, rz);
+      scene.add(rocket);
+
+      fireworks.push({
+        phase: 'rise',
+        rocket,
+        targetY: 6.2 + Math.random() * 4.5,
+        velY: 8.5 + Math.random() * 3.5,
+        color
+      });
+    }
+
+    function explodeFirework(fw) {
+      const origin = fw.rocket.position.clone();
+      scene.remove(fw.rocket);
+      fw.rocket.geometry.dispose();
+      fw.rocket.material.dispose();
+
+      const sparkCount = 68;
+      const positions = new Float32Array(sparkCount * 3);
+      const velocities = [];
+      for (let i = 0; i < sparkCount; i++) {
+        positions[i * 3] = origin.x;
+        positions[i * 3 + 1] = origin.y;
+        positions[i * 3 + 2] = origin.z;
+
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        const speed = 2.2 + Math.random() * 4.2;
+        velocities.push(new THREE.Vector3(
+          Math.sin(phi) * Math.cos(theta) * speed,
+          Math.cos(phi) * speed,
+          Math.sin(phi) * Math.sin(theta) * speed
+        ));
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const mat = new THREE.PointsMaterial({
+        size: 0.38,
+        color: fw.color,
+        map: whiteGlowTexture,
+        transparent: true,
+        opacity: 1,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+      const sparks = new THREE.Points(geo, mat);
+      scene.add(sparks);
+
+      const flash = new THREE.PointLight(fw.color, 2.2, 18);
+      flash.position.copy(origin);
+      scene.add(flash);
+
+      fw.phase = 'burst';
+      fw.sparks = sparks;
+      fw.velocities = velocities;
+      fw.flash = flash;
+      fw.life = 1.65;
+
+      BirthdayAudio.playFireworkPop();
+    }
+
+    function triggerFireworkShow(count = 5) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => launchFirework(), i * 320);
+      }
+    }
+
+    /*************************************************************************
+     * 8. SPEECH BUBBLES, CHEERS, CANDLES & CAKE FEEDING CEREMONY
+     *************************************************************************/
+    function showSpeechBubble(charObj, customText = null) {
+      if (!charObj) return;
+      if (charObj.bubbleEl && charObj.bubbleEl.parentNode) {
+        charObj.bubbleEl.parentNode.removeChild(charObj.bubbleEl);
+      }
+
+      const text = customText || charObj.quotes[charObj.quoteIdx % charObj.quotes.length];
+      if (!customText) charObj.quoteIdx++;
+
+      const el = document.createElement('div');
+      el.className = 'speech-bubble';
+      el.textContent = text;
+      document.getElementById('labels-layer').appendChild(el);
+      charObj.bubbleEl = el;
+
+      if (charObj.jumpOffset <= 0.01) charObj.jumpVel = 3.5;
+      charObj.cheerBoost = Math.max(charObj.cheerBoost, 1.5);
+      BirthdayAudio.playSparkle();
+
+      setTimeout(() => {
+        if (el.parentNode) el.parentNode.removeChild(el);
+        if (charObj.bubbleEl === el) charObj.bubbleEl = null;
+      }, 4250);
+    }
+
+    function triggerAllCheer(duration = 3.0) {
+      appState.celebrationTimer = Math.max(appState.celebrationTimer, duration);
+      characters.forEach((c, idx) => {
+        setTimeout(() => {
+          if (c.jumpOffset <= 0.01) c.jumpVel = 3.4 + Math.random() * 1.1;
+          c.cheerBoost = Math.max(c.cheerBoost, duration);
+        }, idx * 70);
+      });
+    }
+
+    function handleCandlesToggle() {
+      if (!scene || typeof THREE === 'undefined') return;
+      if (appState.candlesLit) {
+        appState.candlesLit = false;
+        const wp = new THREE.Vector3();
+        candleFlames.forEach(cf => {
+          cf.group.visible = false;
+          cf.group.getWorldPosition(wp);
+          spawnSmokePuff(wp);
+          spawnSmokePuff(wp.clone().add(new THREE.Vector3(0, 0.08, 0)));
+        });
+
+        document.getElementById('candles-icon').textContent = '🕯️';
+        document.getElementById('candles-label').textContent = 'Relight Candles';
+
+        BirthdayAudio.playWhoosh();
+        setTimeout(() => {
+          BirthdayAudio.playCheers();
+          triggerFireworkShow(6);
+          spawnConfettiBurst(new THREE.Vector3(0, 2.5, 0.68), 95);
+          triggerAllCheer(3.8);
+          const maamChar = characters.find(c => c.id === 'maam');
+          if (maamChar) showSpeechBubble(maamChar, `Wish made!! Thank you everyone! 💖🎂`);
+        }, 380);
+
+        showToast(`Candles blown out! Happy Birthday ${config.maam}!`, '🎉', 4000);
+      } else {
+        appState.candlesLit = true;
+        candleFlames.forEach(cf => { cf.group.visible = true; });
+        document.getElementById('candles-icon').textContent = '💨';
+        document.getElementById('candles-label').textContent = 'Blow Candles';
+        BirthdayAudio.playSparkle();
+        showToast('Birthday candles relit and glowing!', '🕯️');
+      }
+    }
+
+    const feedingState = {
+      active: false,
+      phase: 'idle',
+      queue: [],
+      currentIdx: 0,
+      timer: 0,
+      startPos: makeSafeVec3(),
+      targetPos: makeSafeVec3(),
+      maamPlate: null,
+      bubbleShown: false
+    };
+
+    const FEED_REACTIONS = [
+      "Yummm! Thank you bhai Ayush!! 🍰🔥",
+      "Best birthday cake ever! Happy Birthday yaar! 😋✨",
+      "Aww thank you Ayush! Cake super tasty hai!! 🥰🎂",
+      "Delicious!! Aaj full party banti hai! 🥳🍰",
+      "Thank you Ayush! Stay happy & blessed always! 🌸💖",
+      "Maza aa gaya bro! Best celebration ever!! 🎉🍰",
+      "So yummy! Happy Birthday Birthday King! ✨👑",
+      "Yay!! Sabse mast birthday treat!! 🍓🎉"
+    ];
+
+    function ensureMaamCakePlate(maamChar) {
+      if (feedingState.maamPlate) return feedingState.maamPlate;
+      const plateGrp = new THREE.Group();
+      plateGrp.position.set(0, -0.44, 0.16);
+
+      plateGrp.add(new THREE.Mesh(
+        new THREE.CylinderGeometry(0.16, 0.12, 0.025, 18),
+        new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.15, clearcoat: 0.8 })
+      ));
+
+      const goldEdge = new THREE.Mesh(
+        new THREE.TorusGeometry(0.155, 0.008, 8, 20),
+        new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.85, roughness: 0.2 })
+      );
+      goldEdge.rotation.x = Math.PI / 2;
+      goldEdge.position.y = 0.01;
+      plateGrp.add(goldEdge);
+
+      [0xd9a05b, 0xf472b6, 0xfff8f0].forEach((col, i) => {
+        const lyr = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.10, 0.10, 0.04, 3),
+          new THREE.MeshStandardMaterial({ color: col, roughness: 0.6 })
+        );
+        lyr.position.y = 0.03 + i * 0.04;
+        plateGrp.add(lyr);
+      });
+
+      const cherry = new THREE.Mesh(
+        new THREE.SphereGeometry(0.026, 8, 8),
+        new THREE.MeshStandardMaterial({ color: 0xe11d48, roughness: 0.25 })
+      );
+      cherry.position.y = 0.15;
+      plateGrp.add(cherry);
+
+      plateGrp.visible = false;
+      maamChar.rightArm.add(plateGrp);
+      feedingState.maamPlate = plateGrp;
+      return plateGrp;
+    }
+
+    function getStandSpotForFriend(friendChar) {
+      const anchor = new THREE.Vector3(0, 0, -1.25);
+      const dir = new THREE.Vector3(anchor.x - friendChar.basePos.x, 0, anchor.z - friendChar.basePos.z);
+      if (dir.lengthSq() < 0.01) dir.set(0, 0, 1);
+      dir.normalize();
+      const spot = new THREE.Vector3(
+        friendChar.basePos.x + dir.x * 0.92,
+        0,
+        friendChar.basePos.z + dir.z * 0.92
+      );
+      const dx = spot.x;
+      const dz = spot.z - 0.68;
+      const dist = Math.hypot(dx, dz);
+      if (dist < 1.75) {
+        const push = 1.75 / Math.max(dist, 0.01);
+        spot.x = dx * push;
+        spot.z = 0.68 + dz * push;
+      }
+      return spot;
+    }
+
+    function startCakeFeedingCeremony() {
+      if (!scene || characters.length === 0) return;
+      if (feedingState.active) {
+        showToast(`${config.maam} is already feeding cake to everyone!`, '🍰');
+        return;
+      }
+
+      const maamChar = characters.find(c => c.id === 'maam');
+      if (!maamChar) return;
+
+      if (!appState.cakeCut) {
+        appState.cakeCut = true;
+        cutRevealGroup.visible = true;
+        cakeSliceGroup.visible = true;
+        document.getElementById('cut-label').textContent = 'Reset Cake';
+      }
+
+      const orderIds = ['you', 'f2', 'f5', 'f7', 'f1', 'f3', 'f4', 'f6'];
+      const queue = orderIds.map(id => characters.find(c => c.id === id)).filter(Boolean);
+      if (queue.length === 0) return;
+
+      const plate = ensureMaamCakePlate(maamChar);
+      plate.visible = true;
+
+      feedingState.active = true;
+      feedingState.queue = queue;
+      feedingState.currentIdx = 0;
+      feedingState.phase = 'walkTo';
+      feedingState.timer = 0;
+      feedingState.bubbleShown = false;
+      feedingState.startPos.copy(maamChar.group.position);
+      feedingState.targetPos.copy(getStandSpotForFriend(queue[0]));
+
+      setCamPreset('stage');
+      showToast(`${config.maam} is feeding birthday cake to everyone!`, '🍰', 4000);
+      showSpeechBubble(maamChar, `Aao sab doston, cake khao! 🍰🔥`);
+    }
+
+    function stopCakeFeedingCeremony(resetMaam = true) {
+      feedingState.active = false;
+      feedingState.phase = 'idle';
+      if (feedingState.maamPlate) feedingState.maamPlate.visible = false;
+      if (resetMaam) {
+        const maamChar = characters.find(c => c.id === 'maam');
+        if (maamChar) {
+          maamChar.group.position.copy(maamChar.basePos);
+          maamChar.group.rotation.y = maamChar.baseRotY;
+        }
+      }
+    }
+
+    function updateFeedingCeremony(dt) {
+      if (!feedingState.active) return;
+      const maamChar = characters.find(c => c.id === 'maam');
+      if (!maamChar) return;
+
+      const walkDuration = 0.85;
+      const feedDuration = 1.45;
+      feedingState.timer += dt;
+
+      if (feedingState.phase === 'walkTo') {
+        const t = Math.min(feedingState.timer / walkDuration, 1);
+        const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        maamChar.group.position.lerpVectors(feedingState.startPos, feedingState.targetPos, ease);
+
+        const dxT = maamChar.group.position.x;
+        const dzT = maamChar.group.position.z - 0.68;
+        const distT = Math.hypot(dxT, dzT);
+        if (distT < 1.65) {
+          const push = 1.65 / Math.max(distT, 0.01);
+          maamChar.group.position.x = dxT * push;
+          maamChar.group.position.z = 0.68 + dzT * push;
+        }
+        maamChar.group.position.y += Math.abs(Math.sin(t * Math.PI * 3)) * 0.08;
+
+        const lookDx = feedingState.targetPos.x - maamChar.group.position.x;
+        const lookDz = feedingState.targetPos.z - maamChar.group.position.z;
+        if (Math.hypot(lookDx, lookDz) > 0.05) {
+          maamChar.group.rotation.y = Math.atan2(lookDx, lookDz);
+        }
+        maamChar.rightArm.rotation.x = -0.75;
+        maamChar.leftArm.rotation.x = Math.sin(t * Math.PI * 4) * 0.35;
+
+        if (t >= 1) {
+          feedingState.phase = 'feed';
+          feedingState.timer = 0;
+          feedingState.bubbleShown = false;
+        }
+      } else if (feedingState.phase === 'feed') {
+        const friend = feedingState.queue[feedingState.currentIdx];
+        if (!friend) {
+          feedingState.phase = 'return';
+          feedingState.timer = 0;
+          feedingState.startPos.copy(maamChar.group.position);
+          return;
+        }
+
+        maamChar.group.rotation.y = Math.atan2(
+          friend.group.position.x - maamChar.group.position.x,
+          friend.group.position.z - maamChar.group.position.z
+        );
+        friend.group.rotation.y = Math.atan2(
+          maamChar.group.position.x - friend.group.position.x,
+          maamChar.group.position.z - friend.group.position.z
+        );
+
+        const p = Math.min(feedingState.timer / feedDuration, 1);
+        const reach = Math.sin(p * Math.PI);
+        maamChar.rightArm.rotation.x = -0.85 - reach * 0.55;
+        maamChar.rightArm.rotation.z = -0.15;
+        friend.headGroup.rotation.x = reach * 0.28;
+
+        if (p > 0.35 && !feedingState.bubbleShown) {
+          feedingState.bubbleShown = true;
+          const msg = FEED_REACTIONS[feedingState.currentIdx % FEED_REACTIONS.length];
+          showSpeechBubble(friend, msg);
+          spawnConfettiBurst(new THREE.Vector3(friend.group.position.x, 1.85, friend.group.position.z), 18);
+        }
+
+        if (p >= 1) {
+          friend.group.rotation.y = friend.baseRotY;
+          friend.headGroup.rotation.x = 0;
+          feedingState.currentIdx++;
+          feedingState.timer = 0;
+          feedingState.startPos.copy(maamChar.group.position);
+
+          if (feedingState.currentIdx < feedingState.queue.length) {
+            feedingState.phase = 'walkTo';
+            feedingState.targetPos.copy(getStandSpotForFriend(feedingState.queue[feedingState.currentIdx]));
+          } else {
+            feedingState.phase = 'return';
+          }
+        }
+      } else if (feedingState.phase === 'return') {
+        const t = Math.min(feedingState.timer / 1.0, 1);
+        const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        maamChar.group.position.lerpVectors(feedingState.startPos, maamChar.basePos, ease);
+        maamChar.group.position.y += Math.abs(Math.sin(t * Math.PI * 3)) * 0.07;
+
+        const lookDx = maamChar.basePos.x - maamChar.group.position.x;
+        const lookDz = maamChar.basePos.z - maamChar.group.position.z;
+        if (Math.hypot(lookDx, lookDz) > 0.05) {
+          maamChar.group.rotation.y = Math.atan2(lookDx, lookDz);
+        }
+
+        if (t >= 1) {
+          stopCakeFeedingCeremony(true);
+          triggerAllCheer(3.8);
+          triggerFireworkShow(5);
+          spawnConfettiBurst(new THREE.Vector3(0, 3.0, -0.5), 100);
+          BirthdayAudio.playCheers();
+          showToast(`Everyone enjoyed ${config.maam}'s birthday cake! 🎉`, '🎂', 4200);
+        }
+      }
+    }
+
+    function handleCutCake() {
+      if (!scene || !cakeKnife) return;
+      if (!appState.cakeCut) {
+        appState.cakeCut = true;
+        appState.knifeAnimTime = 0;
+        cakeKnife.visible = true;
+        setCamPreset('cake');
+        showToast(`Slicing the cake for ${config.maam}!`, '🔪', 3500);
+
+        setTimeout(() => {
+          cutRevealGroup.visible = true;
+          cakeSliceGroup.visible = true;
+          spawnConfettiBurst(new THREE.Vector3(0.35, 1.8, 1.25), 85);
+          triggerAllCheer(3.5);
+          BirthdayAudio.playCheers();
+          document.getElementById('cut-label').textContent = 'Reset Cake';
+
+          const youChar = characters.find(c => c.id === 'you');
+          if (youChar) showSpeechBubble(youChar, `Pehla piece humare birthday king ${config.maam} ke naam! 🍰`);
+
+          setTimeout(() => {
+            if (appState.cakeCut && !feedingState.active) {
+              startCakeFeedingCeremony();
+            }
+          }, 1600);
+        }, 950);
+      } else {
+        stopCakeFeedingCeremony(true);
+        appState.cakeCut = false;
+        cutRevealGroup.visible = false;
+        cakeSliceGroup.visible = false;
+        cakeKnife.visible = false;
+        document.getElementById('cut-label').textContent = 'Cut Cake';
+        showToast('Cake refreshed and ready to slice!', '🎂');
+      }
+    }
+
+    /*************************************************************************
+     * 9. MOUSE, TOUCH, PINCH-ZOOM & RAYCAST INTERACTION CONTROLLER
+     *************************************************************************/
+    let raycaster = null;
+    let pointerNDC = null;
+
+    function handleTapRaycast(clientX, clientY) {
+      if (!raycaster || !pointerNDC || !camera || !scene) return;
+      pointerNDC.x = (clientX / window.innerWidth) * 2 - 1;
+      pointerNDC.y = -(clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointerNDC, camera);
+
+      const hits = raycaster.intersectObjects(scene.children, true);
+      for (const hit of hits) {
+        let obj = hit.object;
+        while (obj) {
+          if (obj.userData && obj.userData.isCake) {
+            handleCandlesToggle();
+            return;
+          }
+          if (obj.userData && obj.userData.charId) {
+            const c = characters.find(ch => ch.id === obj.userData.charId);
+            if (c) {
+              showSpeechBubble(c);
+              return;
+            }
+          }
+          obj = obj.parent;
+        }
+      }
+    }
+
+    function bindPointerAndTouchControls(dom) {
+      dom.addEventListener('mousedown', e => {
+        camState.isDragging = true;
+        camState.hasMoved = false;
+        camState.pointerDownX = camState.prevX = e.clientX;
+        camState.pointerDownY = camState.prevY = e.clientY;
+        appState.autoOrbit = false;
+      });
+
+      window.addEventListener('mousemove', e => {
+        if (!camState.isDragging) return;
+        const dx = e.clientX - camState.prevX;
+        const dy = e.clientY - camState.prevY;
+        if (Math.hypot(e.clientX - camState.pointerDownX, e.clientY - camState.pointerDownY) > 6) {
+          camState.hasMoved = true;
+        }
+        camState.desiredTheta -= dx * 0.0068;
+        camState.desiredPhi = THREE.MathUtils.clamp(camState.desiredPhi - dy * 0.0055, 0.35, 1.48);
+        camState.prevX = e.clientX;
+        camState.prevY = e.clientY;
+      });
+
+      window.addEventListener('mouseup', e => {
+        if (camState.isDragging && !camState.hasMoved) {
+          handleTapRaycast(e.clientX, e.clientY);
+        }
+        camState.isDragging = false;
+      });
+
+      dom.addEventListener('wheel', e => {
+        e.preventDefault();
+        camState.desiredRadius = THREE.MathUtils.clamp(camState.desiredRadius + e.deltaY * 0.0085, 2.2, 19.5);
+      }, { passive: false });
+
+      dom.addEventListener('touchstart', e => {
+        appState.autoOrbit = false;
+        if (e.touches.length === 1) {
+          camState.isDragging = true;
+          camState.hasMoved = false;
+          camState.pointerDownX = camState.prevX = e.touches[0].clientX;
+          camState.pointerDownY = camState.prevY = e.touches[0].clientY;
+        } else if (e.touches.length === 2) {
+          camState.isDragging = false;
+          camState.pinchDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+        }
+      }, { passive: true });
+
+      dom.addEventListener('touchmove', e => {
+        if (e.touches.length === 1 && camState.isDragging) {
+          const dx = e.touches[0].clientX - camState.prevX;
+          const dy = e.touches[0].clientY - camState.prevY;
+          if (Math.hypot(e.touches[0].clientX - camState.pointerDownX, e.touches[0].clientY - camState.pointerDownY) > 8) {
+            camState.hasMoved = true;
+          }
+          camState.desiredTheta -= dx * 0.0075;
+          camState.desiredPhi = THREE.MathUtils.clamp(camState.desiredPhi - dy * 0.006, 0.35, 1.48);
+          camState.prevX = e.touches[0].clientX;
+          camState.prevY = e.touches[0].clientY;
+        } else if (e.touches.length === 2) {
+          const dist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          const diff = camState.pinchDist - dist;
+          camState.desiredRadius = THREE.MathUtils.clamp(camState.desiredRadius + diff * 0.025, 2.2, 19.5);
+          camState.pinchDist = dist;
+        }
+      }, { passive: true });
+
+      dom.addEventListener('touchend', e => {
+        if (camState.isDragging && !camState.hasMoved && e.changedTouches.length === 1) {
+          handleTapRaycast(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+        }
+        camState.isDragging = false;
+      });
+    }
+
+    function onWindowResize() {
+      if (!camera || !renderer) return;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      camera.aspect = w / h;
+      camera.fov = w < h ? 58 : 44;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+
+    /*************************************************************************
+     * 10. UI SYNCHRONIZATION & MODAL LOGIC
+     *************************************************************************/
+    function applyConfigToDOMAndScene() {
+      document.title = `Happy Birthday ${config.maam} — 3D Royal Celebration`;
+      document.getElementById('intro-maam-name').textContent = `Birthday King ${config.maam}`;
+      document.getElementById('hud-title').textContent = `Happy Birthday ${config.maam}`;
+      document.getElementById('card-heading').textContent = `Happy Birthday ${config.maam}!`;
+      document.getElementById('card-message-body').textContent = config.message;
+      document.getElementById('card-signature').textContent =
+        `— With lots of love, ${config.you}, ${config.f1}, ${config.f2} & All Friends`;
+
+      const starCamBtn = document.getElementById('cam-pill-star');
+      if (starCamBtn) starCamBtn.textContent = `👑 ${config.maam}`;
+      const celebrateBtn = document.getElementById('card-celebrate-btn');
+      if (celebrateBtn) celebrateBtn.textContent = `🎆 Shower Fireworks for ${config.maam}!`;
+
+      if (bannerMat && typeof THREE !== 'undefined') {
+        if (bannerMat.map) bannerMat.map.dispose();
+        const newTex = createBannerTexture(config.maam);
+        bannerMat.map = newTex;
+        bannerMat.emissiveMap = newTex;
+        bannerMat.needsUpdate = true;
+      }
+      if (plaqueMat && typeof THREE !== 'undefined') {
+        if (plaqueMat.map) plaqueMat.map.dispose();
+        plaqueMat.map = createCakePlaqueTexture(config.maam);
+        plaqueMat.needsUpdate = true;
+      }
+      characters.forEach(updateCharacterLabelText);
+    }
+
+    let hasEnteredParty = false;
+    let isBootstrapped = false;
+
+    function enterCelebration(e) {
+      if (e && e.type === 'touchend') e.preventDefault();
+      if (hasEnteredParty) return;
+      hasEnteredParty = true;
+
+      const intro = document.getElementById('intro-overlay');
+      if (intro) {
+        intro.style.pointerEvents = 'none';
+        intro.style.opacity = '0';
+        setTimeout(() => {
+          intro.style.display = 'none';
+          if (intro.parentNode) intro.parentNode.removeChild(intro);
+        }, 480);
+      }
+
+      try {
+        if (!isBootstrapped) loadThreeAndBoot();
+      } catch (err) {}
+
+      try {
+        BirthdayAudio.initAndStart();
+      } catch (err) {}
+
+      try {
+        if (scene && typeof THREE !== 'undefined') {
+          triggerFireworkShow(5);
+          spawnConfettiBurst(new THREE.Vector3(0, 3.6, 0), 90);
+          triggerAllCheer(3.4);
+        }
+      } catch (err) {}
+    }
+    window.__enterParty = enterCelebration;
+
+    function setupUIEvents() {
+      const spContainer = document.getElementById('intro-sparkles');
+      if (spContainer && spContainer.children.length === 0) {
+        for (let i = 0; i < 24; i++) {
+          const d = document.createElement('div');
+          d.className = 'sparkle-dot';
+          const sz = 4 + Math.random() * 8;
+          d.style.width = `${sz}px`;
+          d.style.height = `${sz}px`;
+          d.style.left = `${Math.random() * 100}%`;
+          d.style.top = `${20 + Math.random() * 80}%`;
+          d.style.setProperty('--dur', `${4 + Math.random() * 5}s`);
+          d.style.setProperty('--delay', `${Math.random() * 4}s`);
+          spContainer.appendChild(d);
+        }
+      }
+
+      const enterBtn = document.getElementById('enter-party-btn');
+      if (enterBtn) {
+        enterBtn.addEventListener('touchend', enterCelebration, { passive: false });
+      }
+
+      document.getElementById('toggle-music-btn').addEventListener('click', () => BirthdayAudio.toggle());
+
+      document.getElementById('toggle-labels-btn').addEventListener('click', () => {
+        appState.labelsVisible = !appState.labelsVisible;
+        showToast(appState.labelsVisible ? 'Name badges shown' : 'Name badges hidden', '🏷️');
+      });
+
+      const fsBtn = document.getElementById('toggle-fullscreen-btn');
+      const fsEnterIcon = document.getElementById('fs-enter-icon');
+      const fsExitIcon = document.getElementById('fs-exit-icon');
+
+      function isFullscreenActive() {
+        return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+      }
+
+      function updateFullscreenUI() {
+        const active = isFullscreenActive();
+        fsEnterIcon.classList.toggle('is-hidden', active);
+        fsExitIcon.classList.toggle('is-hidden', !active);
+        fsBtn.title = active ? 'Exit Fullscreen' : 'Enter Fullscreen';
+        setTimeout(onWindowResize, 80);
+      }
+
+      fsBtn.addEventListener('click', async () => {
+        try {
+          if (!isFullscreenActive()) {
+            const el = document.documentElement;
+            if (el.requestFullscreen) await el.requestFullscreen();
+            else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+            else if (el.msRequestFullscreen) el.msRequestFullscreen();
+            else {
+              showToast('Fullscreen is not supported on this browser', 'ℹ️');
+              return;
+            }
+            showToast('Fullscreen mode ON', '🖥️');
+          } else {
+            if (document.exitFullscreen) await document.exitFullscreen();
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            else if (document.msExitFullscreen) document.msExitFullscreen();
+            showToast('Exited fullscreen mode', '🖥️');
+          }
+        } catch (err) {
+          showToast('Fullscreen is blocked in this preview', 'ℹ️');
+        }
+      });
+
+      document.addEventListener('fullscreenchange', updateFullscreenUI);
+      document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
+      document.addEventListener('msfullscreenchange', updateFullscreenUI);
+
+      document.getElementById('toggle-hud-btn').addEventListener('click', () => {
+        appState.hudVisible = false;
+        document.getElementById('hud-ui').classList.add('hud-fade-out');
+        document.getElementById('camera-bar').classList.add('hud-fade-out');
+        document.getElementById('bottom-dock').classList.add('hud-fade-out');
+        document.getElementById('restore-hud-btn').classList.remove('is-hidden');
+      });
+
+      document.getElementById('restore-hud-btn').addEventListener('click', () => {
+        appState.hudVisible = true;
+        document.getElementById('hud-ui').classList.remove('hud-fade-out');
+        document.getElementById('camera-bar').classList.remove('hud-fade-out');
+        document.getElementById('bottom-dock').classList.remove('hud-fade-out');
+        document.getElementById('restore-hud-btn').classList.add('is-hidden');
+      });
+
+      document.querySelectorAll('.cam-pill').forEach(btn => {
+        btn.addEventListener('click', () => setCamPreset(btn.getAttribute('data-cam'), true));
+      });
+
+      document.getElementById('btn-candles').addEventListener('click', handleCandlesToggle);
+      document.getElementById('btn-cut-cake').addEventListener('click', handleCutCake);
+      document.getElementById('btn-feed-all').addEventListener('click', startCakeFeedingCeremony);
+      document.getElementById('btn-fireworks').addEventListener('click', () => {
+        if (!scene || typeof THREE === 'undefined') return;
+        triggerFireworkShow(6);
+        spawnConfettiBurst(new THREE.Vector3(0, 3.5, -0.5), 80);
+        triggerAllCheer(2.6);
+        showToast(`Royal fireworks for ${config.maam}!`, '🎆');
+      });
+
+      const wishModal = document.getElementById('wish-modal');
+      document.getElementById('btn-card').addEventListener('click', () => {
+        wishModal.classList.remove('is-hidden');
+        BirthdayAudio.playSparkle();
+      });
+
+      document.getElementById('close-wish-btn').addEventListener('click', () => {
+        wishModal.classList.add('is-hidden');
+      });
+
+      wishModal.addEventListener('click', e => {
+        if (e.target === wishModal) wishModal.classList.add('is-hidden');
+      });
+
+      document.getElementById('card-celebrate-btn').addEventListener('click', () => {
+        wishModal.classList.add('is-hidden');
+        if (scene && typeof THREE !== 'undefined') {
+          triggerFireworkShow(8);
+          spawnConfettiBurst(new THREE.Vector3(0, 3.5, 0), 120);
+          triggerAllCheer(3.8);
+        }
+        BirthdayAudio.playCheers();
+        showToast(`Grand fireworks shower for ${config.maam}!`, '🎆', 4000);
+      });
+
+      document.getElementById('card-copy-btn').addEventListener('click', () => {
+        try {
+          const fullWish = `Happy Birthday ${config.maam}!\n\n${config.message}\n\n— With lots of love, ${config.you}, ${config.f1}, ${config.f2} & All Friends`;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(fullWish).then(() => {
+              showToast('Birthday wish copied! Ready to send!', '📋');
+            }).catch(() => fallbackCopy(fullWish));
+          } else {
+            fallbackCopy(fullWish);
+          }
+        } catch (err) {
+          showToast('Select text to copy', 'ℹ️');
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Birthday wish copied! Ready to send!', '📋');
+      }
+
+      const customModal = document.getElementById('customize-modal');
+      function populateCustomizeInputs() {
+        document.getElementById('inp-maam').value = config.maam;
+        document.getElementById('inp-you').value = config.you;
+        document.getElementById('inp-f1').value = config.f1;
+        document.getElementById('inp-f2').value = config.f2;
+        document.getElementById('inp-f3').value = config.f3;
+        document.getElementById('inp-f4').value = config.f4;
+        document.getElementById('inp-f5').value = config.f5;
+        document.getElementById('inp-f6').value = config.f6;
+        document.getElementById('inp-f7').value = config.f7;
+        document.getElementById('inp-message').value = config.message;
+      }
+
+      document.getElementById('btn-customize').addEventListener('click', () => {
+        populateCustomizeInputs();
+        customModal.classList.remove('is-hidden');
+      });
+
+      document.getElementById('close-custom-btn').addEventListener('click', () => {
+        customModal.classList.add('is-hidden');
+      });
+
+      customModal.addEventListener('click', e => {
+        if (e.target === customModal) customModal.classList.add('is-hidden');
+      });
+
+      document.getElementById('save-custom-btn').addEventListener('click', () => {
+        config.maam = document.getElementById('inp-maam').value.trim() || DEFAULT_CONFIG.maam;
+        config.you = document.getElementById('inp-you').value.trim() || DEFAULT_CONFIG.you;
+        config.f1 = document.getElementById('inp-f1').value.trim() || DEFAULT_CONFIG.f1;
+        config.f2 = document.getElementById('inp-f2').value.trim() || DEFAULT_CONFIG.f2;
+        config.f3 = document.getElementById('inp-f3').value.trim() || DEFAULT_CONFIG.f3;
+        config.f4 = document.getElementById('inp-f4').value.trim() || DEFAULT_CONFIG.f4;
+        config.f5 = document.getElementById('inp-f5').value.trim() || DEFAULT_CONFIG.f5;
+        config.f6 = document.getElementById('inp-f6').value.trim() || DEFAULT_CONFIG.f6;
+        config.f7 = document.getElementById('inp-f7').value.trim() || DEFAULT_CONFIG.f7;
+        config.message = document.getElementById('inp-message').value.trim() || DEFAULT_CONFIG.message;
+
+        saveConfig(config);
+        applyConfigToDOMAndScene();
+        customModal.classList.add('is-hidden');
+        BirthdayAudio.playSparkle();
+        showToast('3D Stage & Names Updated!', '✨');
+      });
+
+      document.getElementById('reset-custom-btn').addEventListener('click', () => {
+        config = Object.assign({}, DEFAULT_CONFIG);
+        saveConfig(config);
+        populateCustomizeInputs();
+        applyConfigToDOMAndScene();
+        showToast('Restored default names & message', '🔄');
+      });
+    }
+
+    /*************************************************************************
+     * 11. 2D PROJECTED NAME TAGS & SPEECH BUBBLES UPDATER
+     *************************************************************************/
+    let _projVec = null;
+    function updateProjectedLabels() {
+      if (!camera || !_projVec) return;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+
+      characters.forEach(c => {
+        const yOffset = c.isMaam ? 2.52 : 2.32;
+        _projVec.set(c.group.position.x, c.group.position.y + yOffset, c.group.position.z);
+        _projVec.project(camera);
+
+        const inFront = _projVec.z > -1 && _projVec.z < 1;
+        const sx = (_projVec.x * 0.5 + 0.5) * w;
+        const sy = (-_projVec.y * 0.5 + 0.5) * h;
+
+        if (appState.labelsVisible && inFront && sx > -60 && sx < w + 60 && sy > 20 && sy < h - 40) {
+          c.labelEl.style.opacity = '1';
+          c.labelEl.style.left = `${sx}px`;
+          c.labelEl.style.top = `${sy}px`;
+        } else {
+          c.labelEl.style.opacity = '0';
+        }
+
+        if (c.bubbleEl && c.bubbleEl.parentNode && inFront) {
+          c.bubbleEl.style.left = `${Math.min(Math.max(sx, 115), w - 115)}px`;
+          c.bubbleEl.style.top = `${Math.max(sy - 26, 75)}px`;
+        }
+      });
+    }
+
+    /*************************************************************************
+     * 12. MAIN HIGH-FPS ANIMATION LOOP
+     *************************************************************************/
+    let clock = null;
+
+    function animate() {
+      if (!clock || !renderer || !scene || !camera) return;
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      appState.elapsed += dt;
+      const t = appState.elapsed;
+
+      if (appState.autoOrbit && !camState.isDragging) {
+        camState.desiredTheta += dt * 0.24;
+      }
+      const lerpAmt = 1 - Math.exp(-dt * 6.5);
+      camState.target.lerp(camState.desiredTarget, lerpAmt);
+      camState.radius += (camState.desiredRadius - camState.radius) * lerpAmt;
+      camState.theta += (camState.desiredTheta - camState.theta) * lerpAmt;
+      camState.phi += (camState.desiredPhi - camState.phi) * lerpAmt;
+
+      camera.position.set(
+        camState.target.x + camState.radius * Math.sin(camState.phi) * Math.sin(camState.theta),
+        camState.target.y + camState.radius * Math.cos(camState.phi),
+        camState.target.z + camState.radius * Math.sin(camState.phi) * Math.cos(camState.theta)
+      );
+      camera.lookAt(camState.target);
+
+      if (appState.candlesLit) {
+        candleFlames.forEach(cf => {
+          const flick = Math.sin(t * 14 + cf.phase) * 0.12 + Math.cos(t * 23 + cf.phase) * 0.08;
+          cf.group.scale.set(1 + flick * 0.4, 1 + flick, 1 + flick * 0.4);
+          cf.group.rotation.z = Math.sin(t * 9 + cf.phase) * 0.08;
+        });
+        candleLights.forEach(l => {
+          l.intensity = 1.45 + Math.sin(t * 16) * 0.18 + Math.cos(t * 27) * 0.1;
+        });
+      } else {
+        candleLights.forEach(l => {
+          l.intensity += (0 - l.intensity) * dt * 6;
+        });
+      }
+
+      if (cakeGroup) {
+        const star = cakeGroup.getObjectByName('cakeTopperStar');
+        if (star) {
+          star.rotation.y = t * 1.4;
+          star.position.y = 1.72 + Math.sin(t * 2.8) * 0.03;
+        }
+      }
+
+      if (appState.knifeAnimTime >= 0) {
+        appState.knifeAnimTime += dt;
+        const kt = appState.knifeAnimTime;
+        if (kt < 0.95) {
+          const p = kt / 0.95;
+          cakeKnife.position.y = 2.85 - Math.sin(p * Math.PI * 0.5) * 1.15;
+          cakeKnife.position.z = 1.52 - p * 0.35;
+          cakeKnife.rotation.x = 0.35 + p * 0.25;
+        } else if (kt < 1.8) {
+          const p = (kt - 0.95) / 0.85;
+          cakeKnife.position.y = 1.70 + p * 1.1;
+          cakeKnife.position.z = 1.17 + p * 0.35;
+        } else {
+          cakeKnife.visible = false;
+          appState.knifeAnimTime = -1;
+        }
+      }
+
+      balloonGroups.forEach(b => {
+        b.group.position.y = b.baseY + Math.sin(t * 1.5 + b.phase) * 0.14;
+        b.group.rotation.z = Math.sin(t * 1.1 + b.phase) * 0.06;
+      });
+
+      fairyBulbMats.forEach(fb => {
+        const pulse = 0.72 + 0.28 * Math.sin(t * 3.2 + fb.phase);
+        fb.mat.color.copy(fb.baseColor).multiplyScalar(pulse);
+      });
+
+      characters.forEach(c => {
+        const isMaamFeeding = feedingState.active && c.id === 'maam';
+
+        if (c.jumpVel !== 0 || c.jumpOffset > 0) {
+          c.jumpOffset += c.jumpVel * dt;
+          c.jumpVel -= 11.5 * dt;
+          if (c.jumpOffset <= 0) {
+            c.jumpOffset = 0;
+            c.jumpVel = 0;
+          }
+        }
+
+        if (!isMaamFeeding) {
+          c.group.position.y = c.basePos.y + c.jumpOffset;
+        }
+
+        if (c.cheerBoost > 0) c.cheerBoost = Math.max(0, c.cheerBoost - dt);
+        const cheering = c.cheerBoost > 0 || appState.celebrationTimer > 0;
+
+        if (!(feedingState.active && feedingState.phase === 'feed' && feedingState.queue[feedingState.currentIdx] === c)) {
+          c.headGroup.rotation.z = Math.sin(t * 1.8 + c.phase) * 0.055;
+          c.headGroup.rotation.y = Math.sin(t * 1.1 + c.phase) * 0.12;
+        }
+
+        if (!isMaamFeeding) {
+          if (cheering) {
+            c.rightArm.rotation.z = -2.45 + Math.sin(t * 10 + c.phase) * 0.35;
+            c.leftArm.rotation.z = 2.45 - Math.sin(t * 10 + c.phase) * 0.35;
+            c.rightArm.rotation.x = 0;
+            c.leftArm.rotation.x = 0;
+          } else {
+            c.rightArm.rotation.z = -0.22 + Math.sin(t * 2.2 + c.phase) * 0.09;
+            c.leftArm.rotation.z = 0.22 - Math.sin(t * 2.2 + c.phase) * 0.09;
+            c.rightArm.rotation.x = c.prop === 'sparkler' || c.prop === 'phone' || c.prop === 'popper' ? -0.65 : -0.18;
+            c.leftArm.rotation.x = c.prop === 'bouquet' ? -0.58 : -0.1;
+          }
+        }
+
+        c.blinkTimer -= dt;
+        if (c.blinkTimer <= 0) {
+          const closing = c.blinkTimer > -0.14;
+          c.eyeGroups.forEach(eg => { eg.scale.y = closing ? 0.12 : 1.0; });
+          if (c.blinkTimer < -0.16) c.blinkTimer = 2.4 + Math.random() * 3.8;
+        }
+      });
+
+      if (appState.celebrationTimer > 0) {
+        appState.celebrationTimer = Math.max(0, appState.celebrationTimer - dt);
+      }
+
+      updateFeedingCeremony(dt);
+
+      ambientPetals.forEach(p => {
+        p.mesh.position.y -= p.speedY * dt;
+        p.mesh.position.x += Math.sin(t * 0.9 + p.drift) * 0.22 * dt;
+        p.mesh.rotation.x += p.rotSpeed * dt;
+        p.mesh.rotation.y += p.rotSpeed * 0.7 * dt;
+        if (p.mesh.position.y < 0.05) {
+          p.mesh.position.y = 8.4;
+          p.mesh.position.x = (Math.random() - 0.5) * 14;
+          p.mesh.position.z = (Math.random() - 0.5) * 12;
+        }
+      });
+
+      for (let i = confettiParticles.length - 1; i >= 0; i--) {
+        const cp = confettiParticles[i];
+        cp.life -= dt;
+        cp.vel.y -= 5.8 * dt;
+        cp.vel.multiplyScalar(0.985);
+        cp.mesh.position.addScaledVector(cp.vel, dt);
+        cp.mesh.rotation.x += cp.rot.x * dt;
+        cp.mesh.rotation.y += cp.rot.y * dt;
+        cp.mesh.rotation.z += cp.rot.z * dt;
+        if (cp.life <= 0 || cp.mesh.position.y < 0.02) {
+          scene.remove(cp.mesh);
+          cp.mesh.geometry.dispose();
+          cp.mesh.material.dispose();
+          confettiParticles.splice(i, 1);
+        }
+      }
+
+      for (let i = smokeParticles.length - 1; i >= 0; i--) {
+        const sp = smokeParticles[i];
+        sp.life -= dt;
+        sp.sprite.position.addScaledVector(sp.vel, dt);
+        sp.sprite.scale.multiplyScalar(1 + dt * 0.9);
+        sp.sprite.material.opacity = Math.max(0, (sp.life / sp.maxLife) * 0.65);
+        if (sp.life <= 0) {
+          scene.remove(sp.sprite);
+          sp.sprite.material.dispose();
+          smokeParticles.splice(i, 1);
+        }
+      }
+
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        const fw = fireworks[i];
+        if (fw.phase === 'rise') {
+          fw.rocket.position.y += fw.velY * dt;
+          if (fw.rocket.position.y >= fw.targetY) {
+            explodeFirework(fw);
+          }
+        } else if (fw.phase === 'burst') {
+          fw.life -= dt;
+          const posAttr = fw.sparks.geometry.attributes.position;
+          for (let j = 0; j < fw.velocities.length; j++) {
+            fw.velocities[j].y -= 3.2 * dt;
+            fw.velocities[j].multiplyScalar(0.97);
+            posAttr.setXYZ(
+              j,
+              posAttr.getX(j) + fw.velocities[j].x * dt,
+              posAttr.getY(j) + fw.velocities[j].y * dt,
+              posAttr.getZ(j) + fw.velocities[j].z * dt
+            );
+          }
+          posAttr.needsUpdate = true;
+          fw.sparks.material.opacity = Math.max(0, fw.life / 1.65);
+          if (fw.flash) fw.flash.intensity = Math.max(0, fw.life * 1.4);
+
+          if (fw.life <= 0) {
+            scene.remove(fw.sparks);
+            fw.sparks.geometry.dispose();
+            fw.sparks.material.dispose();
+            if (fw.flash) scene.remove(fw.flash);
+            fireworks.splice(i, 1);
+          }
+        }
+      }
+
+      if (skyStars) skyStars.rotation.y = t * 0.012;
+
+      updateProjectedLabels();
+      renderer.render(scene, camera);
+    }
+
+    /*************************************************************************
+     * 13. MULTI-CDN THREE.JS LOADER & FAST BOOTSTRAP (GITHUB PAGES SAFE)
+     *************************************************************************/
+    const THREE_CDNS = [
+      'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',
+      'https://unpkg.com/three@0.128.0/build/three.min.js',
+      'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'
+    ];
+    let cdnAttempt = 0;
+    let isLoadingThree = false;
+
+    function setLoaderText(msg) {
+      const el = document.getElementById('loader-status');
+      if (el) el.textContent = msg;
+    }
+
+    function bootSceneNow() {
+      if (isBootstrapped) return;
+      isBootstrapped = true;
+      try {
+        initThree();
+        applyConfigToDOMAndScene();
+        animate();
+        setLoaderText('✨ 3D Stage Ready! Tap to Enter');
+        if (hasEnteredParty) {
+          triggerFireworkShow(5);
+          spawnConfettiBurst(new THREE.Vector3(0, 3.6, 0), 90);
+          triggerAllCheer(3.4);
+        }
+      } catch (err) {
+        isBootstrapped = false;
+        console.error('3D Scene Init Error:', err);
+        setLoaderText('⚠️ WebGL is disabled or unsupported on this browser.');
+        showToast('Could not start 3D graphics on this device', '⚠️', 5000);
+      }
+    }
+
+    function loadThreeAndBoot() {
+      if (isBootstrapped) return;
+      if (typeof THREE !== 'undefined') {
+        bootSceneNow();
+        return;
+      }
+      if (isLoadingThree) return;
+      if (cdnAttempt >= THREE_CDNS.length) {
+        setLoaderText('⚠️ Could not reach 3D CDN — check internet & reload.');
+        showToast('Please check internet connection and reload', '⚠️', 5000);
+        return;
+      }
+
+      isLoadingThree = true;
+      const url = THREE_CDNS[cdnAttempt++];
+      const s = document.createElement('script');
+      s.src = url;
+      s.async = true;
+      s.onload = function () {
+        isLoadingThree = false;
+        if (typeof THREE !== 'undefined') {
+          bootSceneNow();
+        } else {
+          loadThreeAndBoot();
+        }
+      };
+      s.onerror = function () {
+        isLoadingThree = false;
+        loadThreeAndBoot();
+      };
+      document.head.appendChild(s);
+    }
+
+    // Bind UI & launch 3D loader immediately (no waiting for Google Fonts!)
+    setupUIEvents();
+    applyConfigToDOMAndScene();
+    loadThreeAndBoot();
+  </script>
+</body>
+</html>
