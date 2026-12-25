@@ -6,19 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Happy Birthday Ayush — 3D Royal Celebration</title>
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts for Luxury Celebration Typography -->
+  <!-- Optional Luxury Fonts (non-blocking — site works cleanly even offline) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Three.js r128 -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-  <!-- Tone.js for Synthesized Birthday Music & SFX (Zero External Audio URLs) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
   <style>
     :root {
@@ -27,11 +18,11 @@
       --gold-3: #b45309;
       --rose-1: #fbcfe8;
       --rose-2: #ec4899;
-      --glass-bg: rgba(18, 12, 32, 0.58);
-      --glass-border: rgba(253, 230, 138, 0.28);
+      --glass-bg: rgba(18, 12, 32, 0.64);
+      --glass-border: rgba(253, 230, 138, 0.30);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
@@ -44,18 +35,37 @@
       height: 100%;
       overflow: hidden;
       background: radial-gradient(circle at 50% 25%, #2b1442 0%, #120822 55%, #070311 100%);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: #fff8eb;
     }
 
+    button {
+      font-family: inherit;
+      color: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    input, textarea {
+      font-family: inherit;
+      user-select: text !important;
+      -webkit-user-select: text !important;
+    }
+
     .font-script {
-      font-family: 'Great Vibes', cursive;
+      font-family: 'Great Vibes', 'Brush Script MT', Georgia, cursive;
     }
 
     .font-serif-royal {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
     }
 
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* Fullscreen 3D Canvas */
     #canvas-container {
       position: fixed;
       inset: 0;
@@ -97,29 +107,29 @@
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(253, 230, 138, 0.45);
-      background: rgba(20, 11, 38, 0.68);
+      background: rgba(20, 11, 38, 0.72);
       color: #fef3c7;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), 0 0 12px rgba(245, 158, 11, 0.18);
       transition: opacity 0.25s ease;
     }
 
     .char-tag.maam-tag {
-      background: linear-gradient(135deg, rgba(136, 19, 55, 0.88), rgba(180, 83, 9, 0.82));
+      background: linear-gradient(135deg, rgba(49, 46, 129, 0.92), rgba(180, 83, 9, 0.86));
       border: 1px solid rgba(253, 224, 71, 0.85);
       font-size: 12.5px;
       padding: 4px 13px;
-      box-shadow: 0 6px 20px rgba(236, 72, 153, 0.42), 0 0 18px rgba(251, 191, 36, 0.45);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.42), 0 0 18px rgba(251, 191, 36, 0.45);
     }
 
     .speech-bubble {
       position: absolute;
       transform: translate(-50%, -110%) scale(0.8);
-      max-width: 210px;
+      max-width: 220px;
       padding: 8px 13px;
       border-radius: 16px;
       font-size: 12px;
       line-height: 1.35;
-      font-weight: 500;
+      font-weight: 600;
       color: #3b1026;
       background: linear-gradient(145deg, #fffaf0, #fde8f3);
       border: 1.5px solid #f59e0b;
@@ -157,7 +167,7 @@
       border: 1px solid var(--glass-border);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
     .gold-shimmer {
@@ -194,7 +204,67 @@
       box-shadow: 0 8px 26px rgba(236, 72, 153, 0.42), 0 0 18px rgba(245, 158, 11, 0.32);
     }
 
-    /* Intro Splash Floating Sparkles */
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.55), 0 10px 30px rgba(236, 72, 153, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(251, 191, 36, 0), 0 10px 36px rgba(236, 72, 153, 0.62); }
+    }
+    .pulse-ring {
+      animation: softPulse 2.4s infinite;
+    }
+
+    /* Toast Pill */
+    #toast {
+      position: fixed;
+      bottom: 122px;
+      left: 50%;
+      transform: translate(-50%, 10px);
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    #toast.toast-show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    #toast-inner {
+      padding: 10px 18px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fef3c7;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      border: 1px solid rgba(252, 211, 77, 0.5);
+    }
+
+    /* Grand Entrance Intro Splash Screen */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      overflow-y: auto;
+      background: radial-gradient(circle at 50% 35%, rgba(76, 20, 92, 0.95) 0%, rgba(18, 8, 34, 0.98) 65%, rgba(7, 3, 16, 0.99) 100%);
+      transition: opacity 0.45s ease;
+    }
+
+    #intro-sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
     .sparkle-dot {
       position: absolute;
       border-radius: 9999px;
@@ -209,37 +279,469 @@
       100% { transform: translateY(-90px) scale(1.1); opacity: 0; }
     }
 
-    /* Greeting Card Styling */
+    .intro-card {
+      position: relative;
+      z-index: 10;
+      max-width: 520px;
+      width: 100%;
+      margin: auto;
+      border-radius: 26px;
+      padding: 28px 24px;
+      border: 1px solid rgba(252, 211, 77, 0.42);
+    }
+
+    .intro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(252, 211, 77, 0.42);
+      color: #fde68a;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .intro-title {
+      font-size: clamp(46px, 11vw, 72px);
+      line-height: 1.08;
+      margin: 0 0 6px;
+    }
+
+    #intro-maam-name {
+      font-size: clamp(22px, 5vw, 30px);
+      font-weight: 700;
+      color: #ffe4e6;
+      letter-spacing: 0.03em;
+      margin: 0 0 14px;
+    }
+
+    .intro-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(255, 251, 235, 0.88);
+      margin: 0 0 24px;
+    }
+
+    #enter-party-btn {
+      width: 100%;
+      max-width: 300px;
+      padding: 15px 30px;
+      border-radius: 16px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      touch-action: manipulation;
+    }
+
+    #loader-status {
+      font-size: 12px;
+      color: rgba(253, 230, 138, 0.78);
+      margin: 12px 0 0;
+      min-height: 18px;
+    }
+
+    .intro-hint {
+      font-size: 11px;
+      color: rgba(253, 230, 138, 0.58);
+      margin: 8px 0 0;
+    }
+
+    /* Top Minimal HUD */
+    #hud-ui {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      pointer-events: none;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      transition: opacity 0.3s ease;
+    }
+
+    .hud-fade-out {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    .hud-title-card {
+      pointer-events: auto;
+      border-radius: 16px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: min(50vw, 380px);
+    }
+
+    .hud-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fcd34d 0%, #ec4899 55%, #9333ea 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .hud-title-text {
+      min-width: 0;
+    }
+
+    #hud-title {
+      font-size: 22px;
+      line-height: 1.05;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-right: 4px;
+    }
+
+    .hud-subtitle {
+      font-size: 11px;
+      color: rgba(254, 243, 199, 0.78);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .hud-utils {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .util-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      color: #fde68a;
+    }
+
+    #restore-hud-btn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 30;
+      padding: 9px 16px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fef3c7;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Camera Bar */
+    #camera-bar {
+      position: fixed;
+      bottom: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      max-width: 96vw;
+      overflow-x: auto;
+      pointer-events: auto;
+      transition: opacity 0.3s ease;
+    }
+
+    .camera-bar-inner {
+      border-radius: 9999px;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cam-pill {
+      padding: 6px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      color: rgba(254, 243, 199, 0.78);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .cam-pill:hover {
+      color: #ffffff;
+    }
+
+    .cam-pill.cam-active {
+      background: rgba(251, 191, 36, 0.26);
+      color: #fef3c7;
+      border-color: rgba(252, 211, 77, 0.55);
+    }
+
+    /* Bottom Action Dock */
+    #bottom-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      padding: 10px 12px 12px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .dock-inner {
+      pointer-events: auto;
+      border-radius: 20px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .dock-btn {
+      padding: 10px 15px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .dock-btn.rose { background: rgba(244, 63, 94, 0.25); border: 1px solid rgba(253, 164, 175, 0.45); color: #fff1f2; }
+    .dock-btn.pink { background: rgba(236, 72, 153, 0.25); border: 1px solid rgba(249, 168, 212, 0.45); color: #fdf2f8; }
+    .dock-btn.amber { background: rgba(245, 158, 11, 0.22); border: 1px solid rgba(252, 211, 77, 0.45); color: #fef3c7; }
+    .dock-btn.purple { background: rgba(168, 85, 247, 0.26); border: 1px solid rgba(216, 180, 254, 0.45); color: #faf5ff; }
+    .dock-btn.ghost { background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.24); color: #ffffff; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(5, 2, 14, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
     .card-foil {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 26px;
+      padding: 26px 22px;
       background: radial-gradient(circle at top right, #fff8ed 0%, #fff0f6 48%, #fef3c7 100%);
       color: #3a1228;
       border: 2px solid #d97706;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(251, 191, 36, 0.3);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(251, 191, 36, 0.3);
     }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    input, textarea {
-      user-select: text !important;
-      -webkit-user-select: text !important;
-    }
-
-    /* Subtle pulse ring on CTA */
-    @keyframes softPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.55), 0 10px 30px rgba(236, 72, 153, 0.45); }
-      50% { box-shadow: 0 0 0 12px rgba(251, 191, 36, 0), 0 10px 36px rgba(236, 72, 153, 0.62); }
-    }
-    .pulse-ring {
-      animation: softPulse 2.4s infinite;
+    .modal-close-light {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      background: rgba(136, 19, 55, 0.12);
+      color: #881337;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    /* Floating hearts inside wish modal */
+    .wish-pill-top {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 9999px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(217, 119, 6, 0.32);
+      color: #78350f;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    #card-heading {
+      font-size: 40px;
+      color: #9f1239;
+      line-height: 1.1;
+      margin: 0 0 14px;
+    }
+
+    .wish-body-box {
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      margin-bottom: 18px;
+    }
+
+    #card-message-body {
+      font-style: italic;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #4c0519;
+      white-space: pre-line;
+      margin: 0;
+    }
+
+    #card-signature {
+      margin-top: 14px;
+      text-align: right;
+      font-size: 26px;
+      color: #92400e;
+    }
+
+    .wish-badges-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .wish-badge-item {
+      border-radius: 12px;
+      padding: 8px 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .wish-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .wish-copy-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(136, 19, 55, 0.10);
+      border: 1px solid rgba(136, 19, 55, 0.22);
+      color: #4c0519;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* Customize Modal */
+    .custom-card {
+      position: relative;
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 26px;
+      padding: 24px 22px;
+      border: 1px solid rgba(252, 211, 77, 0.42);
+    }
+
+    .custom-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .custom-close-dark {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .custom-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .custom-full {
+      grid-column: 1 / -1;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fde68a;
+      margin-bottom: 4px;
+    }
+
+    .field-input, .field-textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .field-input:focus, .field-textarea:focus {
+      border-color: #fcd34d;
+    }
+
+    .custom-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .reset-btn {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: rgba(254, 243, 199, 0.85);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
     @keyframes driftUp {
       0% { transform: translateY(20px) scale(0.7); opacity: 0; }
       25% { opacity: 0.9; }
@@ -249,6 +751,17 @@
       position: absolute;
       animation: driftUp 4.5s ease-in-out infinite;
       pointer-events: none;
+    }
+
+    @media (max-width: 600px) {
+      .custom-grid { grid-template-columns: 1fr; }
+      .dock-btn { padding: 9px 12px; font-size: 12px; }
+      #camera-bar { bottom: 64px; }
+      #toast { bottom: 114px; }
+      .hud-title-card { max-width: 48vw; padding: 7px 10px; }
+      .hud-icon-box { width: 34px; height: 34px; font-size: 16px; }
+      #hud-title { font-size: 19px; }
+      .util-btn { width: 36px; height: 36px; font-size: 15px; }
     }
   </style>
 </head>
@@ -260,180 +773,21 @@
   <!-- Projected 2D Labels & Speech Bubbles Layer -->
   <div id="labels-layer"></div>
 
-  <!-- Toast Notification Pill (Zero alert() used) -->
-  <div id="toast" class="fixed bottom-[114px] sm:bottom-[134px] left-1/2 -translate-x-1/2 z-40 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-2">
-    <div id="toast-inner" class="glass-panel px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium text-amber-100 flex items-center gap-2 whitespace-nowrap shadow-xl border border-amber-300/50">
+  <!-- Toast Notification Pill -->
+  <div id="toast">
+    <div id="toast-inner" class="glass-panel">
       <span id="toast-icon">✨</span>
       <span id="toast-text">Welcome to the party!</span>
     </div>
   </div>
 
   <!-- Grand Entrance Intro Splash Screen -->
-  <div id="intro-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-5 text-center overflow-y-auto transition-opacity duration-500"
-       style="background: radial-gradient(circle at 50% 35%, rgba(76, 20, 92, 0.94) 0%, rgba(18, 8, 34, 0.97) 65%, rgba(7, 3, 16, 0.99) 100%);">
-    <div id="intro-sparkles" class="absolute inset-0 pointer-events-none overflow-hidden" style="pointer-events: none;"></div>
+  <div id="intro-overlay">
+    <div id="intro-sparkles"></div>
 
-    <div class="relative z-10 max-w-lg w-full my-auto glass-panel rounded-3xl p-7 sm:p-10 border border-amber-300/40 shadow-2xl">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-200 text-xs font-semibold tracking-widest uppercase mb-5">
+    <div class="intro-card glass-panel">
+      <div class="intro-badge">
         <span>👑</span> A Royal Birthday Surprise
       </div>
 
-      <h1 class="font-script text-5xl sm:text-7xl gold-shimmer leading-tight mb-2 drop-shadow">
-        Happy Birthday
-      </h1>
-      <h2 id="intro-maam-name" class="font-serif-royal text-2xl sm:text-3xl font-bold text-rose-100 tracking-wide mb-4">
-        Birthday King Ayush
-      </h2>
-
-      <p class="text-sm sm:text-base text-amber-50/85 leading-relaxed mb-7">
-        Abdur, Gitanjali, Raunak &amp; the entire squad built a magical 3D birthday bash just for you — complete with a glowing cake, fireworks, music, and all of us gathered together to celebrate how truly awesome you are!
-      </p>
-
-      <button id="enter-party-btn" type="button" style="touch-action: manipulation; position: relative; z-index: 60;" class="btn-royal btn-primary-glow pulse-ring w-full sm:w-auto px-9 py-4 rounded-2xl text-white font-bold text-base sm:text-lg tracking-wide cursor-pointer inline-flex items-center justify-center gap-2.5">
-        <span class="pointer-events-none">🎉</span>
-        <span class="pointer-events-none">Enter Celebration</span>
-      </button>
-
-      <p class="text-[11px] text-amber-200/60 mt-4">
-        Best experienced with sound on • Drag to explore in 360° • Tap characters!
-      </p>
-    </div>
-  </div>
-
-  <!-- Main Minimal HUD (Top Bar) -->
-  <div id="hud-ui" class="fixed inset-x-0 top-0 z-20 pointer-events-none p-3 sm:p-4 flex items-start justify-between gap-2 transition-opacity duration-300">
-    <!-- Title Badge -->
-    <div class="pointer-events-auto glass-panel rounded-2xl px-3.5 py-2 sm:px-4 sm:py-2.5 flex items-center gap-2.5 max-w-[48vw] sm:max-w-md">
-      <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-300 via-pink-500 to-purple-600 flex items-center justify-center text-lg shadow-lg shrink-0">
-        🎂
-      </div>
-      <div class="min-w-0">
-        <div id="hud-title" class="font-script text-xl sm:text-2xl gold-shimmer leading-none truncate pr-1">
-          Happy Birthday Ayush
-        </div>
-        <div class="text-[10px] sm:text-xs text-amber-100/75 truncate mt-0.5">
-          Tap cake or characters • Drag to rotate
-        </div>
-      </div>
-    </div>
-
-    <!-- Top Right Utility Buttons -->
-    <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
-      <button id="toggle-music-btn" title="Toggle Birthday Music" class="btn-royal glass-panel w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-base sm:text-lg text-amber-200 cursor-pointer">
-        🔊
-      </button>
-      <button id="toggle-labels-btn" title="Toggle Name Badges" class="btn-royal glass-panel w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-base sm:text-lg text-amber-200 cursor-pointer">
-        🏷️
-      </button>
-      <button id="toggle-fullscreen-btn" title="Enter Fullscreen" aria-label="Toggle Fullscreen" class="btn-royal glass-panel w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-amber-200 cursor-pointer">
-        <svg id="fs-enter-icon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5" />
-        </svg>
-        <svg id="fs-exit-icon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 4v5m0 0H4m5 0L3 3m12 1v5m0 0h5m-5 0l6-6M9 20v-5m0 0H4m5 0l-6 6m12-1v-5m0 0h5m-5 0l6 6" />
-        </svg>
-      </button>
-      <button id="toggle-hud-btn" title="Hide/Show Controls for Clean View" class="btn-royal glass-panel w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-base sm:text-lg text-amber-200 cursor-pointer">
-        👁️
-      </button>
-    </div>
-  </div>
-
-  <!-- Restore HUD Button (shown only when UI hidden) -->
-  <button id="restore-hud-btn" class="hidden fixed top-4 right-4 z-30 btn-royal glass-panel px-4 py-2 rounded-full text-xs font-semibold text-amber-100 items-center gap-2 cursor-pointer">
-    <span>✨</span> Show Controls
-  </button>
-
-  <!-- Camera Angle Preset Pills (Positioned above bottom dock so the 3D banner stays 100% clear) -->
-  <div id="camera-bar" class="fixed bottom-[64px] sm:bottom-[78px] left-1/2 -translate-x-1/2 z-20 max-w-[96vw] overflow-x-auto no-scrollbar pointer-events-auto transition-opacity duration-300">
-    <div class="glass-panel rounded-full p-1 flex items-center gap-1">
-      <button data-cam="stage" class="cam-pill px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap bg-amber-400/25 text-amber-100 border border-amber-300/50">
-        🌟 Stage
-      </button>
-      <button data-cam="cake" class="cam-pill px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap text-amber-100/75 hover:text-white border border-transparent">
-        🎂 Cake
-      </button>
-      <button id="cam-pill-star" data-cam="maam" class="cam-pill px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap text-amber-100/75 hover:text-white border border-transparent">
-        👑 Ayush
-      </button>
-      <button data-cam="friends" class="cam-pill px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap text-amber-100/75 hover:text-white border border-transparent">
-        👯 Squad
-      </button>
-      <button data-cam="orbit" class="cam-pill px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap text-amber-100/75 hover:text-white border border-transparent">
-        🎬 Orbit
-      </button>
-    </div>
-  </div>
-
-  <!-- Bottom Action Dock -->
-  <div id="bottom-dock" class="fixed inset-x-0 bottom-0 z-20 p-2.5 sm:p-4 flex justify-center pointer-events-none transition-opacity duration-300">
-    <div class="pointer-events-auto glass-panel rounded-2xl sm:rounded-3xl p-1.5 sm:p-2 flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar max-w-full">
-      <button id="btn-candles" class="btn-royal btn-primary-glow px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold text-white flex items-center gap-1.5 sm:gap-2 whitespace-nowrap cursor-pointer">
-        <span id="candles-icon">💨</span>
-        <span id="candles-label">Blow Candles</span>
-      </button>
-
-      <button id="btn-cut-cake" class="btn-royal px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold bg-rose-500/25 hover:bg-rose-500/40 border border-rose-300/45 text-rose-50 flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
-        <span>🔪</span>
-        <span id="cut-label">Cut Cake</span>
-      </button>
-
-      <button id="btn-feed-all" class="btn-royal px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold bg-pink-500/25 hover:bg-pink-500/40 border border-pink-300/45 text-pink-50 flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
-        <span>🍰</span>
-        <span>Feed All</span>
-      </button>
-
-      <button id="btn-fireworks" class="btn-royal px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold bg-amber-500/20 hover:bg-amber-500/35 border border-amber-300/45 text-amber-100 flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
-        <span>🎆</span>
-        <span>Fireworks</span>
-      </button>
-
-      <button id="btn-card" class="btn-royal px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold bg-purple-500/25 hover:bg-purple-500/40 border border-purple-300/45 text-purple-50 flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
-        <span>💌</span>
-        <span>Wish Card</span>
-      </button>
-
-      <button id="btn-customize" class="btn-royal px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 border border-white/25 text-white flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
-        <span>✏️</span>
-        <span>Names</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- Heartfelt Greeting Card Modal -->
-  <div id="wish-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-black/65 backdrop-blur-md">
-    <div class="relative w-full max-w-lg card-foil rounded-3xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto no-scrollbar transform transition-all">
-      <!-- Floating Hearts Decor -->
-      <div class="heart-float text-rose-400 text-xl" style="left: 10%; bottom: 10%; animation-delay: 0s;">💖</div>
-      <div class="heart-float text-amber-400 text-lg" style="right: 12%; bottom: 18%; animation-delay: 1.4s;">✨</div>
-      <div class="heart-float text-pink-400 text-xl" style="left: 82%; bottom: 5%; animation-delay: 2.3s;">🌸</div>
-
-      <button id="close-wish-btn" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-rose-900/10 hover:bg-rose-900/20 text-rose-900 font-bold flex items-center justify-center cursor-pointer transition">
-        ✕
-      </button>
-
-      <div class="text-center mb-5">
-        <div class="inline-block px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-600/30 text-amber-900 text-[11px] font-bold tracking-widest uppercase mb-2">
-          Best Friend Birthday Tribute
-        </div>
-        <h3 id="card-heading" class="font-script text-4xl sm:text-5xl text-rose-800 leading-tight">
-          Happy Birthday Ayush!
-        </h3>
-      </div>
-
-      <div class="relative bg-white/75 rounded-2xl p-5 border border-amber-400/40 shadow-inner mb-5">
-        <p id="card-message-body" class="font-serif-royal italic text-[13.5px] sm:text-[15px] text-rose-950 leading-relaxed whitespace-pre-line">Happy Birthday Ayush! 🎂🎉👑
-
-Kuch dost sirf naam ke hote hain, aur kuch dost zindagi ki sabse khoobsurat yaadein ban jaate hain. Tu unhi khaas yaaron mein se hai, bhai! ❤️🔥
-
-“Dosti ki roshni se chamakta rahe tera har ek pal,
-Khushiyon aur kamyabi se bhara rahe tera har kal,
-Har khwaab poora ho aur muskurahat kabhi kam na ho,
-Zindagi mein mile tujhe woh har mukaam jo sabse behtareen ho.” ✨
-
-Teri masti, tera saath aur har mushkil mein khade rehne ka andaaz hamesha yaad rahega. Bas dil se yahi dua hai ki tu hamesha khush rahe, aage badhta rahe aur humari dosti yunhi hamesha saath rahe! 🙌🌟
-
-Once again, Happy Birthday Ayush! 🎉🎂🥳
-Party hard today — aaj ka din sirf tere naam! 🎆❤️</p>
-        <div id="card-signature" class="mt-4 text-right font-script text-2xl sm:text-3xl text-amber-800">
-          — Wit
+      <h1 class="font-script gold-shimmer intro-
