@@ -269,11 +269,11 @@
   </div>
 
   <!-- Grand Entrance Intro Splash Screen -->
-  <div id="intro-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-5 text-center transition-all duration-700"
-       style="background: radial-gradient(circle at 50% 35%, rgba(76, 20, 92, 0.86) 0%, rgba(18, 8, 34, 0.94) 65%, rgba(7, 3, 16, 0.98) 100%); backdrop-filter: blur(10px);">
-    <div id="intro-sparkles" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+  <div id="intro-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-5 text-center overflow-y-auto transition-opacity duration-500"
+       style="background: radial-gradient(circle at 50% 35%, rgba(76, 20, 92, 0.94) 0%, rgba(18, 8, 34, 0.97) 65%, rgba(7, 3, 16, 0.99) 100%);">
+    <div id="intro-sparkles" class="absolute inset-0 pointer-events-none overflow-hidden" style="pointer-events: none;"></div>
 
-    <div class="relative z-10 max-w-lg w-full glass-panel rounded-3xl p-7 sm:p-10 border border-amber-300/40 shadow-2xl">
+    <div class="relative z-10 max-w-lg w-full my-auto glass-panel rounded-3xl p-7 sm:p-10 border border-amber-300/40 shadow-2xl">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-200 text-xs font-semibold tracking-widest uppercase mb-5">
         <span>👑</span> A Royal Birthday Surprise
       </div>
@@ -289,9 +289,9 @@
         Abdur, Gitanjali, Raunak &amp; the entire squad built a magical 3D birthday bash just for you — complete with a glowing cake, fireworks, music, and all of us gathered together to celebrate how truly awesome you are!
       </p>
 
-      <button id="enter-party-btn" class="btn-royal btn-primary-glow pulse-ring w-full sm:w-auto px-9 py-4 rounded-2xl text-white font-bold text-base sm:text-lg tracking-wide cursor-pointer inline-flex items-center justify-center gap-2.5">
-        <span>🎉</span>
-        <span>Enter Celebration</span>
+      <button id="enter-party-btn" type="button" style="touch-action: manipulation; position: relative; z-index: 60;" class="btn-royal btn-primary-glow pulse-ring w-full sm:w-auto px-9 py-4 rounded-2xl text-white font-bold text-base sm:text-lg tracking-wide cursor-pointer inline-flex items-center justify-center gap-2.5">
+        <span class="pointer-events-none">🎉</span>
+        <span class="pointer-events-none">Enter Celebration</span>
       </button>
 
       <p class="text-[11px] text-amber-200/60 mt-4">
@@ -436,9 +436,4 @@ Teri masti, tera saath aur har mushkil mein khade rehne ka andaaz hamesha yaad r
 Once again, Happy Birthday Ayush! 🎉🎂🥳
 Party hard today — aaj ka din sirf tere naam! 🎆❤️</p>
         <div id="card-signature" class="mt-4 text-right font-script text-2xl sm:text-3xl text-amber-800">
-          — With lots of love, Abdur, Gitanjali, Raunak &amp; All Friends
-        </div>
-      </div>
-
-      <!-- Highlight Pills -->
-      <div class="grid grid-cols-3 gap-2 mb-5 tex
+          — Wit
